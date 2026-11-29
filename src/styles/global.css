@@ -1141,6 +1141,7 @@ p + p { margin-top: var(--space-4); }
 
 /* CTA bands: the section above already supplies bottom padding, so the band only needs a little top space. */
 * + .cta-band { padding-top: clamp(0.5rem, 0.25rem + 1vw, 1.25rem); }
+.section:has(+ .cta-band) { padding-bottom: clamp(2rem, 1.25rem + 2vw, 3rem); }
 
 /* Quick fade-in when a page loads (skipped for people who prefer reduced motion). */
 @media (prefers-reduced-motion: no-preference) {
