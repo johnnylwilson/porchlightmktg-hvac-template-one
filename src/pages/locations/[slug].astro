@@ -53,7 +53,7 @@ const schema = businessNode(Astro.site!, [cityLabel, ...served], office, {
     <div class="container">
       <h2 class="visually-hidden" id="nap-title">Address, phone and hours</h2>
       <div class="nap">
-        <div><h3>Address</h3><address>{site.name} — {office.city}<br />{office.street}<br />{cityLabel} {office.zip}</address></div>
+        <div><h3>Address</h3><address data-boilerplate>{site.name} — {office.city}<br />{office.street}<br />{cityLabel} {office.zip}</address></div>
         <div><h3>Phone</h3><a class="phone-link" href={telHref(site.phone.e164)}>{site.phone.display}</a></div>
         <div><h3>Office hours</h3><HoursTable /></div>
       </div>
@@ -69,7 +69,7 @@ const schema = businessNode(Astro.site!, [cityLabel, ...served], office, {
     </div>
   </section>
 
-  <Directions heading={`Directions to our ${office.city} office`} intro="Two routes from nearby high-traffic areas." routes={office.directions} light />
+  <Directions heading={`Directions to our ${office.city} office`} intro={`Routes to our ${office.city} office from two busy nearby areas.`} routes={office.directions} light />
 
   <CtaBand heading={`Talk to the ${office.city} team.`} text="Call during office hours or book online any time." />
 </BaseLayout>

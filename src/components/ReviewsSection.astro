@@ -6,16 +6,19 @@ import { getTestimonials } from '../lib/content';
 
 interface Props {
   heading: string;
+  /** Which reviews to show (see testimonials.json `placement`). Section is omitted if none match. */
+  placement: string;
   eyebrow?: string;
   light?: boolean;
   service?: string;
   cta?: boolean;
 }
 
-const { heading, eyebrow = 'Reviews', light = true, service, cta = true } = Astro.props;
-const reviews = await getTestimonials(3);
+const { heading, placement, eyebrow = 'Reviews', light = true, service, cta = true } = Astro.props;
+const reviews = await getTestimonials(placement, 3);
 const anyDemo = reviews.some((r) => r.data.isDemo);
 ---
+{reviews.length > 0 && (
 <section class:list={['section', { 'section--light': light }]} id="reviews" aria-labelledby="reviews-title">
   <div class="container">
     <div class="section-head section-head--split">
@@ -23,7 +26,7 @@ const anyDemo = reviews.some((r) => r.data.isDemo);
         {eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h2 id="reviews-title">{heading}</h2>
       </div>
-      <p class="reviews__summary">
+      <p class="reviews__summary" data-boilerplate>
         <span class="review__stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star-fill" />)}</span>
         <strong>{site.gbp.rating}</strong> · {site.gbp.reviewCount} Google reviews
         {site.showPlaceholders && <span class="ph-tag">GBP placeholder</span>}
@@ -44,8 +47,9 @@ const anyDemo = reviews.some((r) => r.data.isDemo);
       ))}
     </div>
     {anyDemo && (
-      <p class="demo-note"><span class="ph-tag">Demo content</span> Reviews are fictional. In production these are pulled from the client's GBP.</p>
+      <p class="demo-note" data-boilerplate><span class="ph-tag">Demo content</span> Reviews are fictional. In production these are pulled from the client's GBP.</p>
     )}
     {cta && <div class="reviews__footer"><CtaPair service={service} /></div>}
   </div>
 </section>
+)}

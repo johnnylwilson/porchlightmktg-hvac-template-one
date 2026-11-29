@@ -199,3 +199,15 @@ Home/About/Contact/Location pages only, Service schema on service and service-ar
   that an unquoted comma in YAML (`{ title: …, text: … }`) fails the build instead of silently truncating text.
 - **Service-page sections stay simple:** "What's included" = heading, lead and CTA (left) + scope items (right), with no image.
   Pricing = heading, factors, and one note box holding the quoting explanation and the CTA pair.
+
+## 16. No duplicate content (hard rule)
+
+Every sentence of copy on a page must be unique to that page. Copy-pasted text across pages is a build failure, not a style issue.
+
+- **Reviews:** each review appears on exactly one page. `src/data/testimonials.json` gives every review a `placement` (`home`, `about`, `service:<slug>`, `area:<slug>`). A page with no reviews of its own simply omits the section.
+- **Service blocks:** the images may repeat; the text may not. The homepage uses each service's `blockDescription`; each area page supplies its own `serviceBlurbs` (one per service). The build throws if a blurb is missing.
+- **Trust strip:** the homepage uses `industry.trust`; each service page has its own `trust` items in front matter.
+- **Post CTAs:** every blog post has its own `cta` heading and text in front matter. There is no shared post CTA.
+- **Process steps, FAQs, directions, legal pages:** written per page. Don't paste a step or answer from another page and tweak a word.
+- **Allowed repeats (structural UI only):** nav, footer, the GBP/NAP block, hours table, rating widget, forms, CTA button rows, the area list and post-card grids. These are wrapped in `data-boilerplate` so the checker skips them. Never put paragraph copy inside a `data-boilerplate` element to get it past the check.
+- **Enforcement:** `npm run build` ends with `tools/check-duplicate-content.mjs`, which compares 7-word runs of `<main>` text across every built page and fails the build with the offending passages listed. Run it alone with `npm run check:duplicates` after a build.

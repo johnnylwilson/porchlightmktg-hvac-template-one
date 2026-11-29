@@ -80,7 +80,7 @@ const schema = serviceNode(Astro.site!, { name: `HVAC service in ${d.city}, ${d.
         <p class="eyebrow">Available services</p>
         <h2 id="services-title">{d.servicesHeading ?? `Services in ${d.city}`}</h2>
       </div>
-      <ServiceBlocks />
+      <ServiceBlocks descriptions={d.serviceBlurbs ?? {}} pageLabel={`service area "${area.id}"`} />
     </div>
   </section>
 
@@ -102,7 +102,7 @@ const schema = serviceNode(Astro.site!, { name: `HVAC service in ${d.city}, ${d.
 
   <Steps eyebrow={d.process.eyebrow} heading={d.process.heading} steps={d.process.steps.map((s) => ({ title: s.title, text: f(s.text) }))} />
 
-  <ReviewsSection heading={d.reviewsHeading ?? `Reviews from customers near ${d.city}.`} cta={false} />
+  <ReviewsSection heading={d.reviewsHeading ?? `Reviews from customers near ${d.city}.`} placement={`area:${area.id}`} cta={false} />
 
   <CtaBand heading={d.cta.heading} text={d.cta.text} />
 

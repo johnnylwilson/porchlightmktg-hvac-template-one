@@ -13,7 +13,7 @@ interface Props {
 
 const { scheduleLabel = 'Schedule Service', service, dark = false, callLabel } = Astro.props;
 ---
-<div class="btn-row">
+<div class="btn-row" data-boilerplate>
   <a class:list={['btn', dark ? 'btn--accent' : 'btn--brand']} href={contactHref(service)}><Icon name="calendar" /> {scheduleLabel}</a>
   <a class:list={['btn', dark ? 'btn--outline-light' : 'btn--outline']} href={telHref(site.phone.e164)}><Icon name="phone" /> {callLabel ?? `Call ${site.phone.display}`}</a>
 </div>

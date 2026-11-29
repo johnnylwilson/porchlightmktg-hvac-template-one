@@ -24,6 +24,11 @@ heroImage:
   width: 1200
   height: 900
 ctaLabel: Schedule AC Repair
+trust:
+  - { icon: star, title: "Rated 4.9 by local homeowners", note: "Read three recent repair reviews below" }
+  - { icon: clipboard, title: "Quote before any repair", note: "You see the price before a part is swapped" }
+  - { icon: wrench, title: "Common parts on board", note: "Capacitors, contactors and motors carried daily" }
+  - { icon: shield, title: "State-licensed contractor", note: "License number shown in the site footer" }
 
 process:
   eyebrow: Our AC repair process
@@ -39,7 +44,7 @@ process:
         cooling at all. A short description helps us bring the right parts.
     - title: Confirm your appointment
       text: >-
-        We call or text to confirm an arrival window, then send a heads-up when your technician is on the way.
+        A coordinator agrees a time with you, and you'll get a message as soon as your technician heads your way.
         Mention gate codes or pets so the visit starts smoothly.
     - title: Diagnose the problem
       text: >-
@@ -76,13 +81,13 @@ included:
   eyebrow: What's included
   heading: Every AC repair visit follows the same four-part scope.
   lead: >-
-    You shouldn't have to guess what you're paying for. Here's what happens on every visit, whether it's a quick
-    fix or a more involved HVAC repair.
+    You shouldn't have to guess what you're paying for. These four steps happen on every visit, from a
+    five-minute fix to a full-day HVAC repair.
   items:
-    - { icon: search, title: Diagnosis, text: "Electrical, airflow and refrigerant tests on the indoor and outdoor units, plus thermostat and drain checks." }
-    - { icon: clipboard, title: Recommendations, text: "A written summary of what failed, why, and your options — with a price for each before work starts." }
+    - { icon: search, title: Diagnosis, text: "We check wiring, capacitors, fan motors, coil condition and refrigerant pressure, plus the thermostat and condensate drain." }
+    - { icon: clipboard, title: Recommendations, text: "A plain-language summary of what failed and why, separating urgent fixes from ones that can wait." }
     - { icon: wrench, title: Repair, text: "Approved repairs completed with quality parts, often from stock carried on the truck." }
-    - { icon: gauge, title: Testing, text: "Temperature split, amp draw and pressures verified after the repair and noted on your invoice." }
+    - { icon: gauge, title: Testing, text: "After the repair we measure temperature split, amp draw and pressures to confirm the system runs within spec." }
 
 comparison:
   eyebrow: Repair or something else?
@@ -163,7 +168,7 @@ faq:
     - q: "How much does AC repair cost in {city}?"
       a: >-
         It depends on the failed part, access, refrigerant type and whether the part is in stock. After diagnosis
-        you'll get a written price before any work begins — the pricing factors above explain what moves the number.
+        you'll see the full cost in writing first — the pricing factors above explain what moves the number.
     - q: Can my air conditioner be repaired on the first visit?
       a: >-
         Many common air conditioner repairs — capacitors, contactors, fan motors, drain clogs — can be finished on
@@ -188,6 +193,6 @@ faq:
 
 cta:
   heading: "Need AC repair? Let's get you on the schedule."
-  text: Book online or call, and we'll confirm an arrival window and text before we arrive.
+  text: Tell us what your system is doing and we'll find the earliest opening on the repair schedule.
 blogHeading: AC repair tips
 ---

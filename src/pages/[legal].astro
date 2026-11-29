@@ -38,7 +38,7 @@ const o = primaryOffice;
         <details class="toc__mobile"><summary>Contents</summary><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
         <Content />
         <h2 id="contact-us">Contact us</h2>
-        <address style="font-style:normal">{site.legalName}<br />{o.street}<br />{o.city}, {o.region} {o.zip}<br />Phone: <a href={telHref(site.phone.e164)}>{site.phone.display}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></address>
+        <address data-boilerplate style="font-style:normal">{site.legalName}<br />{o.street}<br />{o.city}, {o.region} {o.zip}<br />Phone: <a href={telHref(site.phone.e164)}>{site.phone.display}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></address>
       </div>
     </div>
   </section>

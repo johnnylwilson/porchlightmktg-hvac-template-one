@@ -30,6 +30,9 @@ npm run images    # download the Pexels photos in tools/image-manifest.json into
 > `PEXELS_API_KEY` env var. Once you're happy with the photos, commit `public/images/` (and optionally set
 > `SKIP_IMAGE_FETCH=1`).
 
+> **Duplicate content:** `npm run build` ends with `tools/check-duplicate-content.mjs`. If any 7-word passage of
+> page copy appears on more than one page, the build fails and lists the passages. See `docs/SEO-STRATEGY.md` §16.
+
 Copy `.env.example` to `.env` to change the preview switches locally.
 
 ## What lives where

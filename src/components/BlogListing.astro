@@ -34,7 +34,7 @@ const pageHref = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
 <section class="page-hero page-hero--light page-hero--compact" aria-labelledby="page-title">
   <div class="container">
     <h1 class="h-display" id="page-title">{industry.blogTitle}{page > 1 && <Fragment> — Page {page}</Fragment>}</h1>
-    <p class="page-hero__lead">{industry.blogLead}</p>
+    {page === 1 && <p class="page-hero__lead">{industry.blogLead}</p>}
   </div>
 </section>
 
@@ -42,7 +42,7 @@ const pageHref = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
   <section class="section section--tight" aria-labelledby="featured-title">
     <div class="container">
       <h2 class="visually-hidden" id="featured-title">Featured post</h2>
-      <article class="post-featured">
+      <article class="post-featured" data-boilerplate>
         <img src={featured.data.heroImage.src} alt={featured.data.heroImage.alt} width={featured.data.heroImage.width} height={featured.data.heroImage.height} loading="eager" decoding="async" />
         <div class="post-featured__body">
           <span class="post-category">{featuredCategory}</span>
@@ -70,4 +70,4 @@ const pageHref = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
   </div>
 </section>
 
-<CtaBand heading={industry.blogCta.heading} text={industry.blogCta.text} light />
+{page === 1 && <CtaBand heading={industry.blogCta.heading} text={industry.blogCta.text} />}

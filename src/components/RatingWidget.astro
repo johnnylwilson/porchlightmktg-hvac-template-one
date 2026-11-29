@@ -9,7 +9,7 @@ interface Props {
 
 const { dark = true } = Astro.props;
 ---
-<p class:list={['rating-widget', { 'rating-widget--light': !dark }]}>
+<p class:list={['rating-widget', { 'rating-widget--light': !dark }]} data-boilerplate>
   <span class="rating-widget__stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star-fill" />)}</span>
   <span><strong>{site.gbp.rating}</strong> from {site.gbp.reviewCount} Google reviews</span>
   {site.showPlaceholders && <span class="ph-tag">From GBP · placeholder</span>}

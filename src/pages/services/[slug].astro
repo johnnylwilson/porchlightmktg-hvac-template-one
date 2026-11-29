@@ -38,7 +38,7 @@ interface Props {
 
 const { service } = Astro.props;
 const d = service.data;
-if (!d.heroLead || !d.process || !d.signs || !d.included || !d.comparison || !d.pricing || !d.why || !d.local || !d.faq || !d.cta || !d.heroImage) {
+if (!d.trust || !d.heroLead || !d.process || !d.signs || !d.included || !d.comparison || !d.pricing || !d.why || !d.local || !d.faq || !d.cta || !d.heroImage) {
   throw new Error(`Service "${service.id}" has page: true but is missing page content fields.`);
 }
 
@@ -74,7 +74,7 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
     </div>
   </section>
 
-  <TrustStrip />
+  <TrustStrip items={d.trust} />
 
   <FormProcessSection formId={`request-${service.id}`} preset={service.id} formHeading={d.process.formHeading} eyebrow={d.process.eyebrow} heading={d.process.heading} intro={d.process.intro} steps={d.process.steps} />
 
@@ -146,7 +146,7 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
 
   <EditorialList eyebrow={d.why.eyebrow} heading={d.why.heading} items={d.why.items} light />
 
-  <ReviewsSection heading={d.reviewsHeading ?? 'What customers say.'} light={false} service={service.id} />
+  <ReviewsSection heading={d.reviewsHeading ?? 'What customers say.'} placement={`service:${service.id}`} light={false} service={service.id} />
 
   <section class="section section--light" aria-labelledby="local-title">
     <div class="container local-grid">

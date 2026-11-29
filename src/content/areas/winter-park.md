@@ -28,12 +28,19 @@ overview:
     equipment issue.
   listHeading: How we serve Winter Park
   list:
-    - "Dispatched from our {city} office, a short drive away"
-    - Confirmed arrival windows and a text before we arrive
+    - "Served by our {city} team, a short drive down US-17/92"
+    - Scheduling handled by the same local team that dispatches your technician
     - The same pricing structure as the rest of our service area
     - Visits scheduled around HOA and building access rules
 
 servicesHeading: HVAC services in Winter Park
+serviceBlurbs:
+  ac-repair: Fast fixes for older Winter Park systems, including closet air handlers and long duct runs.
+  installation: Replacement units chosen to fit tight attics and hallway closets without losing service access.
+  maintenance: Spring and fall visits that keep lakefront humidity from wearing down coils and drains.
+  ductless: A clean way to cool additions, sunrooms and converted garages in older homes.
+  air-quality: Dehumidification and filtration for shaded, tree-covered lots that hold moisture.
+  commercial: Rooftop and split-system service for Park Avenue shops and small offices.
 
 needs:
   eyebrow: Common local needs
@@ -72,7 +79,7 @@ process:
   steps:
     - title: Request service
       text: >-
-        Call or book online and tell us what you're noticing. Mention gate codes, HOA access rules or pets so your
+        Call or book online and describe the symptoms you've noticed. Mention gate codes, HOA access rules or pets so your
         technician can get straight to work.
     - title: Confirm appointment
       text: >-
@@ -84,8 +91,8 @@ process:
         gives you written options with prices before any work begins.
     - title: Complete the work
       text: >-
-        Once you approve, we finish the repair or service, check that the system is cooling properly and clean up
-        before we leave.
+        With your go-ahead, we complete the repair or service, confirm the system is cooling properly and tidy up
+        before leaving.
 
 reviewsHeading: Reviews from customers in and around Winter Park.
 
@@ -100,7 +107,7 @@ directions:
     - from: From downtown Winter Park (Park Avenue)
       steps:
         - Head south on Park Avenue S and turn right (west) onto Fairbanks Avenue.
-        - "Turn left onto US-17/92 (Orlando Avenue) heading south. You'll pass [[local, non-chain café with a busy GBP — placeholder]] on your left."
-        - "Continue south on US-17/92 toward downtown {city}; [[local hardware or garden store — placeholder]] is on your right."
-        - "Turn onto Example Parkway (fictional demo street). The office is Suite 100 on the right — roughly 15–20 minutes depending on traffic."
+        - "Turn left onto US-17/92 (Orlando Avenue) heading south. A [[neighborhood café — placeholder]] is on your left just after the turn."
+        - "Stay on US-17/92 toward downtown {city}; watch for [[family-run garden center — placeholder]] on the right."
+        - "Our street (Example Parkway, made up for this demo) comes up next. Suite 100 sits on the right, about 15–20 minutes from Park Avenue in normal traffic."
 ---

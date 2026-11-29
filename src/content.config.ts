@@ -32,6 +32,8 @@ const services = defineCollection({
     heroLead: z.string().optional(),
     heroImage: image.optional(),
     ctaLabel: z.string().optional(),
+    /** Service-specific trust strip (4 items). Never reuse the homepage strip. */
+    trust: z.array(z.object({ icon: z.string(), title: z.string(), note: z.string() }).strict()).optional(),
     process: z.object({ eyebrow: z.string(), heading: z.string(), intro: z.string(), formHeading: z.string(), steps: z.array(titled) }).optional(),
     signs: z.object({ eyebrow: z.string(), heading: z.string(), intro: z.string(), items: z.array(titled), urgent: z.string() }).optional(),
     included: z.object({ eyebrow: z.string(), heading: z.string(), lead: z.string(), items: z.array(z.object({ icon: z.string(), title: z.string(), text: z.string() }).strict()) }).optional(),
@@ -63,6 +65,8 @@ const areas = defineCollection({
     formHeading: z.string().optional(),
     overview: z.object({ eyebrow: z.string(), heading: z.string(), lead: z.string(), body: z.string(), listHeading: z.string(), list: z.array(z.string()) }).optional(),
     servicesHeading: z.string().optional(),
+    /** City-specific one-liners for each service block (unique copy; never reuse the homepage text). */
+    serviceBlurbs: z.record(z.string(), z.string()).optional(),
     needs: z.object({ eyebrow: z.string(), heading: z.string(), image, items: z.array(titled) }).optional(),
     why: z.object({ eyebrow: z.string(), heading: z.string(), items: z.array(titled) }).optional(),
     process: z.object({ eyebrow: z.string(), heading: z.string(), steps: z.array(titled) }).optional(),
@@ -81,6 +85,8 @@ const blog = defineCollection({
     category: reference('services'),
     author: z.string(),
     heroImage: image,
+    /** Closing call-to-action written for THIS post (never shared between posts). */
+    cta: z.object({ heading: z.string(), text: z.string() }).strict(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     order: z.number().default(0),
@@ -95,6 +101,9 @@ const legal = defineCollection({
 const testimonials = defineCollection({
   loader: file('./src/data/testimonials.json'),
   schema: z.object({
+    /** Where this review is shown. Each review appears on exactly ONE page (no duplicate content):
+     *  "home" | "about" | "service:<slug>" | "area:<slug>" | "location:<slug>" */
+    placement: z.string(),
     text: z.string(),
     name: z.string(),
     city: z.string(),

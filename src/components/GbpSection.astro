@@ -16,7 +16,7 @@ interface Props {
 
 const { heading, link = true, offices = site.offices } = Astro.props;
 ---
-<section class="section section--surface" aria-labelledby="gbp-title-0">
+<section class="section section--surface" aria-labelledby="gbp-title-0" data-boilerplate>
   <div class="container">
     {offices.map((o, i) => {
       const text = heading ?? `Office in ${o.city}, ${o.region}`;

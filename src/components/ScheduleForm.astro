@@ -18,7 +18,7 @@ interface Props {
 const { formId: f, preset, heading = 'Request service', sub = "We'll call or text to confirm a time." } = Astro.props;
 const services = await getServices();
 ---
-<div class="hero-form" id={f}>
+<div class="hero-form" id={f} data-boilerplate>
   <h2 class="hero-form__title">{heading}</h2>
   <p class="hero-form__sub">{sub}</p>
   <form class="hero-form__grid" data-demo-form novalidate aria-describedby={`${f}-notice`}>

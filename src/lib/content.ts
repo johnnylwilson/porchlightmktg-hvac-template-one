@@ -19,8 +19,9 @@ export async function getPostsForService(serviceId: string, limit = 3): Promise<
   return (await getPosts()).filter((p) => p.data.category.id === serviceId).slice(0, limit);
 }
 
-export async function getTestimonials(limit = 3): Promise<CollectionEntry<'testimonials'>[]> {
-  return (await getCollection('testimonials')).slice(0, limit);
+/** Reviews for ONE page. A review never appears on more than one page (docs/SEO-STRATEGY.md §16). */
+export async function getTestimonials(placement: string, limit = 3): Promise<CollectionEntry<'testimonials'>[]> {
+  return (await getCollection('testimonials')).filter((t) => t.data.placement === placement).slice(0, limit);
 }
 
 export function getOffice(slug: string): Office {

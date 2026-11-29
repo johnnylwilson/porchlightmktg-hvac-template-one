@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: Privacy policy placeholder for the template. Not legal advice; requires professional review.
+description: How customer information is collected, used and protected. Placeholder copy awaiting legal review.
 lastUpdated: "[Month DD, YYYY]"
 ---
 
@@ -27,7 +27,7 @@ Describe any cookies, analytics or advertising tools used on the production site
 
 ## Text messages
 
-If you agree to receive text messages, describe message frequency, opt-out instructions (for example, replying STOP) and that message and data rates may apply.
+If you agree to receive text messages, describe message frequency, opt-out instructions (for example, replying STOP) and that standard carrier charges can apply.
 
 ## Retention and security
 

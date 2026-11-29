@@ -10,6 +10,9 @@ heroImage:
   width: 1600
   height: 900
 featured: true
+cta:
+  heading: Still getting warm air after those checks?
+  text: Book a diagnostic visit or call, and a technician will track down whether it's electrical, refrigerant or airflow.
 ---
 
 Few things feel worse on a Florida afternoon than a vent pushing out lukewarm air. Sometimes the fix is a thirty-second check; sometimes the system needs a technician. Here's how to tell the difference.
@@ -57,7 +60,7 @@ Many systems have a float switch that shuts cooling off when the drain backs up 
 
 ## Why it happens more in Florida
 
-Long cooling seasons wear electrical parts faster, humidity keeps drain lines busy, and summer storms bring power surges that can damage control boards. Problems that might take years to show up elsewhere often appear sooner here.
+Long cooling seasons wear electrical parts faster, humidity keeps drain lines busy, and summer storms send power surges through circuit boards. Problems that might take years to show up elsewhere often appear sooner here.
 
 ## When to stop and call
 

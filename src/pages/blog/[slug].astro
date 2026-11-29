@@ -7,12 +7,10 @@
 import type { GetStaticPaths } from 'astro';
 import { getEntry, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaPair from '../../components/CtaPair.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import PostCards from '../../components/PostCards.astro';
 import Icon from '../../components/Icon.astro';
 import { site } from '../../config/site';
-import { industry } from '../../config/industry';
 import { getPosts, getPostsForService } from '../../lib/content';
 import { postHref, serviceHref } from '../../lib/urls';
 import { blogPostingNode } from '../../lib/schema';
@@ -84,10 +82,6 @@ if (site.showPlaceholders) {
         <div class="prose">
           <details class="toc__mobile"><summary>On this page</summary><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
           <Content />
-          <aside class="inline-cta" aria-label={`Get help with ${category.toLowerCase()}`}>
-            <div><strong>Need help with this?</strong>Schedule a visit or call and we'll take it from here.</div>
-            <CtaPair service={service.id} dark callLabel="Call now" />
-          </aside>
         </div>
       </div>
     </div>
@@ -103,5 +97,5 @@ if (site.showPlaceholders) {
     </section>
   )}
 
-  <CtaBand heading={industry.postCta.heading} text={industry.postCta.text} service={service.id} />
+  <CtaBand heading={post.data.cta.heading} text={post.data.cta.text} service={service.id} />
 </BaseLayout>

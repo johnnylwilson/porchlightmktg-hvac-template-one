@@ -1,6 +1,6 @@
 ---
 title: Terms of Service
-description: Terms of service placeholder for the template. Not legal advice; requires professional review.
+description: Rules for using this website and booking service. Draft wording only — have a lawyer finalize it.
 lastUpdated: "[Month DD, YYYY]"
 ---
 

@@ -47,11 +47,11 @@ export const industry = {
       eyebrow: 'Why homeowners choose us',
       heading: 'Good HVAC work is mostly about the details nobody advertises.',
       items: [
-        { title: 'Prompt scheduling', text: 'You get a confirmed arrival window when you book and a text before your technician arrives.' },
+        { title: 'Prompt scheduling', text: "Requests are answered quickly, and you'll know your appointment time before the call ends." },
         { title: 'Clear recommendations', text: "Findings in writing, with photos where they help. If something can wait, we'll say so." },
         { title: 'Trained technicians', text: 'Diagnostics, refrigerant handling and current equipment are part of ongoing training.' },
         { title: 'Upfront communication', text: 'The price is agreed before work begins. If something new turns up, we stop and ask.' },
-        { title: 'Local service', text: `Technicians are dispatched from our ${city} office, not a regional call centre.` },
+        { title: 'Local service', text: `Your call is answered and scheduled by people in ${city}, not a regional call centre.` },
         { title: 'Flexible options', text: 'Repair, monitor or replace — we lay out the trade-offs so you can decide.' },
       ],
     },
@@ -60,9 +60,9 @@ export const industry = {
       heading: 'Four steps from "it\'s warm in here" to done.',
       steps: [
         { title: 'Request service', text: "Call, text or use the online form. Tell us what you're noticing and when you're home." },
-        { title: 'Confirm appointment', text: 'We confirm an arrival window and text when your technician is on the way.' },
+        { title: 'Pick a time', text: 'We lock in a time that suits you and message you once your technician sets off.' },
         { title: 'Diagnose & explain', text: 'Your technician tests the system, shows you the issue and gives written options.' },
-        { title: 'Complete the work', text: 'Once you approve, we finish the job, test performance and clean up.' },
+        { title: 'Complete the work', text: 'After your OK, the job gets finished, performance gets checked and the area gets cleaned.' },
       ],
     },
     reviewsHeading: 'Comfort restored, and the paperwork made sense.',
@@ -76,11 +76,11 @@ export const industry = {
       eyebrow: 'FAQ',
       heading: 'Questions we hear every week.',
       items: [
-        { q: 'How quickly can someone come out?', a: "When you book, we confirm an arrival window based on that day's schedule and text you when your technician is on the way. For a system that's not cooling at all, calling is the fastest route — or start with our {{service:ac-repair|AC repair service}} page to see what the visit includes." },
+        { q: 'How quickly can someone come out?', a: "It depends on the day's schedule, but you'll have a firm time before you hang up. If your system isn't cooling at all, calling is the fastest route — or start with our {{service:ac-repair|AC repair service}} page to see what the visit includes." },
         { q: 'Do you charge for a diagnostic visit?', a: 'A diagnostic visit covers travel, testing and a written explanation of what we found. The fee is confirmed on the phone before we schedule, so there are no surprises.' },
         { q: 'How do I know whether to repair or replace my system?', a: "We compare the repair cost with the system's age, condition and refrigerant type, then lay out both paths in writing. If replacement makes sense, an {{service:installation|AC installation estimate}} is free of pressure; if it doesn't, we'll say so." },
         { q: 'How often should an air conditioner be serviced in Florida?', a: 'At least once a year, ideally in spring before peak heat, because systems here run most of the year. {{service:maintenance|AC maintenance visits}} are the simplest way to stay ahead of breakdowns.' },
-        { q: 'What should I check before calling?', a: "Make sure the thermostat is set to cool, the breaker hasn't tripped and the filter isn't clogged. If the outdoor unit hums but the fan isn't spinning, switch the system off and call." },
+        { q: 'What should I check before calling?', a: "Make sure the thermostat is set to cool, the breaker hasn't tripped and the filter isn't clogged. If the outdoor unit hums but its fan won't turn, shut it down and phone us." },
         { q: 'Can you help with humidity or allergies?', a: 'Yes. Our {{service:air-quality|indoor air quality}} options include better filtration, whole-home dehumidification and ventilation.' },
       ],
     },
@@ -99,7 +99,7 @@ export const industry = {
       note: "Templated copy. Replace with the client's own story if they provide one.",
       paragraphs: [
         "Heating and cooling problems are stressful because they're hard to see. A technician tells you a part has failed, and you're left deciding whether to trust them. We think that's backwards.",
-        'So we show our work: readings on the invoice, photos when they help, old parts on request, and options written down with prices before anything starts.',
+        'So we show our work: measurements recorded on every invoice, pictures of anything worth seeing, your old parts if you want them, and every option priced on paper before anything starts.',
         `We're based in ${city} and serve the communities around it. That means we know the local housing stock, the humidity and the summer storms that shape how systems here fail.`,
         "Whether it's a single repair or a full replacement, you deal with people who answer the phone, show up in the window they give you and clean up afterwards.",
       ],
@@ -116,7 +116,7 @@ export const industry = {
       image: { src: '/images/about-technician-testing-unit.webp', alt: 'Technician testing an air conditioning unit with a multimeter outdoors', width: 1000, height: 1200 },
       items: [
         { strong: 'One technician owns your job', text: 'from diagnosis to final test, so nothing gets lost in a hand-off.' },
-        { strong: 'Trucks are stocked', text: 'with the parts Florida systems fail most often.' },
+        { strong: 'Parts are restocked every evening', text: "so tomorrow's repairs aren't waiting on a supply-house run." },
         { strong: 'Replacement quotes include a load calculation', text: "instead of matching the old system's size by default." },
         { strong: 'We follow up', text: 'after major repairs to make sure the system is holding.' },
       ],
@@ -141,13 +141,12 @@ export const industry = {
       items: [
         { title: 'We review it', text: 'A coordinator reads your note during business hours.' },
         { title: 'We call or text you', text: 'To confirm details and offer the earliest arrival window.' },
-        { title: 'You get a reminder', text: 'The day before, plus a text when your technician is on the way.' },
+        { title: 'You get a reminder', text: 'A reminder lands the day before your visit, and another message when your technician is close.' },
       ],
     },
     areasEyebrow: 'Service areas',
-    directionsIntro: 'Two common routes from nearby high-traffic areas.',
+    directionsIntro: 'How to reach us from downtown Orlando and from the I-4 / Ivanhoe Village area.',
   },
 
   blogCta: { heading: 'Rather have a pro take a look?', text: "Schedule a visit or call — we'll explain anything we find." },
-  postCta: { heading: 'Keep your system ahead of the heat.', text: 'Schedule a visit or call if something already feels off.' },
 };

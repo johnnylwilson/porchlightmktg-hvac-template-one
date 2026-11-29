@@ -1,11 +1,18 @@
 ---
+/** Trust badges. Homepage uses industry.trust; other pages pass their own `items` so no strip is repeated verbatim. */
 import Icon from './Icon.astro';
 import { industry } from '../config/industry';
+
+interface Props {
+  items?: { icon: string; title: string; note: string }[];
+}
+
+const { items = industry.trust } = Astro.props;
 ---
 <section class="trust-strip" aria-label="Why homeowners trust us">
   <div class="container">
     <ul class="trust-strip__list">
-      {industry.trust.map((t) => (
+      {items.map((t) => (
         <li class="trust-strip__item"><Icon name={t.icon} /><div><strong>{t.title}</strong><span>{t.note}</span></div></li>
       ))}
     </ul>

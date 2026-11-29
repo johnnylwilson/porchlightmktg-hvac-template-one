@@ -35,3 +35,4 @@ Check at 1440, 1024, 768 and 390 px.
 - [ ] `robots.txt` disallows all in preview, and allows + lists the sitemap when `PUBLIC_NOINDEX=false`
 - [ ] `/this-page-does-not-exist/` shows the 404 page in `npm run preview`
 - [ ] Sitemap lists every page except 404
+- [ ] Build log shows `[duplicates] ✓ No duplicate copy` (each review, service blurb, trust item and post CTA is unique to one page)

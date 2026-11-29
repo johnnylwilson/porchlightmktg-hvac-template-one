@@ -1,10 +1,27 @@
 ---
-/** One image-backed block per service. */
+/**
+ * One image-backed block per service. Images may repeat across pages; COPY MAY NOT.
+ * The homepage uses each service's `blockDescription`; every other page must pass its own
+ * `descriptions` (service slug → text). A missing description fails the build.
+ */
 import Icon from './Icon.astro';
 import { getServices } from '../lib/content';
 import { serviceHref } from '../lib/urls';
 
+interface Props {
+  descriptions?: Record<string, string>;
+  /** Name of the page passing descriptions (for the error message). */
+  pageLabel?: string;
+}
+
+const { descriptions, pageLabel = 'this page' } = Astro.props;
 const services = await getServices();
+const describe = (id: string, fallback: string) => {
+  if (!descriptions) return fallback;
+  const text = descriptions[id];
+  if (!text) throw new Error(`ServiceBlocks on ${pageLabel}: missing unique description for service "${id}" (no copy-paste from the homepage).`);
+  return text;
+};
 ---
 <ul class="service-blocks">
   {services.map((s) => (
@@ -13,7 +30,7 @@ const services = await getServices();
         <img src={s.data.blockImage.src} alt={s.data.blockImage.alt} width={s.data.blockImage.width} height={s.data.blockImage.height} loading="lazy" decoding="async" />
         <span class="service-block__body">
           <h3>{s.data.name}</h3>
-          <span class="service-block__desc">{s.data.blockDescription}</span>
+          <span class="service-block__desc">{describe(s.id, s.data.blockDescription)}</span>
           <span class="service-block__cta">{s.data.page ? 'View service' : 'Request service'} <Icon name="arrow" /></span>
         </span>
       </a>

@@ -19,6 +19,6 @@ export const getStaticPaths = (async () => {
 
 const page = Number(Astro.params.page);
 ---
-<BaseLayout title={`${industry.blogTitle} — Page ${page} | ${site.name}`} description={`${industry.blogLead} Page ${page}.`} current="blog">
+<BaseLayout title={`${industry.blogTitle} — Page ${page} | ${site.name}`} description={`More HVAC articles from ${site.name} — page ${page} of the blog archive.`} current="blog">
   <BlogListing page={page} />
 </BaseLayout>

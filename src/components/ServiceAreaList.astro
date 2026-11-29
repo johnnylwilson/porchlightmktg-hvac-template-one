@@ -12,7 +12,7 @@ interface Props {
 const { office } = Astro.props;
 const areas = (await getAreas()).filter((a) => !office || a.data.office === office);
 ---
-<ul class="city-list">
+<ul class="city-list" data-boilerplate>
   {areas.map((a) => {
     const href = areaHref(a);
     if (!href && !site.showPlaceholders) return <li>{a.data.city}</li>;

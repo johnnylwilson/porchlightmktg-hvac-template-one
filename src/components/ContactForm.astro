@@ -14,7 +14,7 @@ interface Props {
 const { heading } = Astro.props;
 const services = await getServices();
 ---
-<div class="form-card form-card--hero" id="request-form">
+<div class="form-card form-card--hero" id="request-form" data-boilerplate>
   <h2>{heading}</h2>
   <form class="form-grid" data-demo-form novalidate aria-describedby="form-notice">
     <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>

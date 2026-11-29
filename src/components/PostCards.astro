@@ -9,7 +9,7 @@ interface Props {
 
 const { items } = Astro.props;
 ---
-<div class="post-grid">
+<div class="post-grid" data-boilerplate>
   {items.map((p) => (
     <article class="post-card">
       {p.image && <img class="post-card__image" src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />}
