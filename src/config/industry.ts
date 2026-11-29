@@ -15,6 +15,8 @@ export const industry = {
   /** Used in H1 formulas: "{category} Company in {City}, {ST}". */
   category: 'HVAC',
   categoryLong: 'heating and cooling',
+  /** Service-area page H1: "{areaH1Label} in {City}, {ST}" (docs/SEO-STRATEGY.md §3). */
+  areaH1Label: 'AC Services',
   /** schema.org LocalBusiness subtype. */
   schemaType: 'HVACBusiness',
   serviceSchemaType: 'Heating and air conditioning service',

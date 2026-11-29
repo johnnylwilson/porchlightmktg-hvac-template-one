@@ -12,7 +12,6 @@ lng: -81.3392
 
 seoTitle: "HVAC Service in Winter Park, FL | AC Repair & Maintenance | {company}"
 metaDescription: "AC repair, maintenance and installation for Winter Park homes, dispatched from our nearby {city} office."
-h1: "Heating & Cooling Service for <span class=\"accent-text\">Winter Park</span> Homes"
 heroLead: >-
   We serve Winter Park from our nearby {city} office, with technicians who know the area's mix of older
   bungalows, lakefront homes and newer infill builds.

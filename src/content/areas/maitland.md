@@ -12,7 +12,6 @@ lng: -81.3631
 
 seoTitle: "AC Repair & HVAC Service in Maitland, FL | {company}"
 metaDescription: "Heating and cooling help for Maitland houses and offices near the lakes, sent from our {city} office just down I-4."
-h1: "Air Conditioning Service for <span class=\"accent-text\">Maitland</span> Homes and Offices"
 heroLead: >-
   Maitland customers are served by technicians who travel from our {city} office, a short trip south along I-4
   and US-17/92. We work on everything from lakeside ranch homes to the office buildings around Maitland Center.

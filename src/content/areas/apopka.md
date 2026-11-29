@@ -12,7 +12,6 @@ lng: -81.5322
 
 seoTitle: "AC & HVAC Service in Apopka, FL | Homes, Workshops & Larger Lots | {company}"
 metaDescription: "Air conditioning service for Apopka homes, workshops and properties on larger lots, sent from our {city} office along US-441."
-h1: "Air Conditioning and Heating Service in <span class=\"accent-text\">Apopka</span>"
 heroLead: >-
   Apopka is northwest of {city}, and every visit here is made by a technician coming from our {city} office.
   We work on established ranch homes, newer subdivisions and properties with workshops or outbuildings.

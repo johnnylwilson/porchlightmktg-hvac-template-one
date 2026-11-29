@@ -12,9 +12,11 @@ interface Props {
   descriptions?: Record<string, string>;
   /** Name of the page passing descriptions (for the error message). */
   pageLabel?: string;
+  /** Service-area pages: block titles read "{Service} in {City}". */
+  city?: string;
 }
 
-const { descriptions, pageLabel = 'this page' } = Astro.props;
+const { descriptions, pageLabel = 'this page', city } = Astro.props;
 const services = await getServices();
 const describe = (id: string, fallback: string) => {
   if (!descriptions) return fallback;
@@ -29,7 +31,7 @@ const describe = (id: string, fallback: string) => {
       <a href={serviceHref(s)}>
         <img src={s.data.blockImage.src} alt={s.data.blockImage.alt} width={s.data.blockImage.width} height={s.data.blockImage.height} loading="lazy" decoding="async" />
         <span class="service-block__body">
-          <h3>{s.data.name}</h3>
+          <h3>{city ? `${s.data.name} in ${city}` : s.data.name}</h3>
           <span class="service-block__desc">{describe(s.id, s.data.blockDescription)}</span>
           <span class="service-block__cta">{s.data.page ? 'View service' : 'Request service'} <Icon name="arrow" /></span>
         </span>

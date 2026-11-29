@@ -22,6 +22,7 @@ import DispatchMap from '../../components/DispatchMap.astro';
 import { getAreas, getOffice } from '../../lib/content';
 import { fill } from '../../lib/text';
 import { resolveLinks } from '../../lib/links';
+import { areaH1 } from '../../lib/headings';
 
 export const getStaticPaths = (async () => {
   const areas = await getAreas();
@@ -34,10 +35,11 @@ interface Props {
 
 const { area } = Astro.props;
 const d = area.data;
-if (!d.h1 || !d.heroLead || !d.overview || !d.needs || !d.why || !d.process || !d.cta || !d.directions) {
+if (!d.heroLead || !d.overview || !d.needs || !d.why || !d.process || !d.cta || !d.directions) {
   throw new Error(`Area "${area.id}" has page: true but is missing page content fields.`);
 }
 const office = getOffice(d.office);
+const h1 = areaH1(d.city, d.region);
 if (d.lat === undefined || d.lng === undefined) throw new Error(`Area "${area.id}" needs lat/lng for its dispatch map.`);
 // Other cities with pages, drawn faintly on the dispatch map for context.
 const mapOthers = (await getAreas())
@@ -56,7 +58,7 @@ const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: f(
     <div class="container page-hero__grid cta-last">
       <div class="cta-last__main">
         <p class="local-note" data-boilerplate><Icon name="pin" /> Service area · dispatched from our {office.city} office</p>
-        <h1 class="h-display" id="page-title" set:html={d.h1} />
+        <h1 class="h-display" id="page-title">{h1.prefix}<span class="accent-text">{h1.location}</span></h1>
         <p class="page-hero__lead">{f(d.heroLead)}</p>
         <div class="hero__actions cta-last__cta"><CtaPair dark /></div>
         <RatingWidget />
@@ -83,7 +85,7 @@ const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: f(
         <p class="eyebrow">Available services</p>
         <h2 id="services-title">{d.servicesHeading ?? `Services in ${d.city}`}</h2>
       </div>
-      <ServiceBlocks descriptions={d.serviceBlurbs ?? {}} pageLabel={`service area "${area.id}"`} />
+      <ServiceBlocks descriptions={d.serviceBlurbs ?? {}} pageLabel={`service area "${area.id}"`} city={d.city} />
     </div>
   </section>
 

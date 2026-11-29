@@ -12,7 +12,6 @@ lng: -81.3656
 
 seoTitle: "HVAC Service in Altamonte Springs, FL | AC Repair for Condos & Homes | {company}"
 metaDescription: "AC repair and maintenance for Altamonte Springs condos, townhomes, houses and offices, with technicians sent from our {city} office."
-h1: "AC Repair and HVAC Service in <span class=\"accent-text\">Altamonte Springs</span>"
 heroLead: >-
   From condos near Cranes Roost to single-family streets off SR 436, Altamonte Springs has a wide mix of homes.
   Our technicians come up from the {city} office and know how to work within condo rules and tight closets.

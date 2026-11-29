@@ -22,3 +22,10 @@ export function serviceH1(serviceName: string): { prefix: string; location: stri
   const o = site.offices[0];
   return { prefix: `${serviceName} in `, location: `${o.city}, ${o.region}` };
 }
+
+/** Service-area page H1: "{industry.areaH1Label} in {City}, {ST}" — e.g. "AC Services in Winter Park, FL". */
+export function areaH1(city: string, region: string): { prefix: string; location: string; text: string } {
+  const prefix = `${industry.areaH1Label} in `;
+  const location = `${city}, ${region}`;
+  return { prefix, location, text: prefix + location };
+}

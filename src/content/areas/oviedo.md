@@ -12,7 +12,6 @@ lng: -81.2081
 
 seoTitle: "Air Conditioning Service in Oviedo, FL | Two-Story Home Comfort | {company}"
 metaDescription: "AC repair, upstairs comfort fixes and system replacement for Oviedo family homes, with service sent out from our {city} office."
-h1: "Heating & Air Conditioning for <span class=\"accent-text\">Oviedo</span> Families"
 heroLead: >-
   Oviedo is a short drive northeast of our {city} office, and that's where our technicians set out from for
   every call here. Much of our Oviedo work involves two-story homes where the upstairs never quite keeps up.

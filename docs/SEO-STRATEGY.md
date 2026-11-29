@@ -52,10 +52,11 @@ service-area cities, license number, GBP star rating and review count, GBP revie
 | Home, 2 office cities | `{Category} Company in {City A} & {City B}` (no state) | — |
 | Home, 3+ office cities | `{Category} Company` (no cities) | — |
 | Service page | `{Service} in {City}, {ST}` | AC Repair in Orlando, FL |
-| Service-area page | `{Category/service phrase} for {City} Homes` (city required) | Heating & Cooling Service for Winter Park Homes |
+| Service-area page | `{industry.areaH1Label} in {City}, {ST}` (generated; not per-page copy) | AC Services in Winter Park, FL |
 | Location page | `{Category} Office in {City}, {ST}` | — |
 | Blog index | Must contain the word "Blog" | HVAC Blog for Central Florida Homeowners |
 
+- **Service-area pages:** the service blocks are titled `{Service} in {City}` (e.g. "AC Repair in Winter Park").
 - **[Confirmed]** "Cities" in the home-page rule means **office (GBP) cities**, not service-area cities.
 - Don't repeat the H1's meaning in an eyebrow or banner label (no "Orlando heating & cooling" above
   "HVAC Company in Orlando, FL"). A service-area page may say which office it's dispatched from.

@@ -65,7 +65,6 @@ const areas = defineCollection({
     // --- page content (unique per city — never copy between areas) ---
     seoTitle: z.string().optional(),
     metaDescription: z.string().optional(),
-    h1: z.string().optional(),
     heroLead: z.string().optional(),
     formHeading: z.string().optional(),
     overview: z.object({ eyebrow: z.string(), heading: z.string(), lead: z.string(), body: z.string() }).strict().optional(),

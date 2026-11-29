@@ -12,7 +12,6 @@ lng: -81.5862
 
 seoTitle: "HVAC Service in Winter Garden, FL | New-Build & Historic Home AC | {company}"
 metaDescription: "AC service for Winter Garden's new-build neighborhoods and historic downtown homes, with technicians traveling from our {city} office."
-h1: "Cooling Service for New and Historic <span class=\"accent-text\">Winter Garden</span> Homes"
 heroLead: >-
   Winter Garden sits west of {city}, and our technicians drive out from the {city} office for every visit. We
   see both sides of the city: newly built homes in fast-growing communities and older houses near Plant Street.
