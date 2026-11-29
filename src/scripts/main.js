@@ -5,6 +5,20 @@
   "use strict";
   document.documentElement.classList.add("js");
 
+  /* Scroll fade-in ---------------------------------------------------------- */
+  window.__revealReady = true;
+  const revealTargets = document.querySelectorAll("main > section, main > .cta-band");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
+  }
+
   /* Mobile navigation ---------------------------------------------------- */
   const navToggle = document.querySelector("[data-nav-toggle]");
   const nav = document.getElementById("primary-nav");

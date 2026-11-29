@@ -9,7 +9,6 @@ import Icon from '../components/Icon.astro';
 import RatingWidget from '../components/RatingWidget.astro';
 import HoursTable from '../components/HoursTable.astro';
 import ContactForm from '../components/ContactForm.astro';
-import ServiceAreaList from '../components/ServiceAreaList.astro';
 import GbpSection from '../components/GbpSection.astro';
 import Directions from '../components/Directions.astro';
 import { site, primaryOffice, isMultiOffice } from '../config/site';
@@ -44,25 +43,20 @@ const description = `Request ${industry.categoryLong} service or an estimate. Of
   </section>
 
   <section class="section" aria-labelledby="next-title">
-    <div class="container split">
-      <div>
+    <div class="container">
+      <div class="section-head">
         <p class="eyebrow">{c.nextSteps.eyebrow}</p>
         <h2 id="next-title">{c.nextSteps.heading}</h2>
-        <ol class="next-steps">
-          {c.nextSteps.items.map((i) => <li><div><strong>{i.title}</strong><span>{i.text}</span></div></li>)}
-        </ol>
       </div>
-      <div>
-        <p class="eyebrow">{c.areasEyebrow}</p>
-        <h2 class="h-sub" id="areas-title">Cities we serve from {o.city}</h2>
-        <ServiceAreaList />
-      </div>
+      <ol class="next-steps next-steps--row">
+        {c.nextSteps.items.map((i) => <li><div><strong>{i.title}</strong><span>{i.text}</span></div></li>)}
+      </ol>
     </div>
   </section>
 
   {!isMultiOffice && (
     <Fragment>
-      <GbpSection link={false} />
+      <GbpSection link={false} onContactPage />
       <Directions heading={`Directions to our ${o.city} office`} intro={c.directionsIntro} routes={o.directions} light />
     </Fragment>
   )}

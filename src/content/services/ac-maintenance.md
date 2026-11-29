@@ -180,8 +180,8 @@ local:
   eyebrow: Why maintenance matters here
   heading: Central Florida is hard on air conditioners.
   image:
-    src: /images/maintenance-suburban-street.webp
-    alt: Quiet suburban street lined with houses and trees under a clear sky
+    src: /images/maintenance-florida-street.webp
+    alt: Sunny residential street lined with tile-roof homes and palm trees
     width: 1600
     height: 900
   items:

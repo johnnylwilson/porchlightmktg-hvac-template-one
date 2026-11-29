@@ -24,10 +24,10 @@ npm run preview   # serve dist/ at http://localhost:4321
 npm run images    # download the Pexels photos in tools/image-manifest.json into public/images/
 ```
 
-> **Images:** `npm run build` first runs `tools/fetch-images.mjs --build`, which downloads the Pexels photos in
+> **Images:** `npm run build` first runs `tools/fetch-images.mjs --build`, which downloads the Pexels, Unsplash and Pixabay photos in
 > `tools/image-manifest.json` over any file that is still a placeholder (on Vercel too). It never fails the build:
-> if a download fails, the placeholder stays and the build log explains why. For reliable downloads, add a free
-> `PEXELS_API_KEY` env var. Once you're happy with the photos, commit `public/images/` (and optionally set
+> if a download fails, the placeholder stays and the build log explains why. Each photo is compressed to under 100 KB. For reliable downloads, add the free
+> `PEXELS_API_KEY`, `UNSPLASH_ACCESS_KEY` and `PIXABAY_API_KEY` env vars. Once you're happy with the photos, commit `public/images/` (and optionally set
 > `SKIP_IMAGE_FETCH=1`).
 
 > **Duplicate content:** after `npm run build`, run `npm run check:duplicates` to list any 7-word passage of page

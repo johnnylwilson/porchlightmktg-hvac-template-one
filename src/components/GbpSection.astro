@@ -3,18 +3,23 @@
  * Google Business Profile section (docs/SEO-STRATEGY.md §9). One column set per office.
  * heading: fixed text for every office (e.g. a service focus keyword), or omit for "Office in {City}, {ST}".
  * link: whether the H2 links to the office's location page (Contact for single-office clients).
+ * onContactPage: no buttons and no business name (the page is already the contact page), plus an
+ *   "Other areas served" line linking the service-area pages for that office.
+ * No call button in GBP sections (review round 7).
  */
-import Icon from './Icon.astro';
 import { site, type Office } from '../config/site';
-import { contactHref, officeHref, telHref } from '../lib/urls';
+import { contactHref, officeHref, areaHref } from '../lib/urls';
+import { getAreas } from '../lib/content';
 
 interface Props {
   heading?: string;
   link?: boolean;
   offices?: Office[];
+  onContactPage?: boolean;
 }
 
-const { heading, link = true, offices = site.offices } = Astro.props;
+const { heading, link = true, offices = site.offices, onContactPage = false } = Astro.props;
+const areaPages = onContactPage ? (await getAreas()).filter((a) => a.data.page) : [];
 ---
 <section class="section section--surface" aria-labelledby="gbp-title-0" data-boilerplate>
   <div class="container">
@@ -24,12 +29,20 @@ const { heading, link = true, offices = site.offices } = Astro.props;
         <div class="gbp cta-last cta-last--wide">
           <div class="gbp__info cta-last__main">
             <h2 id={`gbp-title-${i}`}>{link ? <a href={officeHref(o)}>{text}</a> : text}</h2>
-            <address>{site.name}<br />{o.street}<br />{o.city}, {o.region} {o.zip}</address>
+            <address>{!onContactPage && <Fragment>{site.name}<br /></Fragment>}{o.street}<br />{o.city}, {o.region} {o.zip}</address>
             {site.showPlaceholders && <p class="small muted"><span class="ph-tag">Demo address</span></p>}
-            <div class="btn-row cta-last__cta">
-              <a class="btn btn--brand" href={contactHref()}>Contact us</a>
-              <a class="btn btn--outline" href={telHref(site.phone.e164)}><Icon name="phone" /> Call {site.phone.display}</a>
-            </div>
+            {onContactPage ? (() => {
+              const served = areaPages.filter((a) => a.data.office === o.slug);
+              return served.length > 0 && (
+                <p class="gbp__areas"><strong>Other areas served:</strong>{' '}
+                  {served.map((a, j) => <Fragment><a href={areaHref(a)!}>{a.data.city}</a>{j < served.length - 1 ? ', ' : ''}</Fragment>)}
+                </p>
+              );
+            })() : (
+              <div class="btn-row cta-last__cta">
+                <a class="btn btn--brand" href={contactHref()}>Contact us</a>
+              </div>
+            )}
           </div>
           {o.mapEmbedUrl ? (
             <iframe class="gbp__map" src={o.mapEmbedUrl} title={`Map of the ${o.city} office`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;width:100%"></iframe>

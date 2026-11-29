@@ -1143,13 +1143,16 @@ p + p { margin-top: var(--space-4); }
 * + .cta-band { padding-top: clamp(0.5rem, 0.25rem + 1vw, 1.25rem); }
 .section:has(+ .cta-band) { padding-bottom: clamp(2rem, 1.25rem + 2vw, 3rem); }
 
-/* Quick fade-in when a page loads (skipped for people who prefer reduced motion). */
+/* Sections fade in as they scroll into view (src/scripts/main.js adds .is-visible).
+   Only when JS is running (.reveal-on set in <head>) and the visitor hasn't asked for reduced motion.
+   If main.js hasn't run within 3s, .reveal-all shows everything (safety net). */
 @media (prefers-reduced-motion: no-preference) {
-  main { animation: page-fade-in 0.4s ease-out both; }
-}
-@keyframes page-fade-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  .reveal-on main > section, .reveal-on main > .cta-band {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal-on main > section.is-visible, .reveal-on main > .cta-band.is-visible,
+  .reveal-all main > section, .reveal-all main > .cta-band { opacity: 1; transform: none; }
 }
 
 /* Service-area dispatch map (src/components/DispatchMap.astro) */
@@ -1170,3 +1173,23 @@ p + p { margin-top: var(--space-4); }
 .dispatch-map__legend rect { fill: var(--color-white); stroke: var(--color-line); }
 .dispatch-map__legend text { font-size: 16px; font-weight: 600; fill: var(--color-charcoal); }
 .dispatch-map figcaption { margin-top: var(--space-3); font-size: var(--fs-300); color: var(--color-muted); }
+
+/* ==========================================================================
+   Review round 7
+   ========================================================================== */
+
+/* Contact page: "What happens next" as one full-width row of numbered cards */
+.next-steps--row { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-5); margin-top: 0; }
+.next-steps--row li {
+  grid-template-columns: 2.5rem 1fr; align-items: start; padding: var(--space-5);
+  border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-white);
+}
+.next-steps--row li::before {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: var(--color-surface); font-size: 1rem;
+}
+.next-steps--row strong { font-size: 1.0625rem; margin-bottom: var(--space-1); }
+
+/* GBP section on the contact page: other service areas, linked */
+.gbp__areas { margin-top: var(--space-5); font-size: var(--fs-400, 1rem); color: var(--color-charcoal); line-height: 1.7; }
+.gbp__areas a { color: var(--color-blue-700); font-weight: 600; }

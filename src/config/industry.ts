@@ -145,7 +145,6 @@ export const industry = {
         { title: 'You get a reminder', text: 'A reminder lands the day before your visit, and another message when your technician is close.' },
       ],
     },
-    areasEyebrow: 'Service areas',
     directionsIntro: 'How to reach us from downtown Orlando and from the I-4 / Ivanhoe Village area.',
   },
 

@@ -20,6 +20,11 @@ const { title, description, current = '', ogType, schemas, articleSection } = As
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} ogType={ogType} schemas={schemas} articleSection={articleSection} />
+    {/* Scroll fade-in: hide sections only once we know JS runs; reveal everything after 3s as a safety net. */}
+    <script is:inline>
+      document.documentElement.classList.add('reveal-on');
+      setTimeout(function () { if (!window.__revealReady) document.documentElement.classList.add('reveal-all'); }, 3000);
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>

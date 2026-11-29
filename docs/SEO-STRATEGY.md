@@ -250,6 +250,13 @@ Built in `src/lib/schema.ts` from the values in `src/config/site.ts`, serialized
 ## 19. Review round 6
 
 - **CTA bands** sit close to the section above (small top padding); the band's colored box provides the separation.
-- **Page fade-in:** `main` fades in over 0.4s on load, skipped when the visitor prefers reduced motion.
+- **Scroll fade-in:** each section fades and rises in as it scrolls into view (sections already on screen fade in on load). Skipped when the visitor prefers reduced motion; never hides content if JavaScript doesn't run.
 - **Blog:** every service has at least one real post. Placeholder cards are off (`src/data/placeholder-posts.json` is empty).
 - **Images:** every photo is viewed before use (docs/IMAGE-SOURCES.md).
+
+## 20. Review round 7
+
+- **GBP sections:** no call button anywhere. On the Contact page the GBP section has no buttons and no business name
+  (it's already the contact page), and adds "Other areas served:" with each service-area page linked.
+- **Contact page:** "What happens next" is a single full-width row of numbered steps; the service-area column is gone.
+- **Images:** Pexels, Unsplash and Pixabay are all supported; each image is under 100 KB and has alt text.
