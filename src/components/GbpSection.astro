@@ -18,10 +18,12 @@ interface Props {
   link?: boolean;
   offices?: Office[];
   onContactPage?: boolean;
+  /** Add "Other areas served" (linked service-area pages for that office). On by default on Contact. */
+  showAreas?: boolean;
 }
 
-const { heading, link = true, offices = site.offices, onContactPage = false } = Astro.props;
-const areaPages = onContactPage ? (await getAreas()).filter((a) => a.data.page) : [];
+const { heading, link = true, offices = site.offices, onContactPage = false, showAreas = onContactPage } = Astro.props;
+const areaPages = showAreas ? (await getAreas()).filter((a) => a.data.page) : [];
 ---
 <section class="section section--surface" aria-labelledby="gbp-title-0" data-boilerplate>
   <div class="container">
@@ -34,14 +36,15 @@ const areaPages = onContactPage ? (await getAreas()).filter((a) => a.data.page) 
             <p class="gbp__label">Address</p>
             <address>{o.street}<br />{o.city}, {o.region} {o.zip}</address>
             {site.showPlaceholders && <p class="small muted"><span class="ph-tag">Demo address</span></p>}
-            {onContactPage ? (() => {
+            {showAreas && (() => {
               const served = areaPages.filter((a) => a.data.office === o.slug);
               return served.length > 0 && (
                 <p class="gbp__areas"><strong>Other areas served:</strong>{' '}
                   {served.map((a, j) => <Fragment><a href={areaHref(a)!}>{a.data.city}</a>{j < served.length - 1 ? ', ' : ''}</Fragment>)}
                 </p>
               );
-            })() : (
+            })()}
+            {!onContactPage && (
               <div class="btn-row cta-last__cta">
                 <a class="btn btn--brand" href={contactHref()}>Contact us</a>
               </div>

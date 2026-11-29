@@ -175,8 +175,8 @@ local needs → why us → process → reviews → final CTA → GBP section (ne
 
 - No breadcrumbs. No eyebrow such as "office location · staffed…".
 - A small **review widget** in the banner (stars + review count from GBP) instead of a full reviews section.
-- NAP + hours, GBP map section, service-area cities each linked to their page,
-  **directions from two nearby high-traffic areas**, each naming 1–2 local non-chain businesses.
+- NAP + hours, GBP map section with an "Other areas served:" line linking that office's service-area pages (no
+  separate cities section, no business name in the address), **directions from two nearby high-traffic areas**, each naming 1–2 local non-chain businesses.
 - No services section, no "about this office" section, no reviews section, no FAQ.
 
 ## 13. About page
