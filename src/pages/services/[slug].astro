@@ -50,11 +50,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const schema = serviceNode(Astro.site!, { name: `${d.name} in ${h1.location}`, serviceType: d.name, url: canonical, areaServed: cities, description: d.heroLead });
 
 const posts = await getPostsForService(service.id, 3);
-const cards: CardItem[] = posts.map((p) => ({ category: d.name, title: p.data.title, href: postHref(p) }));
+const cards: CardItem[] = posts.map((p) => ({ category: d.name, title: p.data.title, href: postHref(p), image: p.data.heroImage }));
 if (site.showPlaceholders) {
   for (const ph of placeholderPosts.filter((x) => x.categorySlug === service.id)) {
     if (cards.length >= 3) break;
-    cards.push({ category: d.name, title: ph.title, href: null });
+    cards.push({ category: d.name, title: ph.title, href: null, image: d.blockImage });
   }
 }
 const ctaLabel = d.ctaLabel ?? 'Schedule Service';
@@ -78,44 +78,37 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
 
   <FormProcessSection formId={`request-${service.id}`} preset={service.id} formHeading={d.process.formHeading} eyebrow={d.process.eyebrow} heading={d.process.heading} intro={d.process.intro} steps={d.process.steps} />
 
-  <section class="section" aria-labelledby="signs-title">
+  <section class="section section--light" aria-labelledby="signs-title">
     <div class="container signs">
       <div>
         <p class="eyebrow">{d.signs.eyebrow}</p>
         <h2 id="signs-title">{d.signs.heading}</h2>
         <p class="muted" style="margin-top:1rem">{d.signs.intro}</p>
-      </div>
-      <div>
-        <ul class="signs__list">
-          {d.signs.items.map((s) => <li><strong>{s.title}</strong><span>{s.text}</span></li>)}
-        </ul>
         <p class="signs__urgent" set:html={d.signs.urgent} />
       </div>
+      <ul class="signs__list">
+        {d.signs.items.map((s) => <li><strong>{s.title}</strong><span>{s.text}</span></li>)}
+      </ul>
     </div>
   </section>
 
-  <section class="section section--light" aria-labelledby="included-title">
-    <div class="container">
-      <div class="split split--wide-media">
-        <div class="split__content">
-          <p class="eyebrow">{d.included.eyebrow}</p>
-          <h2 id="included-title">{d.included.heading}</h2>
-          <p class="lead">{d.included.lead}</p>
-        </div>
-        <figure class="split__media">
-          <img src={d.included.image.src} alt={d.included.image.alt} width={d.included.image.width} height={d.included.image.height} loading="lazy" decoding="async" />
-        </figure>
+  <section class="section" aria-labelledby="included-title">
+    <div class="container included">
+      <div>
+        <p class="eyebrow">{d.included.eyebrow}</p>
+        <h2 id="included-title">{d.included.heading}</h2>
+        <p class="lead">{d.included.lead}</p>
+        <CtaPair scheduleLabel={ctaLabel} service={service.id} />
       </div>
-      <div class="scope" style="margin-top:3rem">
+      <ul class="included__list">
         {d.included.items.map((i) => (
-          <div class="scope__item"><Icon name={i.icon} /><div><h3>{i.title}</h3><p>{i.text}</p></div></div>
+          <li class="scope__item"><Icon name={i.icon} /><div><h3>{i.title}</h3><p>{i.text}</p></div></li>
         ))}
-      </div>
-      <div style="margin-top:2.5rem"><CtaPair scheduleLabel={ctaLabel} service={service.id} /></div>
+      </ul>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="options-title">
+  <section class="section section--light" aria-labelledby="options-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">{d.comparison.eyebrow}</p>
@@ -140,13 +133,14 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
       <div class="section-head">
         <p class="eyebrow">{d.pricing.eyebrow}</p>
         <h2 id="pricing-title">{d.pricing.heading}</h2>
-        <p>{d.pricing.intro}</p>
       </div>
       <dl class="factors">
         {d.pricing.factors.map((f) => <div><dt>{f.title}</dt><dd>{f.text}</dd></div>)}
       </dl>
-      <div class="pricing-note"><p set:html={d.pricing.note} /></div>
-      <div style="margin-top:2rem"><CtaPair scheduleLabel={ctaLabel} service={service.id} /></div>
+      <div class="pricing-note">
+        <p set:html={d.pricing.note} />
+        <CtaPair scheduleLabel={ctaLabel} service={service.id} />
+      </div>
     </div>
   </section>
 

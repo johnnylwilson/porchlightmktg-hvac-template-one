@@ -32,6 +32,8 @@ const { post } = Astro.props;
 const service = await getEntry('services', post.data.category.id);
 if (!service) throw new Error(`Post "${post.id}" has unknown category "${post.data.category.id}"`);
 const category = service.data.name;
+// Every post needs a featured image (schema) AND at least one image in the body (SEO-STRATEGY §10).
+if (!/<img\b|!\[[^\]]*\]\(/.test(post.body ?? '')) throw new Error(`Post "${post.id}" has no in-content image.`);
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -48,11 +50,11 @@ const schema = blogPostingNode(Astro.site!, {
 const related: CardItem[] = (await getPostsForService(service.id, 4))
   .filter((p) => p.id !== post.id)
   .slice(0, 3)
-  .map((p) => ({ category, title: p.data.title, href: postHref(p) }));
+  .map((p) => ({ category, title: p.data.title, href: postHref(p), image: p.data.heroImage }));
 if (site.showPlaceholders) {
   for (const ph of placeholderPosts.filter((x) => x.categorySlug === service.id)) {
     if (related.length >= 2) break;
-    related.push({ category, title: ph.title, href: null });
+    related.push({ category, title: ph.title, href: null, image: service.data.blockImage });
   }
 }
 ---

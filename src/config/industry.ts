@@ -40,7 +40,7 @@ export const industry = {
       before: ['Warm rooms and sticky humidity', 'Vague "could be a few things" answers', 'Waiting all day for an arrival'],
       afterTitle: 'What we aim for instead',
       after: ['Dependable comfort, room to room', 'Findings shown and written down', 'A confirmed arrival window'],
-      image: { src: '/images/homeowner-hvac-consultation.webp', alt: 'Two people reviewing paperwork together at a table at home', width: 1200, height: 900 },
+      image: { src: '/images/home-technician-servicing-ac.webp', alt: 'Technician servicing an air conditioning unit with hand tools', width: 1000, height: 1200 },
     },
     services: { eyebrow: 'Services', heading: 'Heating and cooling services' },
     why: {
@@ -92,7 +92,7 @@ export const industry = {
     h1: 'A local crew that',
     h1Highlight: 'explains the work.',
     lead: `We're a ${city} heating and cooling company built on one simple rule: explain the problem the way you'd want it explained to your own family.`,
-    heroImage: { src: '/images/hvac-team-placeholder.webp', alt: 'Group of workers in safety gear talking together outdoors', width: 1200, height: 1000 },
+    heroImage: { src: '/images/about-hero-technician.webp', alt: 'Technician repairing an outdoor air conditioning unit on a rooftop', width: 1200, height: 1000 },
     approach: {
       eyebrow: 'Our approach',
       heading: 'How we run every job.',
@@ -109,23 +109,11 @@ export const industry = {
       heading: 'Licensed, insured and accountable.',
       intro: "Values come from the intake form. Never substitute logos or claims that can't be verified.",
     },
-    team: {
-      eyebrow: 'The team',
-      heading: "The people you'll talk to.",
-      note: 'Shown only when the client supplies staff photos (used with consent).',
-      /** Empty array hides the section. */
-      members: [
-        { name: 'Team member name', role: 'Owner', image: '/images/team-member-placeholder-1.webp', alt: 'Portrait placeholder for the owner' },
-        { name: 'Team member name', role: 'Service manager', image: '/images/team-member-placeholder-2.webp', alt: 'Portrait placeholder for the service manager' },
-        { name: 'Team member name', role: 'Lead technician', image: '/images/team-member-placeholder-3.webp', alt: 'Portrait placeholder for a lead technician' },
-        { name: 'Team member name', role: 'Office coordinator', image: '/images/team-member-placeholder-4.webp', alt: 'Portrait placeholder for the office coordinator' },
-      ],
-    },
     reviewsHeading: "In our customers' words.",
     howWeWork: {
       eyebrow: 'How we work',
       heading: 'Small habits that add up to fewer callbacks.',
-      image: { src: '/images/service-van-residential-street.webp', alt: 'White van parked on a quiet tree-lined street', width: 1600, height: 900 },
+      image: { src: '/images/about-technician-testing-unit.webp', alt: 'Technician testing an air conditioning unit with a multimeter outdoors', width: 1000, height: 1200 },
       items: [
         { strong: 'One technician owns your job', text: 'from diagnosis to final test, so nothing gets lost in a hand-off.' },
         { strong: 'Trucks are stocked', text: 'with the parts Florida systems fail most often.' },
@@ -141,7 +129,7 @@ export const industry = {
         'We know which neighborhoods tend to have attic air handlers, which older homes have undersized returns, and how afternoon storms affect outdoor equipment.',
       ],
     },
-    cta: { heading: 'Meet the team in person.', text: "Schedule a visit and see how we work. If it's not urgent, a maintenance check is a good place to start." },
+    cta: { heading: 'See how we work, firsthand.', text: "Schedule a visit and see how we work. If it's not urgent, a maintenance check is a good place to start." },
   },
 
   contact: {

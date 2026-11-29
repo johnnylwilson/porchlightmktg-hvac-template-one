@@ -2,103 +2,177 @@
   "_readme": "Source of truth for stock photos. `npm run images` downloads each Pexels photo and writes public/images/<slot> at the slot size. Keep docs/IMAGE-SOURCES.md in sync. Pexels License: free to use, no attribution required; don't imply people shown endorse or work for the business.",
   "images": [
     {
-      "slot": "hvac-technician-outdoor-unit.webp", "width": 1200, "height": 1000,
-      "pexelsId": 32497161, "pexelsUrl": "https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/",
-      "photographer": "Kathleen Austin Kuhn", "source": "5472x3648 landscape",
+      "slot": "hvac-technician-outdoor-unit.webp",
+      "width": 1200,
+      "height": 1000,
+      "pexelsId": 32497161,
+      "pexelsUrl": "https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/",
+      "photographer": "Kathleen Austin Kuhn",
+      "source": "5472x3648 landscape",
       "alt": "Technician inspecting an outdoor air conditioning unit beside a home",
       "usedOn": "Home → hero"
     },
     {
-      "slot": "homeowner-hvac-consultation.webp", "width": 1200, "height": 900,
-      "pexelsId": 7821735, "pexelsUrl": "https://www.pexels.com/photo/a-woman-guiding-the-man-while-filling-up-the-form-7821735/",
-      "photographer": "RDNE Stock project", "source": "6520x4347 landscape",
-      "alt": "Two people reviewing paperwork together at a table at home",
+      "slot": "home-technician-servicing-ac.webp",
+      "width": 1000,
+      "height": 1200,
+      "pexelsId": 5463580,
+      "pexelsUrl": "https://www.pexels.com/photo/man-repairing-an-aircon-5463580/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "4000x6000 portrait",
+      "alt": "Technician servicing an air conditioning unit with hand tools",
       "usedOn": "Home → problem/outcome section"
     },
     {
-      "slot": "residential-ac-repair.webp", "width": 1200, "height": 900,
-      "pexelsId": 5463575, "pexelsUrl": "https://www.pexels.com/photo/man-checking-an-air-conditioner-5463575/",
-      "photographer": "José Andrés Pacheco Cortes", "source": "5293x3760 landscape",
+      "slot": "residential-ac-repair.webp",
+      "width": 1200,
+      "height": 900,
+      "pexelsId": 5463575,
+      "pexelsUrl": "https://www.pexels.com/photo/man-checking-an-air-conditioner-5463575/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "5293x3760 landscape",
       "alt": "Technician using a manifold gauge to check an outdoor air conditioner",
       "usedOn": "AC Repair → hero"
     },
     {
-      "slot": "hvac-technician-air-handler.webp", "width": 1200, "height": 800,
-      "pexelsId": 32588555, "pexelsUrl": "https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/",
-      "photographer": "Bulat843", "source": "2268x4032 portrait — check crop",
+      "slot": "hvac-technician-air-handler.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 32588555,
+      "pexelsUrl": "https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/",
+      "photographer": "Bulat843",
+      "source": "2268x4032 portrait — check crop",
       "alt": "Technician performing maintenance on an indoor air conditioning unit",
       "usedOn": "Service blocks → AC Repair (Home, Winter Park); AC Repair → What's included"
     },
     {
-      "slot": "ac-installation-new-system.webp", "width": 1200, "height": 800,
-      "pexelsId": 7347538, "pexelsUrl": "https://www.pexels.com/photo/man-in-gray-t-shirt-fixing-the-aircon-7347538/",
-      "photographer": "Richard Low Hong", "source": "8256x5504 landscape",
+      "slot": "ac-installation-new-system.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 7347538,
+      "pexelsUrl": "https://www.pexels.com/photo/man-in-gray-t-shirt-fixing-the-aircon-7347538/",
+      "photographer": "Richard Low Hong",
+      "source": "8256x5504 landscape",
       "alt": "Technician working on an outdoor air conditioning unit mounted on a building wall",
       "usedOn": "Service blocks → AC Installation"
     },
     {
-      "slot": "condenser-coil-cleaning.webp", "width": 1200, "height": 800,
-      "pexelsId": 6471914, "pexelsUrl": "https://www.pexels.com/photo/close-up-shot-of-a-man-working-6471914/",
-      "photographer": "José Andrés Pacheco Cortes", "source": "3875x5890 portrait — check crop",
+      "slot": "condenser-coil-cleaning.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 6471914,
+      "pexelsUrl": "https://www.pexels.com/photo/close-up-shot-of-a-man-working-6471914/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "3875x5890 portrait — check crop",
       "alt": "Technician kneeling beside an outdoor unit with HVAC service tools",
       "usedOn": "Service blocks → AC Maintenance"
     },
     {
-      "slot": "ductless-mini-split-living-room.webp", "width": 1200, "height": 800,
-      "pexelsId": 16592625, "pexelsUrl": "https://www.pexels.com/photo/air-conditioner-in-a-house-16592625/",
-      "photographer": "Airam Dato-on", "source": "2048x3072 portrait — check crop",
+      "slot": "ductless-mini-split-living-room.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 16592625,
+      "pexelsUrl": "https://www.pexels.com/photo/air-conditioner-in-a-house-16592625/",
+      "photographer": "Airam Dato-on",
+      "source": "2048x3072 portrait — check crop",
       "alt": "Wall-mounted ductless air conditioner in a home",
       "usedOn": "Service blocks → Ductless Systems"
     },
     {
-      "slot": "commercial-rooftop-units.webp", "width": 1200, "height": 800,
-      "pexelsId": 30118609, "pexelsUrl": "https://www.pexels.com/photo/aerial-view-of-industrial-building-roof-30118609/",
-      "photographer": "Elly Sartain", "source": "3623x5534 portrait — check crop",
+      "slot": "commercial-rooftop-units.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 30118609,
+      "pexelsUrl": "https://www.pexels.com/photo/aerial-view-of-industrial-building-roof-30118609/",
+      "photographer": "Elly Sartain",
+      "source": "3623x5534 portrait — check crop",
       "alt": "High-angle view of HVAC units on an industrial building roof",
       "usedOn": "Service blocks → Commercial HVAC"
     },
     {
-      "slot": "service-van-residential-street.webp", "width": 1600, "height": 900,
-      "pexelsId": 13297280, "pexelsUrl": "https://www.pexels.com/photo/white-van-parked-on-the-street-13297280/",
-      "photographer": "Timothy Huliselan", "source": "4000x3000 landscape",
-      "alt": "White van parked on a quiet tree-lined street",
+      "slot": "about-technician-testing-unit.webp",
+      "width": 1000,
+      "height": 1200,
+      "pexelsId": 5463585,
+      "pexelsUrl": "https://www.pexels.com/photo/a-person-with-a-hat-sitting-on-the-floor-holding-a-unit-switch-5463585/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "4000x6000 portrait",
+      "alt": "Technician testing an air conditioning unit with a multimeter outdoors",
       "usedOn": "About → How we work"
     },
     {
-      "slot": "central-florida-home-exterior.webp", "width": 1600, "height": 900,
-      "pexelsId": 8031875, "pexelsUrl": "https://www.pexels.com/photo/trees-behind-a-house-8031875/",
-      "photographer": "Curtis Adams", "source": "5472x3648 landscape",
+      "slot": "central-florida-home-exterior.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 8031875,
+      "pexelsUrl": "https://www.pexels.com/photo/trees-behind-a-house-8031875/",
+      "photographer": "Curtis Adams",
+      "source": "5472x3648 landscape",
       "alt": "Single-story house with a front lawn and surrounding trees",
       "usedOn": "AC Repair → Florida conditions section"
     },
     {
-      "slot": "florida-summer-humidity.webp", "width": 1200, "height": 800,
-      "pexelsId": 8406983, "pexelsUrl": "https://www.pexels.com/photo/a-concrete-road-on-residential-area-8406983/",
-      "photographer": "Tara Winstead", "source": "5691x3794 landscape",
+      "slot": "florida-summer-humidity.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 8406983,
+      "pexelsUrl": "https://www.pexels.com/photo/a-concrete-road-on-residential-area-8406983/",
+      "photographer": "Tara Winstead",
+      "source": "5691x3794 landscape",
       "alt": "Residential street lined with palm trees under a clear sky",
       "usedOn": "Winter Park → common local needs"
     },
     {
-      "slot": "hvac-team-placeholder.webp", "width": 1200, "height": 1000,
-      "pexelsId": 36574302, "pexelsUrl": "https://www.pexels.com/photo/diverse-construction-team-collaborating-outdoors-36574302/",
-      "photographer": "Harrun Muhammad", "source": "3167x5631 portrait — check crop",
-      "alt": "Group of workers in safety gear talking together outdoors",
-      "usedOn": "About → hero (template only — client sites must use their real team photo)"
+      "slot": "about-hero-technician.webp",
+      "width": 1200,
+      "height": 1000,
+      "pexelsId": 5463587,
+      "pexelsUrl": "https://www.pexels.com/photo/repairman-repairing-a-air-conditioner-5463587/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "4840x4000 landscape",
+      "alt": "Technician repairing an outdoor air conditioning unit on a rooftop",
+      "usedOn": "About → hero"
     },
     {
-      "slot": "thermostat-comfortable-home.webp", "width": 1600, "height": 900,
-      "pexelsId": 27638181, "pexelsUrl": "https://www.pexels.com/photo/a-digital-thermostat-on-a-wall-next-to-a-window-27638181/",
-      "photographer": "rebornfilmes (Pexels username — confirm display name on the photo page)", "source": "size not yet confirmed",
+      "slot": "thermostat-comfortable-home.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 27638181,
+      "pexelsUrl": "https://www.pexels.com/photo/a-digital-thermostat-on-a-wall-next-to-a-window-27638181/",
+      "photographer": "rebornfilmes (Pexels username — confirm display name on the photo page)",
+      "source": "size not yet confirmed",
       "alt": "Digital thermostat on a wall next to a window",
       "usedOn": "Blog index → featured post; Blog post → hero"
+    },
+    {
+      "slot": "blog-refrigerant-gauge.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 6471912,
+      "pexelsUrl": "https://www.pexels.com/photo/person-holding-a-pressure-gauge-6471912/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "3823x5467 portrait — check crop",
+      "alt": "Technician adjusting a refrigerant manifold gauge during air conditioning maintenance",
+      "usedOn": "Blog post (AC blowing warm air) → in-content image"
     }
   ],
   "stillNeeded": [
-    { "slot": "air-filter-replacement.webp", "width": 1200, "height": 800, "usedOn": "Service blocks → Indoor Air Quality", "note": "No suitable logo-free Pexels match found yet. Try searches: 'air purifier', 'hvac filter', 'clean air home'." }
+    {
+      "slot": "air-filter-replacement.webp",
+      "width": 1200,
+      "height": 800,
+      "usedOn": "Service blocks → Indoor Air Quality",
+      "note": "No suitable logo-free Pexels match found yet. Try searches: 'air purifier', 'hvac filter', 'clean air home'."
+    }
   ],
   "keptAsPlaceholders": [
-    { "slot": "team-member-placeholder-1…4.webp", "reason": "Individual staff portraits must be the client's real people. Stock faces presented as named staff would misrepresent the business." },
-    { "slot": "og-placeholder.jpg", "reason": "Generated social card; replace per client with a branded image." },
-    { "slot": "service-area-map.svg", "reason": "Original illustration, not a photo." }
+    {
+      "slot": "og-placeholder.jpg",
+      "reason": "Generated social card; replace per client with a branded image."
+    },
+    {
+      "slot": "service-area-map.svg",
+      "reason": "Original illustration, not a photo."
+    }
   ]
 }

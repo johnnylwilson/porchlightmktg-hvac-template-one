@@ -172,7 +172,7 @@ local needs → why us → process → reviews → final CTA → GBP section (ne
 
 ## 13. About page
 
-Order: Hero → Story → Credentials → Team → Reviews → How we work → Local roots → Final CTA → GBP section.
+Order: Hero → Story → Credentials → Reviews → How we work → Local roots → Final CTA → GBP section (no team section for now).
 No customer-promises section and no unverifiable metric bands.
 
 ## 14. Unchanged from the original contract
@@ -181,3 +181,17 @@ One H1 per page, logical H2–H4, unique titles and meta descriptions, placehold
 `noindex, nofollow` on every preview page, descriptive alt text, width/height on images, LocalBusiness schema on
 Home/About/Contact/Location pages only, Service schema on service and service-area pages (provider referenced by
 `@id`, no address), `BlogPosting` schema on posts.
+
+
+## 15. Layout rules (review round 3)
+
+- **Image beside content = same height.** Any image in a left/right column fills the height of the content column
+  next to it (enforced in `global.css`; the image crops with `object-fit: cover`). On mobile, images stack with a fixed ratio.
+- **Neighbouring sections never share a background.** Alternate white / light tint / dark / blue tint. The trust strip is tinted.
+- **Every blog post has two images:** a featured image (shown on blog cards, the blog index and the post hero) and at
+  least one in-content image. The build fails if the body has no image.
+- **No team section** until team information is collected from the client.
+- **No one-word copy.** Every step, card and list item has a full, specific sentence. Content schemas are strict so
+  that an unquoted comma in YAML (`{ title: …, text: … }`) fails the build instead of silently truncating text.
+- **Service-page sections stay simple:** "What's included" = heading, lead and CTA (left) + scope items (right), with no image.
+  Pricing = heading, factors, and one note box holding the quoting explanation and the CTA pair.

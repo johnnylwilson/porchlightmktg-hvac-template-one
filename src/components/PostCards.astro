@@ -12,6 +12,7 @@ const { items } = Astro.props;
 <div class="post-grid">
   {items.map((p) => (
     <article class="post-card">
+      {p.image && <img class="post-card__image" src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />}
       <span class="post-category">{p.category}</span>
       {p.href ? (
         <Fragment>

@@ -70,10 +70,22 @@ process:
   eyebrow: Service process
   heading: How a Winter Park visit works.
   steps:
-    - { title: Request service, text: "Call or book online, and mention any gate codes or HOA rules." }
-    - { title: Confirm appointment, text: "We confirm an arrival window and text when we leave the {city} office." }
-    - { title: Diagnose, text: Testing, findings and written options before work begins. }
-    - { title: Complete the work, text: "Approved work completed, tested and cleaned up." }
+    - title: Request service
+      text: >-
+        Call or book online and tell us what you're noticing. Mention gate codes, HOA access rules or pets so your
+        technician can get straight to work.
+    - title: Confirm appointment
+      text: >-
+        We confirm an arrival window by call or text, then send a heads-up when your technician leaves the {city}
+        office for Winter Park.
+    - title: Diagnose
+      text: >-
+        Your technician tests airflow, electrical components and refrigerant levels, then explains what's wrong and
+        gives you written options with prices before any work begins.
+    - title: Complete the work
+      text: >-
+        Once you approve, we finish the repair or service, check that the system is cooling properly and clean up
+        before we leave.
 
 reviewsHeading: Reviews from customers in and around Winter Park.
 

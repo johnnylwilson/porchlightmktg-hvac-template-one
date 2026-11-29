@@ -10,8 +10,10 @@ import { defineCollection, reference, z } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 
 const image = z.object({ src: z.string(), alt: z.string(), width: z.number(), height: z.number() });
-const titled = z.object({ title: z.string(), text: z.string() });
-const faq = z.object({ q: z.string(), a: z.string() });
+// .strict(): an unquoted comma in a YAML `{ title: …, text: … }` entry creates an extra key. Strict objects turn
+// that silent truncation into a build error.
+const titled = z.object({ title: z.string(), text: z.string() }).strict();
+const faq = z.object({ q: z.string(), a: z.string() }).strict();
 
 const services = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
@@ -32,9 +34,9 @@ const services = defineCollection({
     ctaLabel: z.string().optional(),
     process: z.object({ eyebrow: z.string(), heading: z.string(), intro: z.string(), formHeading: z.string(), steps: z.array(titled) }).optional(),
     signs: z.object({ eyebrow: z.string(), heading: z.string(), intro: z.string(), items: z.array(titled), urgent: z.string() }).optional(),
-    included: z.object({ eyebrow: z.string(), heading: z.string(), lead: z.string(), image, items: z.array(titled.extend({ icon: z.string() })) }).optional(),
+    included: z.object({ eyebrow: z.string(), heading: z.string(), lead: z.string(), items: z.array(z.object({ icon: z.string(), title: z.string(), text: z.string() }).strict()) }).optional(),
     comparison: z.object({ eyebrow: z.string(), heading: z.string(), intro: z.string(), caption: z.string(), columns: z.array(z.string()), rows: z.array(z.object({ label: z.string(), cells: z.array(z.string()) })) }).optional(),
-    pricing: z.object({ eyebrow: z.string(), heading: z.string(), intro: z.string(), factors: z.array(titled), note: z.string() }).optional(),
+    pricing: z.object({ eyebrow: z.string(), heading: z.string(), factors: z.array(titled), note: z.string() }).optional(),
     why: z.object({ eyebrow: z.string(), heading: z.string(), items: z.array(titled) }).optional(),
     reviewsHeading: z.string().optional(),
     local: z.object({ eyebrow: z.string(), heading: z.string(), items: z.array(titled), image }).optional(),

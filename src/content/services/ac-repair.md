@@ -66,7 +66,7 @@ signs:
     - { title: New noises, text: "Buzzing, grinding, rattling or a loud click at start-up." }
     - { title: Ice on lines or coil, text: Frost on the copper lines or at the indoor unit. }
     - { title: Sticky indoor air, text: "The house feels damp even when it's cool." }
-    - { title: Higher bills, same use, text: Electric costs jump without a change in habits. }
+    - { title: "Higher bills, same use", text: "Electric costs jump without a change in habits." }
   urgent: >-
     <strong>Turn the system off and call</strong> if you smell burning, see ice building on the outdoor lines,
     or the outdoor fan isn't spinning while the unit hums. These situations call for emergency AC repair rather
@@ -78,11 +78,6 @@ included:
   lead: >-
     You shouldn't have to guess what you're paying for. Here's what happens on every visit, whether it's a quick
     fix or a more involved HVAC repair.
-  image:
-    src: /images/hvac-technician-air-handler.webp
-    alt: Technician performing maintenance on an indoor air conditioning unit
-    width: 1200
-    height: 800
   items:
     - { icon: search, title: Diagnosis, text: "Electrical, airflow and refrigerant tests on the indoor and outdoor units, plus thermostat and drain checks." }
     - { icon: clipboard, title: Recommendations, text: "A written summary of what failed, why, and your options — with a price for each before work starts." }
@@ -116,9 +111,6 @@ comparison:
 pricing:
   eyebrow: Pricing factors
   heading: What affects AC repair cost.
-  intro: >-
-    We don't publish one-size-fits-all prices because two capacitor jobs can be very different. Here's what
-    actually changes the number on your quote.
   factors:
     - { title: The failed part, text: "Small electrical components cost far less than motors, coils or compressors." }
     - { title: Refrigerant type & amount, text: "Older refrigerants are costlier, and leaks must be found before recharging." }
@@ -127,8 +119,9 @@ pricing:
     - { title: Timing, text: "After-hours and weekend visits may carry a different rate, confirmed when you book." }
     - { title: Warranty coverage, text: "Parts still under manufacturer warranty can reduce your cost to labor only." }
   note: >-
-    <strong>How quoting works:</strong> diagnosis comes first, then a written price you approve before any repair
-    begins. Nothing is added without your OK.
+    <strong>How quoting works:</strong> we don't publish fixed prices because every system is different.
+    Diagnosis comes first, then you approve a written price before any repair begins — nothing is added without
+    your OK.
 
 why:
   eyebrow: Why choose us for AC repair

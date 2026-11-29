@@ -1,5 +1,5 @@
 ---
-/** About. Order: Hero → Story → Credentials → Team → Reviews → How we work → Local roots → Final CTA → GBP. */
+/** About. Order: Hero → Story → Credentials → Reviews → How we work → Local roots → Final CTA → GBP. (Team section removed: no team info collected.) */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaPair from '../components/CtaPair.astro';
 import RatingWidget from '../components/RatingWidget.astro';
@@ -14,7 +14,7 @@ import { businessNode } from '../lib/schema';
 const a = industry.about;
 const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((x) => `${x.data.city}, ${x.data.region}`)];
 const title = `About ${site.name} | Local ${industry.category} Team in ${primaryOffice.city}, ${primaryOffice.region}`;
-const description = `How ${site.name} works: our approach, credentials, team and local roots in ${primaryOffice.city} and nearby communities.`;
+const description = `How ${site.name} works: our approach, credentials, reviews and local roots in ${primaryOffice.city} and nearby communities.`;
 ---
 <BaseLayout title={title} description={description} current="about" schemas={[businessNode(Astro.site!, cities)]}>
   <section class="page-hero" aria-labelledby="page-title">
@@ -58,31 +58,9 @@ const description = `How ${site.name} works: our approach, credentials, team and
     </div>
   </section>
 
-  {a.team.members.length > 0 && (
-    <section class="section" aria-labelledby="team-title">
-      <div class="container">
-        <div class="section-head section-head--split">
-          <div>
-            <p class="eyebrow">{a.team.eyebrow}</p>
-            <h2 id="team-title">{a.team.heading}</h2>
-          </div>
-          {site.showPlaceholders && <p class="muted" style="max-width:24rem"><span class="ph-tag">Optional section</span> {a.team.note}</p>}
-        </div>
-        <div class="team-grid">
-          {a.team.members.map((m) => (
-            <figure>
-              <img src={m.image} alt={m.alt} width="600" height="720" loading="lazy" decoding="async" />
-              <figcaption><strong>{m.name}</strong><span>{m.role}</span></figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
+  <ReviewsSection heading={a.reviewsHeading} light={false} />
 
-  <ReviewsSection heading={a.reviewsHeading} />
-
-  <section class="section" aria-labelledby="different-title">
+  <section class="section section--light" aria-labelledby="different-title">
     <div class="container split">
       <figure class="split__media">
         <img src={a.howWeWork.image.src} alt={a.howWeWork.image.alt} width={a.howWeWork.image.width} height={a.howWeWork.image.height} loading="lazy" decoding="async" />

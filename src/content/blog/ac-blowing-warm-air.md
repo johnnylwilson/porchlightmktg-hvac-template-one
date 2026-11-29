@@ -38,6 +38,11 @@ Dirty filters, closed vents and blocked returns reduce airflow across the indoor
 
 Refrigerant doesn't get "used up." If it's low, there's a leak, and topping it off without finding the leak only delays the next failure.
 
+<figure>
+  <img src="/images/blog-refrigerant-gauge.webp" alt="Technician adjusting a refrigerant manifold gauge during air conditioning maintenance" width="1200" height="800" loading="lazy" decoding="async" />
+  <figcaption>Checking refrigerant pressure takes gauges and training, so leave this one to a technician.</figcaption>
+</figure>
+
 ### A failed capacitor or contactor
 
 These small electrical parts start the compressor and fan. When they fail, the indoor blower may run while the outdoor unit hums or sits silent.
