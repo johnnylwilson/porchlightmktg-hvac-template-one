@@ -85,7 +85,7 @@ export const site = {
       lng: -81.3789,
       mapEmbedUrl: '',
       gbpUrl: '',
-      intro: 'Our Orlando office handles scheduling and dispatch for our whole service area.',
+      intro: 'Our Orlando office handles dispatch for Orlando, Winter Park and the neighborhoods around downtown.',
       directions: [
         {
           from: 'From downtown Orlando (Lake Eola area)',
@@ -103,6 +103,39 @@ export const site = {
             'A [[local brewery — placeholder]] sits on your right.',
             'Go left at the next major intersection, then right toward our building, just past a [[local florist — placeholder]].',
             'We share the lot with two neighbors; look for the blue awning.',
+          ],
+        },
+      ],
+    },
+    {
+      slug: 'sanford',
+      city: 'Sanford',
+      region: 'FL',
+      street: '400 Sample Avenue, Suite 200',
+      zip: '32771',
+      country: 'US',
+      lat: 28.8003,
+      lng: -81.2731,
+      mapEmbedUrl: '',
+      gbpUrl: '',
+      intro: 'Our Sanford office covers the north side of our service area, including Oviedo and the communities around Lake Monroe.',
+      directions: [
+        {
+          from: 'From historic downtown Sanford (First Street)',
+          steps: [
+            'Head south from First Street toward the main north–south road out of downtown.',
+            'Pass a [[family-run hardware store — placeholder]] on your right after the second light.',
+            'Turn left onto Sample Avenue (a fictional demo street) beside a [[local diner — placeholder]].',
+            'Our door is Suite 200, with parking in the shared lot out front.',
+          ],
+        },
+        {
+          from: 'From I-4 / SR 46',
+          steps: [
+            'Exit I-4 at SR 46 and head east toward downtown Sanford.',
+            'Continue past a [[neighborhood coffee shop — placeholder]] on the north side of the road.',
+            'Turn right at the next major intersection, then left onto Sample Avenue by a [[local garden center — placeholder]].',
+            'Look for Suite 200 in the two-story building on the right.',
           ],
         },
       ],

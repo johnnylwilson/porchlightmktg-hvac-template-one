@@ -10,6 +10,10 @@
 import { primaryOffice, site } from './site';
 
 const city = primaryOffice.city;
+// Office cities as prose: "Orlando" or "Orlando and Sanford" (works for any number of offices).
+const officeCities = [...new Set(site.offices.map((o) => o.city))];
+const officeList = officeCities.length > 1 ? `${officeCities.slice(0, -1).join(', ')} and ${officeCities.at(-1)}` : city;
+const multi = officeCities.length > 1;
 
 export const industry = {
   /** Used in H1 formulas: "{category} Company in {City}, {ST}". */
@@ -17,6 +21,8 @@ export const industry = {
   categoryLong: 'heating and cooling',
   /** Service-area page H1: "{areaH1Label} in {City}, {ST}" (docs/SEO-STRATEGY.md §3). */
   areaH1Label: 'AC Services',
+  /** Placeholder in the message box of every schedule form. */
+  formMessagePlaceholder: "What's going on with your system?",
   /** schema.org LocalBusiness subtype. */
   schemaType: 'HVACBusiness',
   serviceSchemaType: 'Heating and air conditioning service',
@@ -27,12 +33,12 @@ export const industry = {
     { icon: 'star', title: `${site.gbp.rating}★ on Google`, note: `${site.gbp.reviewCount} reviews · pulled from GBP` },
     { icon: 'shield', title: 'Licensed & insured', note: 'License # from intake form' },
     { icon: 'clipboard', title: 'Written estimates', note: 'Price approved before work starts' },
-    { icon: 'pin', title: `Local ${city} office`, note: 'Serving nearby Central Florida cities' },
+    { icon: 'pin', title: multi ? `Offices in ${officeList}` : `Local ${city} office`, note: 'Serving nearby Central Florida cities' },
   ],
 
   home: {
     heroLead:
-      'Air conditioning repair, replacement and maintenance for homes and small businesses across Central Florida — with clear options, written estimates and technicians who explain what they find.',
+      'Air conditioning repair, replacement and maintenance for homes across Central Florida — with clear options, written estimates and technicians who explain what they find.',
     heroImage: { src: '/images/hvac-technician-outdoor-unit.webp', alt: 'Technician inspecting an outdoor air conditioning unit beside a home', width: 1200, height: 1000 },
     estimateHelper: { label: 'Planning a new system?', link: 'Request an installation estimate', service: 'ac-installation' },
     problem: {
@@ -53,7 +59,7 @@ export const industry = {
         { title: 'Clear recommendations', text: "Findings in writing, with photos where they help. If something can wait, we'll say so." },
         { title: 'Trained technicians', text: 'Diagnostics, refrigerant handling and current equipment are part of ongoing training.' },
         { title: 'Upfront communication', text: 'The price is agreed before work begins. If something new turns up, we stop and ask.' },
-        { title: 'Local service', text: `Your call is answered and scheduled by people in ${city}, not a regional call centre.` },
+        { title: 'Local service', text: `Your call is answered and scheduled by people in ${officeList}, not a regional call centre.` },
         { title: 'Flexible options', text: 'Repair, monitor or replace — we lay out the trade-offs so you can decide.' },
       ],
     },
@@ -69,8 +75,8 @@ export const industry = {
     },
     area: {
       eyebrow: 'Service area',
-      heading: `Serving ${city} and nearby communities`,
-      lead: `Technicians are dispatched from our ${city} office and cover the surrounding cities below. If you're near the edge of the map, call and we'll tell you honestly whether we can reach you.`,
+      heading: `Serving ${officeList} and nearby communities`,
+      lead: `Technicians are dispatched from our ${multi ? `offices in ${officeList}` : `${city} office`} and cover the surrounding cities below. If you're near the edge of the map, call and we'll tell you honestly whether we can reach you.`,
     },
     faq: {
       eyebrow: 'FAQ',
@@ -81,7 +87,7 @@ export const industry = {
         { q: 'How do I know whether to repair or replace my system?', a: "We compare the repair cost with the system's age, condition and refrigerant type, then lay out both paths in writing. If replacement makes sense, an {{service:ac-installation|AC installation estimate}} is free of pressure; if it doesn't, we'll say so." },
         { q: 'How often should an air conditioner be serviced in Florida?', a: 'At least once a year, ideally in spring before peak heat, because systems here run most of the year. {{service:ac-maintenance|AC maintenance visits}} are the simplest way to stay ahead of breakdowns.' },
         { q: 'What should I check before calling?', a: "Make sure the thermostat is set to cool, the breaker hasn't tripped and the filter isn't clogged. If the outdoor unit hums but its fan won't turn, shut it down and phone us." },
-        { q: 'Can you help with humidity or allergies?', a: 'Yes. Our {{service:indoor-air-quality|indoor air quality}} options include better filtration, whole-home dehumidification and ventilation.' },
+        { q: 'Can you help with a house that feels humid?', a: 'Often, yes. A dirty coil or weak airflow leaves extra moisture in the house, so a {{service:ac-maintenance|maintenance visit}} is a sensible first step.' },
       ],
     },
     cta: { heading: "Too warm inside? Let's fix that.", text: "Tell us what's going on and we'll confirm a time that works for you." },
@@ -91,7 +97,7 @@ export const industry = {
     eyebrow: 'About us',
     h1: 'A local crew that',
     h1Highlight: 'explains the work.',
-    lead: `We're a ${city} heating and cooling company built on one simple rule: explain the problem the way you'd want it explained to your own family.`,
+    lead: `We're a Central Florida heating and cooling company with ${multi ? `offices in ${officeList}` : `an office in ${city}`}, built on one simple rule: explain the problem the way you'd want it explained to your own family.`,
     heroImage: { src: '/images/about-hero-technician.webp', alt: 'Technician repairing an outdoor air conditioning unit on a rooftop', width: 1200, height: 1000 },
     approach: {
       eyebrow: 'Our approach',
@@ -100,7 +106,7 @@ export const industry = {
       paragraphs: [
         "Heating and cooling problems are stressful because they're hard to see. A technician tells you a part has failed, and you're left deciding whether to trust them. We think that's backwards.",
         'So we show our work: measurements recorded on every invoice, pictures of anything worth seeing, your old parts if you want them, and every option priced on paper before anything starts.',
-        `We're based in ${city} and serve the communities around it. That means we know the local housing stock, the humidity and the summer storms that shape how systems here fail.`,
+        `We're based in ${officeList} and serve the communities around ${multi ? 'them' : 'it'}. That means we know the local housing stock, the humidity and the summer storms that shape how systems here fail.`,
         "Whether it's a single repair or a full replacement, you deal with people who answer the phone, show up in the window they give you and clean up afterwards.",
       ],
     },

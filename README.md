@@ -53,7 +53,7 @@ The layout never contains client or industry copy. Each kind of content has one 
 | Production domain, noindex, placeholders | env vars (`.env.example`) | environment |
 
 Layout: shared components in `src/components/`, one base layout in `src/layouts/BaseLayout.astro`, routes in `src/pages/`.
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). **New industry?** Follow [docs/NEW-INDUSTRY-CHECKLIST.md](docs/NEW-INDUSTRY-CHECKLIST.md).
 
 ## Routes
 

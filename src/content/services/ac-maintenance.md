@@ -221,10 +221,6 @@ faq:
       a: >-
         You will get an explanation and a written price for the repair. You can approve it on the spot, schedule it
         later, or get a second opinion.
-    - q: Can maintenance help with humidity problems?
-      a: >-
-        Sometimes. Cleaning the coil and correcting airflow can improve moisture removal. If the house still feels
-        damp afterward, our {{service:indoor-air-quality|indoor air quality options}} may help.
 
 cta:
   heading: Get ahead of the next heat wave.

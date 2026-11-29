@@ -7,7 +7,8 @@ Check at 1440, 1024, 768 and 390 px.
 - [ ] `dist/` contains: `index.html`, `about/`, `contact/`, `privacy-policy/`, `terms-of-service/`,
       `services/ac-repair/`, `service-areas/winter-park/`, `blog/`, `blog/ac-blowing-warm-air/`, `404.html`,
       `robots.txt`, `sitemap-index.xml`, `sitemap-0.xml`
-- [ ] No `locations/` folder (single-office demo). Add a second office in `site.ts` to test that layout.
+- [ ] `locations/orlando/` and `locations/sanford/` exist (two-office demo); remove an office in `site.ts` to test the
+      single-office layout (Contact becomes the location page and `locations/` disappears).
 
 ## Every page
 - [ ] Exactly one H1; no skipped heading levels

@@ -3,9 +3,9 @@
 # Copy must be unique to this city (docs/SEO-STRATEGY.md §2, §11, §16).
 city: Oviedo
 region: FL
-order: 4
+order: 2
 page: true
-office: orlando
+office: sanford
 # Approximate city-center coordinates (decimal degrees), used for the dispatch map graphic.
 lat: 28.67
 lng: -81.2081
@@ -13,7 +13,7 @@ lng: -81.2081
 seoTitle: "Air Conditioning Service in Oviedo, FL | Two-Story Home Comfort | {company}"
 metaDescription: "AC repair, upstairs comfort fixes and system replacement for Oviedo family homes, with service sent out from our {city} office."
 heroLead: >-
-  Oviedo is a short drive northeast of our {city} office, and that's where our technicians set out from for
+  Oviedo is a short drive south of our {city} office, and that's where our technicians set out from for
   every call here. Much of our Oviedo work involves two-story homes where the upstairs never quite keeps up.
 formHeading: Request service in Oviedo
 
@@ -35,9 +35,6 @@ serviceBlurbs:
   ac-repair: Troubleshooting for systems that cool downstairs fine but leave bedrooms warm.
   ac-installation: Replacement options that can include zoning or a second system for the upper floor.
   ac-maintenance: Tune-ups that catch worn blower motors in family homes where the AC rarely rests.
-  ductless-systems: Mini-splits for bonus rooms over the garage and hard-to-reach upstairs spaces.
-  indoor-air-quality: Filtration for busy households with pets, sports gear and constant foot traffic.
-  commercial-hvac: Service for shops, offices and clinics in Oviedo's shopping centers.
 
 needs:
   eyebrow: Typical Oviedo HVAC needs
@@ -58,8 +55,8 @@ needs:
         another repair is worth it or whether it's time to plan a replacement.
     - title: Bonus rooms that never cool
       text: >-
-        Rooms built over garages sit at the end of long duct runs and lose heat through three exposed sides. A
-        {{service:ductless-systems|ductless mini-split}} is often the cleanest fix.
+        Rooms built over garages sit at the end of long duct runs and lose heat through three exposed sides. Duct
+        sealing helps, and at replacement time an {{service:ac-installation|AC installation}} can add zoning for them.
 
 why:
   eyebrow: Why Oviedo homeowners call us
@@ -68,7 +65,7 @@ why:
     - title: Airflow before equipment
       text: We measure room temperatures and returns before recommending anything new.
     - title: Easy to reach from {city}
-      text: Expressway access keeps the drive to Oviedo predictable on most weekdays.
+      text: SR 417 links our {city} office to Oviedo, so the drive stays predictable on most weekdays.
     - title: Family-friendly scheduling
       text: We try to offer windows that work around school runs and practice schedules.
     - title: Consistent pricing
@@ -84,7 +81,7 @@ process:
         equipment, ductwork or both.
     - title: We confirm and set out
       text: >-
-        You'll receive a confirmed window, then a message when the technician leaves {city} and heads northeast
+        You'll receive a confirmed window, then a message when the technician leaves {city} and heads south
         to Oviedo.
     - title: Test both floors
       text: >-
@@ -106,8 +103,8 @@ directions:
   routes:
     - from: From downtown Oviedo
       steps:
-        - "Leave downtown Oviedo heading south and pick up SR 417 toward {city}."
-        - "Follow SR 417 south, passing a [[farm-to-table café — placeholder]] near the exit for the university area."
-        - "Switch to SR 408 west into {city}; a [[independent pet store — placeholder]] sits near the downtown exit."
-        - "Continue to Example Parkway (fictional, for this demo) and look for Suite 100. Toll roads apply on this route."
+        - "Leave downtown Oviedo heading north and join SR 417 toward {city}."
+        - "Stay on SR 417 north, passing a [[family-owned seafood market — placeholder]] near the Lake Jesup crossing."
+        - "Exit toward historic downtown {city}; a [[local bike shop — placeholder]] is on the corner after the ramp."
+        - "Turn onto Sample Avenue (fictional, for this demo) and look for Suite 200. Tolls apply on SR 417."
 ---

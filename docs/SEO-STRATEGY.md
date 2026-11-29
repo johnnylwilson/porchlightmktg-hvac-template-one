@@ -268,3 +268,10 @@ Built in `src/lib/schema.ts` from the values in `src/config/site.ts`, serialized
   Set `SITE_URL` to the client's real domain at launch.
 - **Social image:** `og:image` (1200×630 JPEG, with width/height/alt) and `twitter:image` on every page.
 - **Reviews:** one sitewide set and heading (see §16).
+
+## 22. Template scope (before the second-industry test)
+
+The demo is deliberately small so a new industry can be swapped in quickly: **3 service pages** (one blog post each),
+**2 service-area pages** and **2 offices**, so both the multi-office layout (location pages, Contact menu, one GBP block
+and business node per office) and the area-to-office assignment are exercised. Shared code contains no industry
+wording; it all lives in `industry.ts` and the content files (see docs/NEW-INDUSTRY-CHECKLIST.md).

@@ -21,6 +21,8 @@ import Directions from '../../components/Directions.astro';
 import DispatchMap from '../../components/DispatchMap.astro';
 import { getAreas, getOffice } from '../../lib/content';
 import { fill } from '../../lib/text';
+import { industry } from '../../config/industry';
+import { site } from '../../config/site';
 import { resolveLinks } from '../../lib/links';
 import { areaH1 } from '../../lib/headings';
 
@@ -47,7 +49,7 @@ const mapOthers = (await getAreas())
   .map((a) => ({ name: a.data.city, lat: a.data.lat!, lng: a.data.lng! }));
 const f = (t: string) => fill(t, { city: office.city, region: office.region });
 
-const title = f(d.seoTitle ?? `HVAC Service in ${d.city}, ${d.region} | {company}`);
+const title = f(d.seoTitle ?? `${industry.category} Service in ${d.city}, ${d.region} | {company}`);
 const description = f(d.metaDescription ?? d.heroLead);
 // Overview body and local-needs text may link to service pages ({{service:slug|text}}).
 const overviewBody = await resolveLinks(f(d.overview.body));
@@ -75,7 +77,7 @@ const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: f(
         <p class="lead">{f(d.overview.lead)}</p>
         <p set:html={overviewBody} />
       </div>
-      <DispatchMap office={office} city={{ name: d.city, lat: d.lat!, lng: d.lng! }} others={mapOthers} />
+      <DispatchMap office={office} city={{ name: d.city, lat: d.lat!, lng: d.lng! }} others={mapOthers} otherOffices={site.offices.filter((x) => x.slug !== office.slug)} />
     </div>
   </section>
 

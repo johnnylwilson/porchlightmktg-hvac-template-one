@@ -1,4 +1,5 @@
 ---
+import { industry } from '../config/industry';
 /**
  * Compact schedule form (docs/SEO-STRATEGY.md §7): name, phone, ZIP, service, optional message.
  * Single submit button — never a call button inside a form.
@@ -48,7 +49,7 @@ const services = await getServices();
     </div>
     <div class="field field--full">
       <label for={`${f}-message`}>Message <span class="muted small">(optional)</span></label>
-      <textarea id={`${f}-message`} name="message" rows="3" placeholder="What's going on with your system?"></textarea>
+      <textarea id={`${f}-message`} name="message" rows="3" placeholder={industry.formMessagePlaceholder}></textarea>
     </div>
     <div class="hero-form__actions">
       <button class="btn btn--accent" type="submit"><Icon name="calendar" /> Request Service</button>

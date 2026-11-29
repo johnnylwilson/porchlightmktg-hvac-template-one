@@ -1,7 +1,8 @@
 # Architecture
 
-Static Astro site (no framework islands). The demo client has one office, six services (one with a page),
-nine service-area cities (one with a page) and one blog post.
+Static Astro site (no framework islands). The demo client has **two offices** (Orlando, Sanford), **three services**
+(all with pages, one blog post each) and **two service-area cities** (one per office, both with pages). To apply the
+template to another industry, follow [NEW-INDUSTRY-CHECKLIST.md](NEW-INDUSTRY-CHECKLIST.md).
 
 ```
 src/

@@ -14,14 +14,16 @@ interface Props {
   city?: Place;
   /** Other service-area cities with pages (drawn faintly for context). */
   others: Place[];
+  /** Other offices (drawn as office pins). */
+  otherOffices?: Office[];
 }
 
-const { office, city: focus, others } = Astro.props;
+const { office, city: focus, others, otherOffices = [] } = Astro.props;
 // Overview mode draws no highlighted city; reuse the office position so the math below stays simple.
 const city: Place = focus ?? { name: '', lat: office.lat, lng: office.lng };
 
 const W = 500, H = 420, PX = 70, PT = 80, PB = 110; // extra top/bottom room for labels and the legend
-const all = [{ lat: office.lat, lng: office.lng }, city, ...others];
+const all = [{ lat: office.lat, lng: office.lng }, city, ...others, ...otherOffices];
 const kx = Math.cos((office.lat * Math.PI) / 180); // shrink longitude to match latitude scale
 const xs = all.map((p) => p.lng * kx), ys = all.map((p) => p.lat);
 const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
@@ -44,7 +46,8 @@ const dir = dirs[Math.round(((bearing + 360) % 360) / 45) % 8];
 const o = proj(office), c = proj(city);
 type Box = { x1: number; x2: number; y1: number; y2: number };
 const hit = (a: Box, b: Box) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
-const dots = [o, c, ...others.map(proj)];
+const extraOffices = otherOffices.map((x) => ({ ...proj(x), name: x.city }));
+const dots = [o, c, ...others.map(proj), ...extraOffices];
 const coversDot = (b: Box, self: { x: number; y: number }) =>
   dots.some((d) => d !== self && !(d.x === self.x && d.y === self.y) && d.x > b.x1 - 8 && d.x < b.x2 + 8 && d.y > b.y1 - 8 && d.y < b.y2 + 8);
 const routeHits = (b: Box) => [0.25, 0.5, 0.75].some((t) => {
@@ -67,7 +70,7 @@ const cityX = cityPick.x, cityY = cityPick.y;
 
 // Simple label layout for the faint context cities: put the label on whichever side of the dot is clear of
 // other dots, and drop it if it would still collide with the highlighted city's name or another label.
-const taken: Box[] = [cityBox(cityX, cityY), { x1: o.x - 70, x2: o.x + 70, y1: o.y + 14, y2: o.y + 40 }];
+const taken: Box[] = [cityBox(cityX, cityY), ...[o, ...extraOffices].map((p) => ({ x1: p.x - 70, x2: p.x + 70, y1: p.y + 14, y2: p.y + 40 }))];
 const otherLabels = others.map((p) => {
   const q = proj(p), w = p.name.length * 8.6;
   const options = [
@@ -83,7 +86,7 @@ const otherLabels = others.map((p) => {
 ---
 <figure class:list={['dispatch-map', { 'dispatch-map--overview': !focus }]} data-boilerplate>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`dm-title-${city.name.replace(/\W+/g, '')}`}>
-    <title id={`dm-title-${city.name.replace(/\W+/g, '')}`}>{focus ? `Map: ${city.name} is about ${miles} miles ${dir} of our ${office.city} office` : `Map of our ${office.city} office and the nearby cities we serve`}</title>
+    <title id={`dm-title-${city.name.replace(/\W+/g, '')}`}>{focus ? `Map: ${city.name} is about ${miles} miles ${dir} of our ${office.city} office` : `Map of our offices and the nearby cities we serve`}</title>
     <defs>
       <pattern id="dm-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="dispatch-map__dot" /></pattern>
     </defs>
@@ -96,6 +99,13 @@ const otherLabels = others.map((p) => {
       </g>
     ))}
     {focus && <line x1={o.x} y1={o.y} x2={c.x} y2={c.y} class="dispatch-map__route" />}
+    {extraOffices.map((p) => (
+      <g class="dispatch-map__office">
+        <circle cx={p.x} cy={p.y} r="11" />
+        <circle cx={p.x} cy={p.y} r="4" class="dispatch-map__office-core" />
+        <text x={p.x} y={p.y + 32} text-anchor="middle">{p.name} office</text>
+      </g>
+    ))}
     <g class="dispatch-map__office">
       <circle cx={o.x} cy={o.y} r="11" />
       <circle cx={o.x} cy={o.y} r="4" class="dispatch-map__office-core" />
@@ -108,7 +118,7 @@ const otherLabels = others.map((p) => {
     </g>}
     <g class="dispatch-map__legend">
       <rect x="20" y={H - 62} width={W - 40} height="42" rx="10" />
-      <text x={W / 2} y={H - 35} text-anchor="middle">{focus ? `About ${miles} miles ${dir} of the ${office.city} office` : `Every visit is dispatched from our ${office.city} office`}</text>
+      <text x={W / 2} y={H - 35} text-anchor="middle">{focus ? `About ${miles} miles ${dir} of the ${office.city} office` : otherOffices.length ? `Dispatched from our ${otherOffices.length + 1} local offices` : `Every visit is dispatched from our ${office.city} office`}</text>
     </g>
   </svg>
   {!focus && <figcaption>Approximate locations of the cities with service-area pages.</figcaption>}

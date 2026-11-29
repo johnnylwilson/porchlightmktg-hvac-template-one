@@ -1,7 +1,8 @@
 ---
 /**
  * Google Business Profile section (docs/SEO-STRATEGY.md §9). One column set per office.
- * heading: fixed text for every office (e.g. a service focus keyword), or omit for "Office in {City}, {ST}".
+ * heading: text for every office, where {city} becomes each office's city (e.g. "AC Repair in {city}"),
+ *   or omit for "Office in {City}, {ST}".
  * link: whether the H2 links to the office's location page (Contact for single-office clients).
  * Address block is labelled "Address" (no business name).
  * onContactPage: no buttons (the page is already the contact page), plus an
@@ -25,7 +26,7 @@ const areaPages = onContactPage ? (await getAreas()).filter((a) => a.data.page) 
 <section class="section section--surface" aria-labelledby="gbp-title-0" data-boilerplate>
   <div class="container">
     {offices.map((o, i) => {
-      const text = heading ?? `Office in ${o.city}, ${o.region}`;
+      const text = heading ? heading.replace('{city}', o.city) : `Office in ${o.city}, ${o.region}`;
       return (
         <div class="gbp cta-last cta-last--wide">
           <div class="gbp__info cta-last__main">

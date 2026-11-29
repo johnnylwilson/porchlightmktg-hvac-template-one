@@ -74,30 +74,6 @@
       "notes": "3875x5890 portrait — check crop"
     },
     {
-      "slot": "ductless-mini-split-living-room.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 16592625,
-      "url": "https://www.pexels.com/photo/air-conditioner-in-a-house-16592625/",
-      "photographer": "Airam Dato-on",
-      "alt": "Wall-mounted ductless air conditioner in a home",
-      "usedOn": "Service blocks → Ductless Systems",
-      "notes": "2048x3072 portrait — check crop"
-    },
-    {
-      "slot": "commercial-rooftop-units.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 30118609,
-      "url": "https://www.pexels.com/photo/aerial-view-of-industrial-building-roof-30118609/",
-      "photographer": "Elly Sartain",
-      "alt": "High-angle view of HVAC units on an industrial building roof",
-      "usedOn": "Service blocks → Commercial HVAC",
-      "notes": "3623x5534 portrait — check crop"
-    },
-    {
       "slot": "about-technician-testing-unit.webp",
       "width": 1000,
       "height": 1200,
@@ -170,54 +146,6 @@
       "notes": "3823x5467 portrait — check crop"
     },
     {
-      "slot": "blog-filter-schedule.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 16695385,
-      "url": "https://www.pexels.com/photo/man-hand-holding-remote-16695385/",
-      "photographer": "Jakub Zerdzicki",
-      "alt": "Hand using a remote to control an indoor air conditioner",
-      "usedOn": "Blog post \"Why your house feels humid even with the AC running\" → featured",
-      "notes": "2998x2000 landscape"
-    },
-    {
-      "slot": "blog-mini-split-bonus-room.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 32737485,
-      "url": "https://www.pexels.com/photo/modern-air-conditioner-control-panel-close-up-32737485/",
-      "photographer": "Geri Tech",
-      "alt": "Close-up of an air conditioner control panel showing the temperature",
-      "usedOn": "Blog post \"Is a mini-split the right fix for a hot bonus room?\" → featured",
-      "notes": "size not listed (landscape)"
-    },
-    {
-      "slot": "blog-rooftop-units.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 17159024,
-      "url": "https://www.pexels.com/photo/large-air-conditioner-17159024/",
-      "photographer": "Joaquin Carfagna",
-      "alt": "Aerial view of an air conditioning unit with fans on a commercial rooftop",
-      "usedOn": "Blog post \"Rooftop unit upkeep for small offices\" → featured",
-      "notes": "6240x4160 landscape"
-    },
-    {
-      "slot": "indoor-air-quality-monitor.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 32079711,
-      "url": "https://www.pexels.com/photo/compact-indoor-air-quality-monitor-displaying-co2-levels-32079711/",
-      "photographer": "Tim Witzdam",
-      "alt": "Digital indoor air quality monitor showing carbon dioxide and particle readings",
-      "usedOn": "Service blocks → Indoor Air Quality; Indoor Air Quality → hero",
-      "notes": "chosen from Pexels search description; review on preview"
-    },
-    {
       "slot": "maintenance-florida-street.webp",
       "width": 1600,
       "height": 900,
@@ -231,54 +159,6 @@
       "cdn": "https://images.unsplash.com/photo-1555636222-cae831e670b3"
     },
     {
-      "slot": "ductless-wall-unit-home.webp",
-      "width": 1600,
-      "height": 900,
-      "source": "pexels",
-      "id": 38788452,
-      "url": "https://www.pexels.com/photo/wall-mounted-air-conditioner-in-modern-interior-38788452/",
-      "photographer": "NEOSiAM 18+",
-      "alt": "Close-up of a wall-mounted air conditioner inside a modern room",
-      "usedOn": "Ductless Systems → local conditions",
-      "notes": "chosen from Pexels search description; review on preview"
-    },
-    {
-      "slot": "iaq-hygrometer-humidity.webp",
-      "width": 1600,
-      "height": 900,
-      "source": "pexels",
-      "id": 35655037,
-      "url": "https://www.pexels.com/photo/digital-hygrometer-on-desk-displaying-temperature-and-humidity-35655037/",
-      "photographer": "FOX",
-      "alt": "Digital hygrometer on a desk showing indoor temperature and humidity",
-      "usedOn": "Indoor Air Quality → local conditions",
-      "notes": "chosen from Pexels search description; review on preview"
-    },
-    {
-      "slot": "commercial-rooftop-city.webp",
-      "width": 1600,
-      "height": 900,
-      "source": "pexels",
-      "id": 2539462,
-      "url": "https://www.pexels.com/photo/aerial-photography-of-brown-concrete-building-2539462/",
-      "photographer": "Sergei A",
-      "alt": "Several air conditioning units on a flat city rooftop seen from above",
-      "usedOn": "Commercial HVAC → local conditions",
-      "notes": "viewed on the live preview"
-    },
-    {
-      "slot": "area-townhouses.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 10628469,
-      "url": "https://www.pexels.com/photo/home-exterior-in-a-suburban-area-10628469/",
-      "photographer": "Curtis Adams",
-      "alt": "Row of modern townhouses with garages in a suburban neighborhood",
-      "usedOn": "Altamonte Springs → local needs",
-      "notes": "chosen from Pexels search description; review on preview"
-    },
-    {
       "slot": "area-neighborhood-aerial.webp",
       "width": 1200,
       "height": 800,
@@ -289,44 +169,6 @@
       "alt": "Aerial view of a tree-filled Florida residential neighborhood",
       "usedOn": "Oviedo → local needs",
       "notes": "viewed on the live preview"
-    },
-    {
-      "slot": "area-new-home-street.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "unsplash",
-      "id": "SBeSUc7X00o",
-      "url": "https://unsplash.com/photos/white-and-brown-house-near-green-trees-under-blue-sky-during-daytime-SBeSUc7X00o",
-      "photographer": "E Mens",
-      "alt": "Street of newer two-story homes with palm trees under a blue sky",
-      "usedOn": "Winter Garden → local needs",
-      "notes": "Unsplash License; viewed before use",
-      "cdn": "https://images.unsplash.com/photo-1627317973631-39e09a7f5456"
-    },
-    {
-      "slot": "area-plant-nursery.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 19851407,
-      "url": "https://www.pexels.com/photo/aerial-view-of-a-plant-nursery-19851407/",
-      "photographer": "Ahmet Kurt",
-      "alt": "Aerial view of a plant nursery with greenhouses and growing fields",
-      "usedOn": "Apopka → local needs",
-      "notes": "viewed on the live preview"
-    },
-    {
-      "slot": "area-lakeside-homes.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "unsplash",
-      "id": "JTnSqEuIRHE",
-      "url": "https://unsplash.com/photos/a-body-of-water-with-buildings-along-it-JTnSqEuIRHE",
-      "photographer": "Casey Lovegrove",
-      "alt": "Homes and palm trees reflected in a calm lake at dusk",
-      "usedOn": "Maitland → local needs",
-      "notes": "Unsplash License; viewed before use",
-      "cdn": "https://images.unsplash.com/photo-1668225106747-9364f00c1713"
     },
     {
       "slot": "installation-florida-home.webp",
@@ -387,42 +229,6 @@
       "alt": "Backyard of a two-story home with a central air conditioning condenser beside the wall",
       "usedOn": "AC maintenance post → in-content",
       "notes": "5000x3333 landscape; viewed before use"
-    },
-    {
-      "slot": "post-ductless-living-room.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 8082565,
-      "url": "https://www.pexels.com/photo/8082565/",
-      "photographer": "Max Vakhtbovych",
-      "alt": "Living room with a sofa, curtains and a slim wall-mounted ductless unit near the ceiling",
-      "usedOn": "Ductless post → in-content",
-      "notes": "viewed before use"
-    },
-    {
-      "slot": "post-iaq-thermostat.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 7616651,
-      "url": "https://www.pexels.com/photo/7616651/",
-      "photographer": "Erik Mclean",
-      "alt": "Modern digital thermostat mounted on a light wall",
-      "usedOn": "Indoor air quality post → in-content",
-      "notes": "viewed before use"
-    },
-    {
-      "slot": "post-commercial-office.webp",
-      "width": 1200,
-      "height": 800,
-      "source": "pexels",
-      "id": 16370914,
-      "url": "https://www.pexels.com/photo/16370914/",
-      "photographer": "Eric Nixon",
-      "alt": "Modern multi-story office building with brick and glass facade among trees",
-      "usedOn": "Commercial post → in-content",
-      "notes": "viewed before use"
     }
   ],
   "stillNeeded": [],

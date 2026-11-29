@@ -18,7 +18,7 @@ import FaqAccordion from '../../components/FaqAccordion.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import PostCards from '../../components/PostCards.astro';
 import GbpSection from '../../components/GbpSection.astro';
-import { site, primaryOffice } from '../../config/site';
+import { site } from '../../config/site';
 import { getServices, getAreas, getPostsForService } from '../../lib/content';
 import { postHref } from '../../lib/urls';
 import { servicePageGraph } from '../../lib/schema';
@@ -46,7 +46,7 @@ if (!d.trust || !d.heroLead || !d.process || !d.signs || !d.included || !d.compa
 const h1 = serviceH1(d.name);
 const title = fill(d.seoTitle ?? `${d.name} in {city}, {region} | {company}`);
 const description = fill(d.metaDescription ?? d.heroLead);
-const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).filter((a) => a.data.page).map((a) => `${a.data.city}, ${a.data.region}`)];
+const cities = [...site.offices.map((o) => `${o.city}, ${o.region}`), ...(await getAreas()).filter((a) => a.data.page).map((a) => `${a.data.city}, ${a.data.region}`)];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Page-specific Service node (+ the shared business node). Description = the visible hero lead.
 const schema = servicePageGraph(Astro.site!, { name: `${d.name} in ${h1.location}`, serviceType: d.schemaServiceType ?? d.name, description: d.heroLead, url: canonical, areaServed: cities });
@@ -187,5 +187,5 @@ const urgent = await resolveLinks(fill(d.signs.urgent));
     </section>
   )}
 
-  <GbpSection heading={`${d.name} in ${primaryOffice.city}`} />
+  <GbpSection heading={`${d.name} in {city}`} />
 </BaseLayout>

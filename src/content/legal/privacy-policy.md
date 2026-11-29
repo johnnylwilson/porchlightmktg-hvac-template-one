@@ -6,7 +6,7 @@ lastUpdated: "[Month DD, YYYY]"
 
 ## Information we collect
 
-When you request service, we may collect your name, phone number, email address, service address, ZIP code and details you provide about your heating or cooling system.
+When you request service, we may collect your name, phone number, email address, service address, ZIP code and details you provide about the work you need.
 
 Our website may also collect limited technical information such as browser type and pages visited.
 

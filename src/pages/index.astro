@@ -44,7 +44,7 @@ const schema = homeGraph(Astro.site!, {
   servicePages: services.filter((s) => s.data.page).map((s) => ({ name: s.data.name, url: new URL(serviceHref(s), Astro.site).href })),
 });
 const title = `${h1.text} | ${site.name}`;
-const description = `${industry.category} repair, installation, maintenance and indoor air quality from a local ${industry.categoryLong} company${h1.location ? ` in ${h1.location}` : ''}.`;
+const description = `${industry.category} repair, installation and maintenance from a local ${industry.categoryLong} company${h1.location ? ` in ${h1.location}` : ''}.`;
 ---
 <BaseLayout title={title} description={description} current="home" schemas={[schema]}>
   <section class="hero" aria-labelledby="hero-title">
@@ -112,7 +112,7 @@ const description = `${industry.category} repair, installation, maintenance and 
         <ServiceAreaList />
         <CtaPair class="cta-last__cta" />
       </div>
-      <DispatchMap office={primaryOffice} others={mapCities} />
+      <DispatchMap office={primaryOffice} others={mapCities} otherOffices={site.offices.slice(1)} />
     </div>
   </section>
 
