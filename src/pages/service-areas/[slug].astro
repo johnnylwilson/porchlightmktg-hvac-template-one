@@ -1,0 +1,112 @@
+---
+/**
+ * Service-area page — a city with NO office. No address, hours, map pin or LocalBusiness schema here.
+ * There is NO service-areas index page. Order: Hero (+form) → Overview → Services → Local needs → Why →
+ * Process → Reviews → Final CTA → GBP (nearest office) → Directions from this city to that office.
+ */
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaPair from '../../components/CtaPair.astro';
+import Icon from '../../components/Icon.astro';
+import RatingWidget from '../../components/RatingWidget.astro';
+import ScheduleForm from '../../components/ScheduleForm.astro';
+import ServiceBlocks from '../../components/ServiceBlocks.astro';
+import EditorialList from '../../components/EditorialList.astro';
+import Steps from '../../components/Steps.astro';
+import ReviewsSection from '../../components/ReviewsSection.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import GbpSection from '../../components/GbpSection.astro';
+import Directions from '../../components/Directions.astro';
+import { industry } from '../../config/industry';
+import { getAreas, getOffice } from '../../lib/content';
+import { serviceNode } from '../../lib/schema';
+import { fill } from '../../lib/text';
+
+export const getStaticPaths = (async () => {
+  const areas = await getAreas();
+  return areas.filter((a) => a.data.page).map((a) => ({ params: { slug: a.id }, props: { area: a } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  area: CollectionEntry<'areas'>;
+}
+
+const { area } = Astro.props;
+const d = area.data;
+if (!d.h1 || !d.heroLead || !d.overview || !d.needs || !d.why || !d.process || !d.cta || !d.directions) {
+  throw new Error(`Area "${area.id}" has page: true but is missing page content fields.`);
+}
+const office = getOffice(d.office);
+const f = (t: string) => fill(t, { city: office.city, region: office.region });
+
+const title = f(d.seoTitle ?? `HVAC Service in ${d.city}, ${d.region} | {company}`);
+const description = f(d.metaDescription ?? d.heroLead);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const schema = serviceNode(Astro.site!, { name: `HVAC service in ${d.city}, ${d.region}`, serviceType: industry.serviceSchemaType, url: canonical, areaServed: [`${d.city}, ${d.region}`] });
+---
+<BaseLayout title={title} description={description} current="areas" schemas={[schema]}>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container page-hero__grid">
+      <div>
+        <p class="local-note"><Icon name="pin" /> Service area · dispatched from our {office.city} office</p>
+        <h1 class="h-display" id="page-title" set:html={d.h1} />
+        <p class="page-hero__lead">{f(d.heroLead)}</p>
+        <div class="hero__actions"><CtaPair dark /></div>
+        <RatingWidget />
+      </div>
+      <ScheduleForm formId="hero-form" heading={d.formHeading ?? `Request service in ${d.city}`} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="overview-title">
+    <div class="container split">
+      <div class="split__content">
+        <p class="eyebrow">{d.overview.eyebrow}</p>
+        <h2 id="overview-title">{d.overview.heading}</h2>
+        <p class="lead">{f(d.overview.lead)}</p>
+        <p>{f(d.overview.body)}</p>
+      </div>
+      <div>
+        <h3 class="h-sub" style="font-size:1.25rem;margin-bottom:1rem">{d.overview.listHeading}</h3>
+        <ul class="check-list">{d.overview.list.map((i) => <li>{f(i)}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Available services</p>
+        <h2 id="services-title">{d.servicesHeading ?? `Services in ${d.city}`}</h2>
+      </div>
+      <ServiceBlocks />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="needs-title">
+    <div class="container local-grid">
+      <figure>
+        <img src={d.needs.image.src} alt={d.needs.image.alt} width={d.needs.image.width} height={d.needs.image.height} loading="lazy" decoding="async" />
+      </figure>
+      <div>
+        <p class="eyebrow">{d.needs.eyebrow}</p>
+        <h2 id="needs-title">{d.needs.heading}</h2>
+        {d.needs.items.map((i) => <Fragment><h3>{i.title}</h3><p>{f(i.text)}</p></Fragment>)}
+        <div style="margin-top:2rem"><CtaPair /></div>
+      </div>
+    </div>
+  </section>
+
+  <EditorialList eyebrow={d.why.eyebrow} heading={d.why.heading} items={d.why.items.map((i) => ({ title: i.title, text: f(i.text) }))} light />
+
+  <Steps eyebrow={d.process.eyebrow} heading={d.process.heading} steps={d.process.steps.map((s) => ({ title: s.title, text: f(s.text) }))} />
+
+  <ReviewsSection heading={d.reviewsHeading ?? `Reviews from customers near ${d.city}.`} cta={false} />
+
+  <CtaBand heading={d.cta.heading} text={d.cta.text} />
+
+  <GbpSection offices={[office]} />
+
+  <Directions heading={f(d.directions.heading)} intro={f(d.directions.intro)} routes={d.directions.routes.map((r) => ({ from: r.from, steps: r.steps.map(f) }))} />
+</BaseLayout>

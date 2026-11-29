@@ -1,0 +1,25 @@
+---
+/** Heading column + numbered two-column list ("why choose us"). */
+import type { TitledItem } from '../lib/types';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  items: TitledItem[];
+  light?: boolean;
+  id?: string;
+}
+
+const { eyebrow, heading, items, light = false, id = 'why-title' } = Astro.props;
+---
+<section class:list={['section', { 'section--light': light }]} aria-labelledby={id}>
+  <div class="container editorial">
+    <div class="editorial__aside">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={id}>{heading}</h2>
+    </div>
+    <ol class="numbered">
+      {items.map((i) => <li><h3>{i.title}</h3><p>{i.text}</p></li>)}
+    </ol>
+  </div>
+</section>

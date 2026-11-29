@@ -1,0 +1,11 @@
+---
+import { site } from '../config/site';
+---
+<a class="logo" href="/" aria-label={`${site.name} home`}>
+  {site.logoImage ? (
+    <img src={site.logoImage} alt="" height="40" />
+  ) : (
+    <span class="logo__mark" aria-hidden="true">{site.logoMark}</span>
+  )}
+  <span class="logo__text">{site.name}<small>{site.tagline}</small></span>
+</a>

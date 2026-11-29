@@ -1,0 +1,58 @@
+---
+/**
+ * Compact schedule form (docs/SEO-STRATEGY.md §7): name, phone, ZIP, service, optional message.
+ * Single submit button — never a call button inside a form.
+ * PROTOTYPE: submission is intercepted by src/scripts/main.js. Wire `action` to a real endpoint per client.
+ */
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { getServices } from '../lib/content';
+
+interface Props {
+  formId: string;
+  preset?: string;
+  heading?: string;
+  sub?: string;
+}
+
+const { formId: f, preset, heading = 'Request service', sub = "We'll call or text to confirm a time." } = Astro.props;
+const services = await getServices();
+---
+<div class="hero-form" id={f}>
+  <h2 class="hero-form__title">{heading}</h2>
+  <p class="hero-form__sub">{sub}</p>
+  <form class="hero-form__grid" data-demo-form novalidate aria-describedby={`${f}-notice`}>
+    <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <div class="field">
+      <label for={`${f}-name`}>Name <span class="req" aria-hidden="true">*</span></label>
+      <input id={`${f}-name`} name="name" type="text" autocomplete="name" required />
+      <p class="field__error"></p>
+    </div>
+    <div class="field">
+      <label for={`${f}-phone`}>Phone <span class="req" aria-hidden="true">*</span></label>
+      <input id={`${f}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+      <p class="field__error"></p>
+    </div>
+    <div class="field">
+      <label for={`${f}-zip`}>ZIP <span class="req" aria-hidden="true">*</span></label>
+      <input id={`${f}-zip`} name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" required />
+      <p class="field__error"></p>
+    </div>
+    <div class="field">
+      <label for={`${f}-service`}>Service <span class="req" aria-hidden="true">*</span></label>
+      <select id={`${f}-service`} name="service" required>
+        <option value="">Choose…</option>
+        {services.map((s) => <option value={s.id} selected={s.id === preset}>{s.data.name}</option>)}
+      </select>
+      <p class="field__error"></p>
+    </div>
+    <div class="field field--full">
+      <label for={`${f}-message`}>Message <span class="muted small">(optional)</span></label>
+      <textarea id={`${f}-message`} name="message" rows="3" placeholder="What's going on with your system?"></textarea>
+    </div>
+    <div class="hero-form__actions">
+      <button class="btn btn--accent" type="submit"><Icon name="calendar" /> Request Service</button>
+    </div>
+  </form>
+  <p class="hero-form__notice" id={`${f}-notice`}>{site.showPlaceholders ? "Prototype: this form doesn't send anything." : 'We usually reply within one business day.'}</p>
+</div>

@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import CtaPair from './CtaPair.astro';
+import { site } from '../config/site';
+import { getTestimonials } from '../lib/content';
+
+interface Props {
+  heading: string;
+  eyebrow?: string;
+  light?: boolean;
+  service?: string;
+  cta?: boolean;
+}
+
+const { heading, eyebrow = 'Reviews', light = true, service, cta = true } = Astro.props;
+const reviews = await getTestimonials(3);
+const anyDemo = reviews.some((r) => r.data.isDemo);
+---
+<section class:list={['section', { 'section--light': light }]} id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h2 id="reviews-title">{heading}</h2>
+      </div>
+      <p class="reviews__summary">
+        <span class="review__stars" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icon name="star-fill" />)}</span>
+        <strong>{site.gbp.rating}</strong> · {site.gbp.reviewCount} Google reviews
+        {site.showPlaceholders && <span class="ph-tag">GBP placeholder</span>}
+      </p>
+    </div>
+    <div class="reviews__list">
+      {reviews.map((r) => (
+        <figure class="review">
+          <div class="review__stars" role="img" aria-label={`${r.data.rating} out of 5 stars`}>
+            {Array.from({ length: r.data.rating }).map(() => <Icon name="star-fill" />)}
+          </div>
+          <blockquote><p>{r.data.text}</p></blockquote>
+          <figcaption>
+            <strong>{r.data.name} · {r.data.city}</strong>{r.data.service}
+            {r.data.isDemo && <Fragment> <span class="ph-tag">Demo review</span></Fragment>}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    {anyDemo && (
+      <p class="demo-note"><span class="ph-tag">Demo content</span> Reviews are fictional. In production these are pulled from the client's GBP.</p>
+    )}
+    {cta && <div class="reviews__footer"><CtaPair service={service} /></div>}
+  </div>
+</section>

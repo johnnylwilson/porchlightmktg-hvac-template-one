@@ -1,0 +1,12 @@
+---
+import { ICONS } from '../lib/icons';
+
+interface Props {
+  name: string;
+}
+
+const { name } = Astro.props;
+const svg = ICONS[name];
+if (!svg) throw new Error(`Unknown icon "${name}" — see src/lib/icons.ts`);
+---
+<Fragment set:html={svg} />

@@ -1,0 +1,26 @@
+---
+/** Process steps as separate cards on a dark band, followed by a CTA pair. */
+import CtaPair from './CtaPair.astro';
+import type { TitledItem } from '../lib/types';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  steps: TitledItem[];
+  service?: string;
+}
+
+const { eyebrow, heading, steps, service } = Astro.props;
+---
+<section class="section section--dark" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id="process-title">{heading}</h2>
+    </div>
+    <ol class="steps">
+      {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+    <div class="steps-cta"><CtaPair dark service={service} /></div>
+  </div>
+</section>

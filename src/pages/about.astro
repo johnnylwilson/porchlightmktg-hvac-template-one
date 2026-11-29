@@ -1,0 +1,117 @@
+---
+/** About. Order: Hero → Story → Credentials → Team → Reviews → How we work → Local roots → Final CTA → GBP. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaPair from '../components/CtaPair.astro';
+import RatingWidget from '../components/RatingWidget.astro';
+import ReviewsSection from '../components/ReviewsSection.astro';
+import CtaBand from '../components/CtaBand.astro';
+import GbpSection from '../components/GbpSection.astro';
+import { site, primaryOffice } from '../config/site';
+import { industry } from '../config/industry';
+import { getAreas } from '../lib/content';
+import { businessNode } from '../lib/schema';
+
+const a = industry.about;
+const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((x) => `${x.data.city}, ${x.data.region}`)];
+const title = `About ${site.name} | Local ${industry.category} Team in ${primaryOffice.city}, ${primaryOffice.region}`;
+const description = `How ${site.name} works: our approach, credentials, team and local roots in ${primaryOffice.city} and nearby communities.`;
+---
+<BaseLayout title={title} description={description} current="about" schemas={[businessNode(Astro.site!, cities)]}>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container page-hero__grid">
+      <div>
+        <p class="eyebrow">{a.eyebrow}</p>
+        <h1 class="h-display" id="page-title">{a.h1} <span class="accent-text">{a.h1Highlight}</span></h1>
+        <p class="page-hero__lead">{a.lead}</p>
+        <div class="hero__actions"><CtaPair dark /></div>
+        <RatingWidget />
+      </div>
+      <figure class="page-hero__media">
+        <img src={a.heroImage.src} alt={a.heroImage.alt} width={a.heroImage.width} height={a.heroImage.height} loading="eager" fetchpriority="high" decoding="async" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="story-title">
+    <div class="container story">
+      <div>
+        <p class="eyebrow">{a.approach.eyebrow}</p>
+        <h2 id="story-title">{a.approach.heading}</h2>
+        {site.showPlaceholders && <p class="small muted" style="margin-top:1rem"><span class="ph-tag">Templated copy</span> {a.approach.note}</p>}
+      </div>
+      <div class="story__body">{a.approach.paragraphs.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="cred-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{a.credentials.eyebrow}</p>
+        <h2 id="cred-title">{a.credentials.heading}</h2>
+        {site.showPlaceholders && <p>{a.credentials.intro}</p>}
+      </div>
+      <dl class="credentials">
+        <div><dt>State contractor license</dt><dd>{site.license}</dd></div>
+        <div><dt>General liability insurance</dt><dd>Certificate available on request</dd></div>
+        <div><dt>Google rating</dt><dd>{site.gbp.rating} from {site.gbp.reviewCount} reviews</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  {a.team.members.length > 0 && (
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">{a.team.eyebrow}</p>
+            <h2 id="team-title">{a.team.heading}</h2>
+          </div>
+          {site.showPlaceholders && <p class="muted" style="max-width:24rem"><span class="ph-tag">Optional section</span> {a.team.note}</p>}
+        </div>
+        <div class="team-grid">
+          {a.team.members.map((m) => (
+            <figure>
+              <img src={m.image} alt={m.alt} width="600" height="720" loading="lazy" decoding="async" />
+              <figcaption><strong>{m.name}</strong><span>{m.role}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <ReviewsSection heading={a.reviewsHeading} />
+
+  <section class="section" aria-labelledby="different-title">
+    <div class="container split">
+      <figure class="split__media">
+        <img src={a.howWeWork.image.src} alt={a.howWeWork.image.alt} width={a.howWeWork.image.width} height={a.howWeWork.image.height} loading="lazy" decoding="async" />
+      </figure>
+      <div class="split__content">
+        <p class="eyebrow">{a.howWeWork.eyebrow}</p>
+        <h2 id="different-title">{a.howWeWork.heading}</h2>
+        <ul class="check-list" style="margin-top:1.5rem">
+          {a.howWeWork.items.map((i) => <li><strong>{i.strong}</strong> {i.text}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="roots-title">
+    <div class="container split split--reverse">
+      <figure class="split__media area__map">
+        <img src={industry.home.area.mapImage.src} alt={industry.home.area.mapImage.alt} width="600" height="520" loading="lazy" />
+      </figure>
+      <div class="split__content">
+        <p class="eyebrow">{a.localRoots.eyebrow}</p>
+        <h2 id="roots-title">{a.localRoots.heading}</h2>
+        {a.localRoots.paragraphs.map((p) => <p>{p}</p>)}
+        <CtaPair />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand heading={a.cta.heading} text={a.cta.text} />
+
+  <GbpSection />
+</BaseLayout>

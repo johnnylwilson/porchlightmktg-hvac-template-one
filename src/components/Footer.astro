@@ -1,0 +1,45 @@
+---
+/** Minimal footer (docs/SEO-STRATEGY.md §6). */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { officeHref, contactHref, telHref } from '../lib/urls';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <Logo />
+        <p>{site.summary}</p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Call or text</h2>
+        <a class="phone-link footer__phone" href={telHref(site.phone.e164)}>{site.phone.display}</a>
+        <h2 class="footer__heading footer__heading--spaced">Hours</h2>
+        <p>
+          {site.hours.map((h, i) => (
+            <Fragment>{h.label}: {h.value}{i < site.hours.length - 1 && <br />}</Fragment>
+          ))}
+        </p>
+      </div>
+      {site.offices.map((o) => (
+        <div class="footer__office">
+          <h2 class="footer__heading">Office in {o.city}</h2>
+          <a href={officeHref(o)}>{o.street}<br />{o.city}, {o.region} {o.zip}</a>
+          {site.showPlaceholders && <span class="ph-tag">Demo address</span>}
+        </div>
+      ))}
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; {site.copyrightYear} {site.legalName}. All rights reserved. · {site.license}</p>
+      <ul class="footer__legal">
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms-of-service/">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div class="mobile-cta-bar">
+  <a class="btn btn--brand" href={telHref(site.phone.e164)}><Icon name="phone" /> Call now</a>
+  <a class="btn btn--accent" href={contactHref()}>Schedule</a>
+</div>

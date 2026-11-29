@@ -1,0 +1,37 @@
+---
+/** Sticky schedule form (left) + numbered process steps (right). Service pages. Form stacks first on mobile. */
+import ScheduleForm from './ScheduleForm.astro';
+import type { TitledItem } from '../lib/types';
+
+interface Props {
+  formId: string;
+  preset?: string;
+  formHeading: string;
+  eyebrow?: string;
+  heading: string;
+  intro: string;
+  steps: TitledItem[];
+}
+
+const { formId, preset, formHeading, eyebrow, heading, intro, steps } = Astro.props;
+---
+<section class="section section--light form-process" aria-labelledby="process-title">
+  <div class="container form-process__grid">
+    <div class="form-process__form">
+      <ScheduleForm formId={formId} preset={preset} heading={formHeading} sub="Takes less than a minute. We'll call or text to confirm a time." />
+    </div>
+    <div class="form-process__content">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id="process-title">{heading}</h2>
+      <p class="lead form-process__intro">{intro}</p>
+      <ol class="form-process__steps">
+        {steps.map((s) => (
+          <li class="form-process__step">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

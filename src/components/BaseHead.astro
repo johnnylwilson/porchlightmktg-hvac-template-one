@@ -1,0 +1,45 @@
+---
+import { site } from '../config/site';
+import { branding, brandingCss } from '../config/branding';
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: 'website' | 'article';
+  schemas?: Record<string, unknown>[];
+  /** Blog posts: the single category (= service). Emitted as article:section. */
+  articleSection?: string;
+}
+
+const { title, description, ogType = 'website', schemas = [], articleSection } = Astro.props;
+// TEMPLATE-PREVIEW SAFETY: site.noindex comes from PUBLIC_NOINDEX (default true). It adds
+// <meta name="robots" content="noindex, nofollow"> to every page and blocks robots.txt.
+// It MUST be set to "false" only on a launched production client site.
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/og-placeholder.jpg', Astro.site);
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{site.noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonical.href} />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:image" content={ogImage.href} />
+{articleSection && <meta property="article:section" content={articleSection} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content={branding.themeColor} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+{branding.fonts.googleFontsHref && (
+  <Fragment>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={branding.fonts.googleFontsHref} />
+  </Fragment>
+)}
+<style is:inline set:html={brandingCss()}></style>
+{schemas.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "demo-1",
+    "text": "The upstairs had been sitting at 81° for two days. The technician found a failed capacitor, showed me the reading, and had it cooling within the hour. No upsell.",
+    "name": "Danielle R.",
+    "city": "Winter Park",
+    "service": "AC repair",
+    "rating": 5,
+    "isDemo": true
+  },
+  {
+    "id": "demo-2",
+    "text": "They gave us three replacement options with the trade-offs written out, then didn't pressure us. Install crew put down floor protection and cleaned up completely.",
+    "name": "Marcus T.",
+    "city": "Orlando",
+    "service": "System replacement",
+    "rating": 5,
+    "isDemo": true
+  },
+  {
+    "id": "demo-3",
+    "text": "Booked a maintenance visit online and got a text when the tech was 20 minutes out. He changed our filter size recommendation and explained why. Very clear.",
+    "name": "Priya S.",
+    "city": "Maitland",
+    "service": "Maintenance",
+    "rating": 5,
+    "isDemo": true
+  }
+]

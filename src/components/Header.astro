@@ -1,0 +1,88 @@
+---
+/**
+ * Fixed nav order (docs/SEO-STRATEGY.md §5):
+ * Home · Services▾ · About · Areas▾ · Blog · Contact (▾ with 2+ offices) · [Schedule Service]
+ * Dropdowns open on hover (desktop) and on click/keyboard. No phone text in the header.
+ */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, isMultiOffice } from '../config/site';
+import { getServices, getAreas } from '../lib/content';
+import { serviceHref, areaHref, contactHref, telHref } from '../lib/urls';
+import type { NavKey } from '../lib/types';
+
+interface Props {
+  current?: NavKey;
+}
+
+const { current = '' } = Astro.props;
+const path = Astro.url.pathname;
+const services = await getServices();
+const areas = (await getAreas()).filter((a) => a.data.page || site.showPlaceholders);
+const cur = (key: NavKey) => (key === current ? 'page' : undefined);
+const curPath = (href: string | null) => (href === path ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Logo />
+    <nav class="primary-nav" id="primary-nav" aria-label="Main">
+      <ul class="primary-nav__list">
+        <li><a class="primary-nav__link" href="/" aria-current={cur('home')}>Home</a></li>
+
+        <li class="nav-dropdown" data-dropdown data-current={current === 'services' ? 'true' : undefined}>
+          <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="services-menu">Services <Icon name="chevron" /></button>
+          <ul class="nav-dropdown__panel" id="services-menu">
+            {services.map((s) => {
+              const href = serviceHref(s);
+              return (
+                <li><a href={href} aria-current={curPath(href)}><strong>{s.data.name}</strong><span>{s.data.navDescription}</span></a></li>
+              );
+            })}
+          </ul>
+        </li>
+
+        <li><a class="primary-nav__link" href="/about/" aria-current={cur('about')}>About</a></li>
+
+        {areas.length > 0 && <li class="nav-dropdown" data-dropdown data-current={current === 'areas' ? 'true' : undefined}>
+          <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="areas-menu">Areas <Icon name="chevron" /></button>
+          <ul class="nav-dropdown__panel" id="areas-menu">
+            {areas.map((a) => {
+              const href = areaHref(a);
+              return href ? (
+                <li><a href={href} aria-current={curPath(href)}><strong>{a.data.city}</strong></a></li>
+              ) : (
+                <li><span class="nav-dropdown__soon"><strong>{a.data.city}</strong><span>Page not built yet</span></span></li>
+              );
+            })}
+          </ul>
+        </li>}
+
+        <li><a class="primary-nav__link" href="/blog/" aria-current={cur('blog')}>Blog</a></li>
+
+        {isMultiOffice ? (
+          <li class="nav-dropdown" data-dropdown data-current={current === 'contact' ? 'true' : undefined}>
+            <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="contact-menu">Contact <Icon name="chevron" /></button>
+            <ul class="nav-dropdown__panel" id="contact-menu">
+              <li><a href="/contact/" aria-current={curPath('/contact/')}><strong>Contact us</strong></a></li>
+              {site.offices.map((o) => (
+                <li><a href={`/locations/${o.slug}/`} aria-current={curPath(`/locations/${o.slug}/`)}><strong>{o.city} office</strong></a></li>
+              ))}
+            </ul>
+          </li>
+        ) : (
+          <li><a class="primary-nav__link" href="/contact/" aria-current={cur('contact')}>Contact</a></li>
+        )}
+      </ul>
+      <div class="primary-nav__mobile-cta">
+        <a class="btn btn--brand" href={contactHref()}><Icon name="calendar" /> Schedule Service</a>
+        <a class="btn btn--outline" href={telHref(site.phone.e164)}><Icon name="phone" /> Call {site.phone.display}</a>
+      </div>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--brand btn--sm" href={contactHref()}>Schedule Service</a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span><span data-nav-label>Menu</span>
+      </button>
+    </div>
+  </div>
+</header>

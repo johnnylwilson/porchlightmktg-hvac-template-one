@@ -1,0 +1,75 @@
+---
+/**
+ * Location page — generated ONLY when the client has 2+ offices (otherwise Contact is the location page).
+ * No breadcrumbs, no eyebrow, no services/about/reviews/FAQ sections (docs/SEO-STRATEGY.md §12).
+ * Order: Hero (+rating) → NAP/hours → GBP (not linked) → Areas served → Directions (2 routes) → Final CTA.
+ */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaPair from '../../components/CtaPair.astro';
+import RatingWidget from '../../components/RatingWidget.astro';
+import HoursTable from '../../components/HoursTable.astro';
+import ServiceAreaList from '../../components/ServiceAreaList.astro';
+import GbpSection from '../../components/GbpSection.astro';
+import Directions from '../../components/Directions.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { site, isMultiOffice, type Office } from '../../config/site';
+import { industry } from '../../config/industry';
+import { getAreas } from '../../lib/content';
+import { businessNode } from '../../lib/schema';
+import { telHref } from '../../lib/urls';
+
+export const getStaticPaths = (() => {
+  if (!isMultiOffice) return [];
+  return site.offices.map((office) => ({ params: { slug: office.slug }, props: { office } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  office: Office;
+}
+
+const { office } = Astro.props;
+const cityLabel = `${office.city}, ${office.region}`;
+const served = (await getAreas()).filter((a) => a.data.office === office.slug).map((a) => `${a.data.city}, ${a.data.region}`);
+const schema = businessNode(Astro.site!, [cityLabel, ...served], office, {
+  '@id': new URL(`/locations/${office.slug}/#location`, Astro.site).href,
+  name: `${site.name} — ${office.city}`,
+  url: new URL(`/locations/${office.slug}/`, Astro.site).href,
+});
+---
+<BaseLayout title={`${industry.category} Office in ${cityLabel} | ${site.name}`} description={`${site.name} office in ${cityLabel}: address, phone, hours, map, areas served and directions.`} current="contact" schemas={[schema]}>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container page-hero__grid">
+      <div>
+        <h1 class="h-display" id="page-title">{industry.category} Office in <span class="accent-text">{cityLabel}</span></h1>
+        <p class="page-hero__lead">{office.intro}</p>
+        <div class="hero__actions"><CtaPair dark /></div>
+        <RatingWidget />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light section--tight" aria-labelledby="nap-title">
+    <div class="container">
+      <h2 class="visually-hidden" id="nap-title">Address, phone and hours</h2>
+      <div class="nap">
+        <div><h3>Address</h3><address>{site.name} — {office.city}<br />{office.street}<br />{cityLabel} {office.zip}</address></div>
+        <div><h3>Phone</h3><a class="phone-link" href={telHref(site.phone.e164)}>{site.phone.display}</a></div>
+        <div><h3>Office hours</h3><HoursTable /></div>
+      </div>
+    </div>
+  </section>
+
+  <GbpSection offices={[office]} link={false} />
+
+  <section class="section" aria-labelledby="areas-title">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Service areas</p><h2 id="areas-title">Cities served from our {office.city} office</h2></div>
+      <ServiceAreaList office={office.slug} />
+    </div>
+  </section>
+
+  <Directions heading={`Directions to our ${office.city} office`} intro="Two routes from nearby high-traffic areas." routes={office.directions} light />
+
+  <CtaBand heading={`Talk to the ${office.city} team.`} text="Call during office hours or book online any time." />
+</BaseLayout>

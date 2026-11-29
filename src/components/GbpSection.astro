@@ -1,0 +1,48 @@
+---
+/**
+ * Google Business Profile section (docs/SEO-STRATEGY.md §9). One column set per office.
+ * heading: fixed text for every office (e.g. a service focus keyword), or omit for "Office in {City}, {ST}".
+ * link: whether the H2 links to the office's location page (Contact for single-office clients).
+ */
+import Icon from './Icon.astro';
+import { site, type Office } from '../config/site';
+import { contactHref, officeHref, telHref } from '../lib/urls';
+
+interface Props {
+  heading?: string;
+  link?: boolean;
+  offices?: Office[];
+}
+
+const { heading, link = true, offices = site.offices } = Astro.props;
+---
+<section class="section section--surface" aria-labelledby="gbp-title-0">
+  <div class="container">
+    {offices.map((o, i) => {
+      const text = heading ?? `Office in ${o.city}, ${o.region}`;
+      return (
+        <div class="gbp">
+          <div class="gbp__info">
+            <h2 id={`gbp-title-${i}`}>{link ? <a href={officeHref(o)}>{text}</a> : text}</h2>
+            <address>{site.name}<br />{o.street}<br />{o.city}, {o.region} {o.zip}</address>
+            {site.showPlaceholders && <p class="small muted"><span class="ph-tag">Demo address</span></p>}
+            <div class="btn-row">
+              <a class="btn btn--brand" href={contactHref()}>Contact us</a>
+              <a class="btn btn--outline" href={telHref(site.phone.e164)}><Icon name="phone" /> Call {site.phone.display}</a>
+            </div>
+          </div>
+          {o.mapEmbedUrl ? (
+            <iframe class="gbp__map" src={o.mapEmbedUrl} title={`Map of the ${o.city} office`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;width:100%"></iframe>
+          ) : (
+            <div class="gbp__map" role="img" aria-label={`Google Business Profile map placeholder for the ${o.city} office`}>
+              <div class="map-placeholder__card">
+                <strong>GBP map embed</strong>
+                <p>Set <code>mapEmbedUrl</code> for this office in src/config/site.ts.</p>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+</section>

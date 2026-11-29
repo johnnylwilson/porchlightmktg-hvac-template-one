@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { contactHref, telHref } from '../lib/urls';
+
+interface Props {
+  heading: string;
+  text: string;
+  light?: boolean;
+  service?: string;
+}
+
+const { heading, text, light = false, service } = Astro.props;
+---
+<section class:list={['cta-band', { 'cta-band--light': light }]} aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div>
+        <h2 id="cta-title">{heading}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--dark" href={contactHref(service)}><Icon name="calendar" /> Schedule Service</a>
+        <a class="btn btn--outline" href={telHref(site.phone.e164)}><Icon name="phone" /> Call {site.phone.display}</a>
+      </div>
+    </div>
+  </div>
+</section>

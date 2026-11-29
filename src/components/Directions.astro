@@ -1,0 +1,34 @@
+---
+/** Directions to an office. Business names in [[brackets]] are highlighted (named, never linked). */
+import { site, type Route } from '../config/site';
+import { highlightBusinesses } from '../lib/links';
+
+interface Props {
+  heading: string;
+  intro: string;
+  routes: Route[];
+  light?: boolean;
+}
+
+const { heading, intro, routes, light = false } = Astro.props;
+---
+<section class:list={['section', { 'section--light': light }]} aria-labelledby="directions-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Directions</p>
+      <h2 id="directions-title">{heading}</h2>
+      <p>{intro}</p>
+    </div>
+    <div class="routes">
+      {routes.map((r) => (
+        <div class="route">
+          <h3>{r.from}</h3>
+          <ol>{r.steps.map((s) => <li set:html={highlightBusinesses(s)} />)}</ol>
+        </div>
+      ))}
+    </div>
+    {site.showPlaceholders && (
+      <p class="demo-note"><span class="ph-tag">Placeholder businesses</span> The demo office address is fictional, so business names along the route are placeholders. For a real client, name 1–2 local, non-chain businesses with busy Google Business Profiles along the actual route (named, not linked).</p>
+    )}
+  </div>
+</section>

@@ -1,0 +1,19 @@
+---
+/** Every CTA offers schedule AND call (docs/SEO-STRATEGY.md §7). */
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { contactHref, telHref } from '../lib/urls';
+
+interface Props {
+  scheduleLabel?: string;
+  service?: string;
+  dark?: boolean;
+  callLabel?: string;
+}
+
+const { scheduleLabel = 'Schedule Service', service, dark = false, callLabel } = Astro.props;
+---
+<div class="btn-row">
+  <a class:list={['btn', dark ? 'btn--accent' : 'btn--brand']} href={contactHref(service)}><Icon name="calendar" /> {scheduleLabel}</a>
+  <a class:list={['btn', dark ? 'btn--outline-light' : 'btn--outline']} href={telHref(site.phone.e164)}><Icon name="phone" /> {callLabel ?? `Call ${site.phone.display}`}</a>
+</div>

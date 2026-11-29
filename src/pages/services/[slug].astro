@@ -1,0 +1,194 @@
+---
+/**
+ * Service page — one per service with `page: true`. There is NO services index page (avoids cannibalization).
+ * Order: Hero → Trust → Form+Process → Signs → Included → Options → Pricing → Why → Reviews → Local → FAQ →
+ * Final CTA → Service blog strip (≤3, same category) → GBP section (heading = focus keyword + city).
+ */
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaPair from '../../components/CtaPair.astro';
+import Icon from '../../components/Icon.astro';
+import RatingWidget from '../../components/RatingWidget.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import FormProcessSection from '../../components/FormProcessSection.astro';
+import EditorialList from '../../components/EditorialList.astro';
+import ReviewsSection from '../../components/ReviewsSection.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PostCards from '../../components/PostCards.astro';
+import GbpSection from '../../components/GbpSection.astro';
+import { site, primaryOffice } from '../../config/site';
+import { getServices, getAreas, getPostsForService } from '../../lib/content';
+import { postHref } from '../../lib/urls';
+import { serviceNode } from '../../lib/schema';
+import { serviceH1 } from '../../lib/headings';
+import { fill } from '../../lib/text';
+import type { CardItem } from '../../lib/types';
+import placeholderPosts from '../../data/placeholder-posts.json';
+
+export const getStaticPaths = (async () => {
+  const services = await getServices();
+  return services.filter((s) => s.data.page).map((s) => ({ params: { slug: s.id }, props: { service: s } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  service: CollectionEntry<'services'>;
+}
+
+const { service } = Astro.props;
+const d = service.data;
+if (!d.heroLead || !d.process || !d.signs || !d.included || !d.comparison || !d.pricing || !d.why || !d.local || !d.faq || !d.cta || !d.heroImage) {
+  throw new Error(`Service "${service.id}" has page: true but is missing page content fields.`);
+}
+
+const h1 = serviceH1(d.name);
+const title = fill(d.seoTitle ?? `${d.name} in {city}, {region} | {company}`);
+const description = fill(d.metaDescription ?? d.heroLead);
+const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((a) => `${a.data.city}, ${a.data.region}`)];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const schema = serviceNode(Astro.site!, { name: `${d.name} in ${h1.location}`, serviceType: d.name, url: canonical, areaServed: cities, description: d.heroLead });
+
+const posts = await getPostsForService(service.id, 3);
+const cards: CardItem[] = posts.map((p) => ({ category: d.name, title: p.data.title, href: postHref(p) }));
+if (site.showPlaceholders) {
+  for (const ph of placeholderPosts.filter((x) => x.categorySlug === service.id)) {
+    if (cards.length >= 3) break;
+    cards.push({ category: d.name, title: ph.title, href: null });
+  }
+}
+const ctaLabel = d.ctaLabel ?? 'Schedule Service';
+---
+<BaseLayout title={title} description={description} current="services" schemas={[schema]}>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container page-hero__grid">
+      <div>
+        <h1 class="h-display" id="page-title">{h1.prefix}<span class="accent-text">{h1.location}</span></h1>
+        <p class="page-hero__lead">{d.heroLead}</p>
+        <div class="hero__actions"><CtaPair scheduleLabel={ctaLabel} service={service.id} dark /></div>
+        <RatingWidget />
+      </div>
+      <figure class="page-hero__media">
+        <img src={d.heroImage.src} alt={d.heroImage.alt} width={d.heroImage.width} height={d.heroImage.height} loading="eager" fetchpriority="high" decoding="async" />
+      </figure>
+    </div>
+  </section>
+
+  <TrustStrip />
+
+  <FormProcessSection formId={`request-${service.id}`} preset={service.id} formHeading={d.process.formHeading} eyebrow={d.process.eyebrow} heading={d.process.heading} intro={d.process.intro} steps={d.process.steps} />
+
+  <section class="section" aria-labelledby="signs-title">
+    <div class="container signs">
+      <div>
+        <p class="eyebrow">{d.signs.eyebrow}</p>
+        <h2 id="signs-title">{d.signs.heading}</h2>
+        <p class="muted" style="margin-top:1rem">{d.signs.intro}</p>
+      </div>
+      <div>
+        <ul class="signs__list">
+          {d.signs.items.map((s) => <li><strong>{s.title}</strong><span>{s.text}</span></li>)}
+        </ul>
+        <p class="signs__urgent" set:html={d.signs.urgent} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="included-title">
+    <div class="container">
+      <div class="split split--wide-media">
+        <div class="split__content">
+          <p class="eyebrow">{d.included.eyebrow}</p>
+          <h2 id="included-title">{d.included.heading}</h2>
+          <p class="lead">{d.included.lead}</p>
+        </div>
+        <figure class="split__media">
+          <img src={d.included.image.src} alt={d.included.image.alt} width={d.included.image.width} height={d.included.image.height} loading="lazy" decoding="async" />
+        </figure>
+      </div>
+      <div class="scope" style="margin-top:3rem">
+        {d.included.items.map((i) => (
+          <div class="scope__item"><Icon name={i.icon} /><div><h3>{i.title}</h3><p>{i.text}</p></div></div>
+        ))}
+      </div>
+      <div style="margin-top:2.5rem"><CtaPair scheduleLabel={ctaLabel} service={service.id} /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="options-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{d.comparison.eyebrow}</p>
+        <h2 id="options-title">{d.comparison.heading}</h2>
+        <p>{d.comparison.intro}</p>
+      </div>
+      <p class="table-hint">Scroll sideways to see all columns →</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label={d.comparison.heading}>
+        <table class="compare">
+          <caption>{d.comparison.caption}</caption>
+          <thead><tr><th scope="col">Consideration</th>{d.comparison.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {d.comparison.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((c) => <td>{c}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{d.pricing.eyebrow}</p>
+        <h2 id="pricing-title">{d.pricing.heading}</h2>
+        <p>{d.pricing.intro}</p>
+      </div>
+      <dl class="factors">
+        {d.pricing.factors.map((f) => <div><dt>{f.title}</dt><dd>{f.text}</dd></div>)}
+      </dl>
+      <div class="pricing-note"><p set:html={d.pricing.note} /></div>
+      <div style="margin-top:2rem"><CtaPair scheduleLabel={ctaLabel} service={service.id} /></div>
+    </div>
+  </section>
+
+  <EditorialList eyebrow={d.why.eyebrow} heading={d.why.heading} items={d.why.items} light />
+
+  <ReviewsSection heading={d.reviewsHeading ?? 'What customers say.'} light={false} service={service.id} />
+
+  <section class="section section--light" aria-labelledby="local-title">
+    <div class="container local-grid">
+      <div>
+        <p class="eyebrow">{d.local.eyebrow}</p>
+        <h2 id="local-title">{d.local.heading}</h2>
+        {d.local.items.map((i) => <Fragment><h3>{i.title}</h3><p>{i.text}</p></Fragment>)}
+      </div>
+      <figure>
+        <img src={d.local.image.src} alt={d.local.image.alt} width={d.local.image.width} height={d.local.image.height} loading="lazy" decoding="async" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container faq">
+      <div>
+        <p class="eyebrow">{d.faq.eyebrow}</p>
+        <h2 id="faq-title">{d.faq.heading}</h2>
+      </div>
+      <FaqAccordion items={d.faq.items} idPrefix={`${service.id}-faq`} />
+    </div>
+  </section>
+
+  <CtaBand heading={d.cta.heading} text={d.cta.text} light service={service.id} />
+
+  {cards.length > 0 && (
+    <section class="section section--tight" aria-labelledby="blog-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div><p class="eyebrow">From the blog</p><h2 id="blog-title" class="h-sub">{d.blogHeading ?? `${d.name} tips`}</h2></div>
+        </div>
+        <PostCards items={cards} />
+      </div>
+    </section>
+  )}
+
+  <GbpSection heading={`${d.name} in ${primaryOffice.city}`} />
+</BaseLayout>

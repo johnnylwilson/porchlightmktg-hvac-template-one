@@ -1,0 +1,67 @@
+---
+/**
+ * Full contact form (Contact page hero). Lean on purpose so it stays close to the hero's left column height.
+ * PROTOTYPE: submission is intercepted by src/scripts/main.js. Wire to a real endpoint per client.
+ */
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { getServices } from '../lib/content';
+
+interface Props {
+  heading: string;
+}
+
+const { heading } = Astro.props;
+const services = await getServices();
+---
+<div class="form-card form-card--hero" id="request-form">
+  <h2>{heading}</h2>
+  <form class="form-grid" data-demo-form novalidate aria-describedby="form-notice">
+    <div class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <div class="field field--full">
+      <label for="service">What do you need help with? <span class="req" aria-hidden="true">*</span></label>
+      <select id="service" name="service" required>
+        <option value="">Choose a service</option>
+        {services.map((s) => <option value={s.id}>{s.data.name}</option>)}
+        <option value="other">Something else</option>
+      </select>
+      <p class="field__error"></p>
+    </div>
+    <div class="field">
+      <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" required />
+      <p class="field__error"></p>
+    </div>
+    <div class="field">
+      <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+      <p class="field__error"></p>
+    </div>
+    <div class="field">
+      <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+      <p class="field__error"></p>
+    </div>
+    <div class="field">
+      <label for="zip">ZIP code <span class="req" aria-hidden="true">*</span></label>
+      <input id="zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" required />
+      <p class="field__error"></p>
+    </div>
+    <div class="field field--full">
+      <label for="message">Anything we should know? <span class="muted small">(optional)</span></label>
+      <textarea id="message" name="message" rows="2" aria-describedby="message-hint"></textarea>
+      <p class="field__hint" id="message-hint">Symptoms, system age, best times to reach you, gate codes.</p>
+    </div>
+    <div class="consent">
+      <input id="consent" name="consent" type="checkbox" required />
+      <div>
+        <label for="consent">I agree to be contacted by phone, text or email about this request. Message and data rates may apply. Reply STOP to opt out of texts. See our <a href="/privacy-policy/">Privacy Policy</a>.{site.showPlaceholders && <Fragment> <span class="ph-tag">Placeholder consent language</span></Fragment>}</label>
+        <p class="field__error"></p>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn--brand" type="submit"><Icon name="calendar" /> Send request</button>
+    </div>
+  </form>
+  <p class="hero-form__notice" id="form-notice">{site.showPlaceholders ? "Prototype: this form doesn't send anything." : 'We usually reply within one business day.'}</p>
+</div>

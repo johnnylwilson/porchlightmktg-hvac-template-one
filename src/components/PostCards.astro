@@ -1,0 +1,29 @@
+---
+/** Blog cards: category, title and "Read more" only — no date, author, read time or excerpt (§10). */
+import Icon from './Icon.astro';
+import type { CardItem } from '../lib/types';
+
+interface Props {
+  items: CardItem[];
+}
+
+const { items } = Astro.props;
+---
+<div class="post-grid">
+  {items.map((p) => (
+    <article class="post-card">
+      <span class="post-category">{p.category}</span>
+      {p.href ? (
+        <Fragment>
+          <h3><a href={p.href}>{p.title}</a></h3>
+          <a class="text-link" href={p.href} aria-label={`Read more: ${p.title}`}>Read more <Icon name="arrow" /></a>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <h3>{p.title}</h3>
+          <span class="ph-tag">Placeholder post — not written</span>
+        </Fragment>
+      )}
+    </article>
+  ))}
+</div>

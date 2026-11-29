@@ -1,0 +1,45 @@
+---
+/** /privacy-policy/ and /terms-of-service/ from src/content/legal/. Placeholder copy — needs professional review. */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, primaryOffice } from '../config/site';
+import { telHref } from '../lib/urls';
+
+export const getStaticPaths = (async () => {
+  const docs = await getCollection('legal');
+  return docs.map((doc) => ({ params: { legal: doc.id }, props: { doc } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  doc: CollectionEntry<'legal'>;
+}
+
+const { doc } = Astro.props;
+const { Content, headings } = await render(doc);
+const toc = [...headings.filter((h) => h.depth === 2), { slug: 'contact-us', text: 'Contact us', depth: 2 }];
+const o = primaryOffice;
+---
+<BaseLayout title={`${doc.data.title} | ${site.name}`} description={doc.data.description}>
+  <section class="page-hero page-hero--light page-hero--compact" aria-labelledby="page-title">
+    <div class="container">
+      <h1 class="h-display" id="page-title">{doc.data.title}</h1>
+      <p class="muted" style="margin-top:1rem">Last updated: {doc.data.lastUpdated}</p>
+      <p class="legal-notice" role="note"><strong>Placeholder legal copy.</strong> This page demonstrates layout only. It is not legal advice and must be written or reviewed by a qualified professional before use on any client website.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container article-layout article-layout--legal">
+      <aside class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      </aside>
+      <div class="prose">
+        <details class="toc__mobile"><summary>Contents</summary><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
+        <Content />
+        <h2 id="contact-us">Contact us</h2>
+        <address style="font-style:normal">{site.legalName}<br />{o.street}<br />{o.city}, {o.region} {o.zip}<br />Phone: <a href={telHref(site.phone.e164)}>{site.phone.display}</a><br />Email: <a href={`mailto:${site.email}`}>{site.email}</a></address>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

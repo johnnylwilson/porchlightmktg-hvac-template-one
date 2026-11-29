@@ -1,0 +1,25 @@
+---
+/** Service-area cities. Each city with a page links to it; there is never a blanket areas page. */
+import { site } from '../config/site';
+import { getAreas } from '../lib/content';
+import { areaHref } from '../lib/urls';
+
+interface Props {
+  /** Only list cities served from this office slug. */
+  office?: string;
+}
+
+const { office } = Astro.props;
+const areas = (await getAreas()).filter((a) => !office || a.data.office === office);
+---
+<ul class="city-list">
+  {areas.map((a) => {
+    const href = areaHref(a);
+    if (!href && !site.showPlaceholders) return <li>{a.data.city}</li>;
+    return href ? (
+      <li><a href={href}>{a.data.city}</a><small>Service area</small></li>
+    ) : (
+      <li>{a.data.city}<small>Page not built yet</small></li>
+    );
+  })}
+</ul>

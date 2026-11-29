@@ -1,0 +1,22 @@
+---
+/** One image-backed block per service. */
+import Icon from './Icon.astro';
+import { getServices } from '../lib/content';
+import { serviceHref } from '../lib/urls';
+
+const services = await getServices();
+---
+<ul class="service-blocks">
+  {services.map((s) => (
+    <li class="service-block">
+      <a href={serviceHref(s)}>
+        <img src={s.data.blockImage.src} alt={s.data.blockImage.alt} width={s.data.blockImage.width} height={s.data.blockImage.height} loading="lazy" decoding="async" />
+        <span class="service-block__body">
+          <h3>{s.data.name}</h3>
+          <span class="service-block__desc">{s.data.blockDescription}</span>
+          <span class="service-block__cta">{s.data.page ? 'View service' : 'Request service'} <Icon name="arrow" /></span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

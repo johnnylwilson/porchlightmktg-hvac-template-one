@@ -1,0 +1,9 @@
+---
+import { site } from '../config/site';
+---
+<table class="hours">
+  <caption class="visually-hidden">Office hours</caption>
+  <tbody>
+    {site.hours.map((h) => <tr><th scope="row">{h.label}</th><td>{h.value}</td></tr>)}
+  </tbody>
+</table>

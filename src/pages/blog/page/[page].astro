@@ -1,0 +1,25 @@
+---
+/** Blog index pages 2+. Page 1 is /blog/. */
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BlogListing from '../../../components/BlogListing.astro';
+import { site } from '../../../config/site';
+import { industry } from '../../../config/industry';
+import { getPosts } from '../../../lib/content';
+import placeholderPosts from '../../../data/placeholder-posts.json';
+
+const PAGE_SIZE = 12; // keep in sync with BlogListing.astro
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const featured = posts.some((p) => p.data.featured) ? 1 : 0;
+  const count = posts.length - featured + (site.showPlaceholders ? placeholderPosts.length : 0);
+  const pages = Math.max(1, Math.ceil(count / PAGE_SIZE));
+  return Array.from({ length: pages - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}) satisfies GetStaticPaths;
+
+const page = Number(Astro.params.page);
+---
+<BaseLayout title={`${industry.blogTitle} — Page ${page} | ${site.name}`} description={`${industry.blogLead} Page ${page}.`} current="blog">
+  <BlogListing page={page} />
+</BaseLayout>

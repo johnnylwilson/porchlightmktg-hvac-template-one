@@ -1,0 +1,183 @@
+# SEO & Content Strategy — Local-Service Template
+
+> Implemented in the Astro template: each rule below is enforced by a component in `src/components/` (see docs/ARCHITECTURE.md). Where this doc mentions prototype files (`template-reference/…`, `.html` pages), the Astro equivalent is the route of the same name.
+
+This is the rulebook every page in the template follows. It comes from the prototype review (Loom walkthrough)
+and **replaces** the conflicting parts of the original brief's "SEO contract" (visible breadcrumbs, blanket
+service-area pages, a separate location page for single-office clients).
+
+Decisions confirmed after the first revision are marked **[Confirmed]**.
+
+---
+
+## 1. Content sourcing: templated by default
+
+Many clients won't have an existing website. For them, the site may only use information we collect on the
+intake form or can pull from their Google Business Profile (GBP).
+
+**Allowed without an existing site:** business name, logo, phone, email, office address(es), hours, services offered,
+service-area cities, license number, GBP star rating and review count, GBP reviews, GBP map.
+
+**Not allowed unless the client supplies it:** years in business, founding story specifics, staff counts, fleet size,
+"same-day" or response-time promises, first-visit fix rates, awards, certifications, warranty terms, pricing policies.
+
+- Replace client-specific claims with **templated copy** that's true for any competent company in the industry
+  (for example "Written estimates before work begins" rather than "15+ years in Central Florida").
+- Where a client-specific value is unavoidable (license #, rating), it must come from a named intake or GBP field.
+- **[Confirmed]** Use judgement on what an intake form would reasonably collect. Working list of intake fields:
+  business name, logo, phone, email, office address(es), hours, services, service-area cities, license number,
+  optional team photos and story. GBP supplies the rating, review count, reviews and map.
+
+## 2. Site architecture & cannibalization
+
+| Page type | Exists when… | Never… |
+|---|---|---|
+| Home | Always | — |
+| Service page (`/services/<service>/`) | One per service the client wants to rank for | No blanket "all services" page |
+| Service-area page (`/service-areas/<city>/`) | One per city with **no** office | No blanket "service areas" page. Never called a "location" |
+| Location page (`/locations/<city>/`) | One per office, **only when the client has 2+ offices** | — |
+| Contact (`/contact/`) | Always. **With one office, it is that office's location page** | Doesn't link to a separate location page for a single-office client |
+| About, Blog index, Blog posts, Privacy, Terms | Always | — |
+
+- Pages must not compete for the same keyword. A service page never contains a section about another service
+  (no "Related services" blocks). Cross-linking between services happens through FAQ answers (§8).
+- **No duplicate content.** Never copy and paste copy between pages, especially between service-area pages.
+  Each one needs its own local context.
+
+## 3. H1 formulas
+
+| Page | H1 formula | Demo example |
+|---|---|---|
+| Home, 1 office city | `{Primary service category} Company in {City}, {ST}` | HVAC Company in Orlando, FL |
+| Home, 2 office cities | `{Category} Company in {City A} & {City B}` (no state) | — |
+| Home, 3+ office cities | `{Category} Company` (no cities) | — |
+| Service page | `{Service} in {City}, {ST}` | AC Repair in Orlando, FL |
+| Service-area page | `{Category/service phrase} for {City} Homes` (city required) | Heating & Cooling Service for Winter Park Homes |
+| Location page | `{Category} Office in {City}, {ST}` | — |
+| Blog index | Must contain the word "Blog" | HVAC Blog for Central Florida Homeowners |
+
+- **[Confirmed]** "Cities" in the home-page rule means **office (GBP) cities**, not service-area cities.
+- Don't repeat the H1's meaning in an eyebrow or banner label (no "Orlando heating & cooling" above
+  "HVAC Company in Orlando, FL"). A service-area page may say which office it's dispatched from.
+- Small labels above section headings are fine when they add context. Remove any that just restate the heading
+  or serve no purpose. Examples removed: "When the house won't cool down" (homepage problem section) and
+  "Find us" (GBP sections).
+- No visible breadcrumbs in any banner, and **[Confirmed]** no `BreadcrumbList` schema.
+
+## 4. Keywords in copy
+
+- Each service page has **one focus keyword** (for example "AC repair"). Use it naturally in the H1, the intro,
+  2–4 more times in body copy, one FAQ question, and the GBP-section heading. Don't stuff it.
+- Weave in **secondary keywords** chosen per company and service. Example set for AC repair: air conditioner repair,
+  AC not cooling, HVAC repair, AC service, emergency AC repair, air conditioning repair.
+- Blog posts link back to their service page using a natural **variation** of the focus keyword as the anchor text,
+  in the last couple of paragraphs. Never use "read more" or "learn more" as the anchor.
+
+## 5. Navigation (sticky, every page)
+
+`Home` · `Services ▾` · `About` · `Areas ▾` · `Blog` · `Contact (▾ if 2+ offices)` · **[Schedule Service]** button
+
+- Dropdowns open on **hover** (desktop) and also on click, focus and keyboard (accessibility).
+- The Services dropdown lists each service page. There's no "View all services" link.
+- The Areas dropdown lists each service-area page. There's no blanket areas page.
+- With 2+ offices, the Contact dropdown lists each location page.
+- The header shows no phone text, only the Schedule Service button. **[Confirmed]** On mobile, the sticky bottom
+  bar keeps a tap-to-call button.
+
+## 6. Footer (minimal)
+
+Logo (links home) · short company summary · linked phone · hours · office address(es), each linked to its location
+page (single office → Contact page) · bottom row: © copyright, all rights reserved, Privacy Policy, Terms of Service.
+
+No service, company, area or legal link columns. The sticky nav covers those.
+
+## 7. Calls to action
+
+- One CTA set every **2–3 sections**, wherever it fits the flow.
+- **Every CTA offers both options:** a schedule/contact button **and** a call button. Exceptions:
+  - The header's lone Schedule button.
+  - **Forms** have a single submit button, never a call button inside them.
+  - **Contact page hero:** the form is already on the page, so the hero has only the **call button (green/accent)**.
+- Service and service-area pages have a **simple schedule form in the top third**, placed one of two ways:
+  1. **In the hero**, beside the H1 (used on the demo service-area page).
+  2. **As a form + process section** directly after the trust strip: the form sits in the left column and **stays
+     pinned (sticky)** while the visitor scrolls the numbered process steps in the right column. The steps are an
+     H3 + short paragraph each, with no images (used on the demo AC Repair page). On mobile the form stacks first.
+     When this variant is used, it replaces the separate process section, so the process isn't repeated.
+- **Schedule form fields:** name, phone, ZIP, service (preselected on service pages) and an optional **message box**.
+  The full Contact-page form adds email and consent.
+
+## 8. FAQs
+
+- Use FAQ answers to link to **other service pages** with descriptive anchor text. Link to the relevant few,
+  not every service.
+- No FAQ section on service-area or location pages.
+
+## 9. GBP section (bottom of key pages)
+
+Two columns: **left** = H2 heading + address + Contact button (+ Call button, per §7); **right** = embedded GBP map.
+
+| Page | H2 text | H2 links to |
+|---|---|---|
+| Home, About | `Office in {City}, {ST}` | Location page (single office → Contact) |
+| Service page | Focus keyword + city, e.g. `AC Repair in Orlando` | Location page / Contact |
+| Service-area page | `Office in {City}, {ST}` (nearest office) | Location page / Contact |
+| Contact | `Office in {City}, {ST}` | Not linked |
+| Location page | `Office in {City}, {ST}` | Not linked (it's this page) |
+
+With multiple offices, each office gets its own column: H2, address, map, and the Contact button below the map.
+
+Page-bottom order: `… → Final CTA → [Service blog strip] → GBP section → [Directions] → Footer`.
+
+## 10. Blog
+
+- Every post has **exactly one category, and that category is a service** (AC Repair, AC Maintenance…).
+- **Index:** the H1 contains "Blog". No eyebrow label and no category filter tabs. Cards show only category, title
+  and a "Read more" link: no date, author, read time or excerpt. Pagination is allowed on the index only.
+- **Service pages:** a blog strip of up to **3** posts from that service's category, with no pagination.
+  It sits below the final CTA and above the GBP section.
+- **Post:** ends with the contextual keyword-variation link (§4) and a CTA pair (contact + call).
+- **[Confirmed]** **No dates** on posts: none visible, and no `datePublished`/`dateModified` in the schema, so a
+  hidden date can't contradict the page. The author byline stays.
+- **The single category is marked up for search engines three ways:**
+  1. JSON-LD `BlogPosting` with `articleSection: "<Service>"` (schema.org's property for an article's category),
+     plus `about` → the matching service page.
+  2. `<meta property="article:section" content="<Service>">` (Open Graph article category).
+  3. A visible category label above the H1 (`Category: AC Repair`, where "Category:" is screen-reader text).
+
+## 11. Service-area pages (city with no office)
+
+Order: Hero (dispatched-from-office eyebrow, H1, schedule form) → overview → services as visual blocks →
+local needs → why us → process → reviews → final CTA → GBP section (nearest office) →
+**directions from this city to the nearest office**.
+
+- Directions name 1–2 **local, non-chain businesses with high-traffic GBPs** along the route
+  ("you'll pass ___ on your left"). Name them; don't link them.
+- No nearby-areas section, no FAQ, no office address in the page body, no office schema.
+- **[Demo note]** The demo office address is fictional, so the business names in the demo directions are labelled
+  placeholders. For real clients they're researched from the actual route.
+
+## 12. Location pages (and Contact for single-office clients)
+
+- **Contact page hero:** H1 + short lead + green call button + rating widget + **office hours** on the left; the
+  contact form in the right column. Keep the two columns roughly equal in height: a lean form (no "required fields"
+  note, no captions under phone/ZIP, short message box). No separate phone/address/hours section below, because the
+  phone and address already appear in the GBP section and footer.
+
+- No breadcrumbs. No eyebrow such as "office location · staffed…".
+- A small **review widget** in the banner (stars + review count from GBP) instead of a full reviews section.
+- NAP + hours, GBP map section, service-area cities each linked to their page,
+  **directions from two nearby high-traffic areas**, each naming 1–2 local non-chain businesses.
+- No services section, no "about this office" section, no reviews section, no FAQ.
+
+## 13. About page
+
+Order: Hero → Story → Credentials → Team → Reviews → How we work → Local roots → Final CTA → GBP section.
+No customer-promises section and no unverifiable metric bands.
+
+## 14. Unchanged from the original contract
+
+One H1 per page, logical H2–H4, unique titles and meta descriptions, placeholder canonicals, Open Graph tags,
+`noindex, nofollow` on every preview page, descriptive alt text, width/height on images, LocalBusiness schema on
+Home/About/Contact/Location pages only, Service schema on service and service-area pages (provider referenced by
+`@id`, no address), `BlogPosting` schema on posts.
