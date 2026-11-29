@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node tools/fetch-images.mjs --build && astro build && node tools/check-duplicate-content.mjs",
+    "build": "node tools/fetch-images.mjs --build && astro build",
     "preview": "astro preview",
     "check:duplicates": "node tools/check-duplicate-content.mjs",
     "images": "node tools/fetch-images.mjs"
