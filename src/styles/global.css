@@ -1158,13 +1158,14 @@ p + p { margin-top: var(--space-4); }
 .dispatch-map__dot { fill: rgba(11, 47, 78, 0.12); }
 .dispatch-map text { font-family: var(--font-body); }
 .dispatch-map__other circle { fill: #9AA7B2; }
-.dispatch-map__other text { font-size: 13px; fill: var(--color-muted); }
+.dispatch-map__other text { font-size: 16px; fill: var(--color-muted); }
 .dispatch-map__route { stroke: var(--color-blue-700); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
 .dispatch-map__office circle { fill: var(--color-navy-900); }
 .dispatch-map__office .dispatch-map__office-core { fill: var(--color-accent); }
-.dispatch-map__office text { font-size: 14px; font-weight: 600; fill: var(--color-charcoal); }
+.dispatch-map__office text { font-size: 17px; font-weight: 600; fill: var(--color-charcoal); }
 .dispatch-map__city circle { fill: var(--color-accent); stroke: var(--color-navy-900); stroke-width: 3; }
 .dispatch-map__city .dispatch-map__halo { fill: var(--color-accent); stroke: none; opacity: 0.35; }
-.dispatch-map__city-name { font-family: var(--font-heading) !important; font-size: 21px; font-weight: 700; fill: var(--color-navy-900); }
-.dispatch-map__city-meta { font-size: 13px; fill: var(--color-charcoal); }
+.dispatch-map__city-name { font-family: var(--font-heading) !important; font-size: 26px; font-weight: 700; fill: var(--color-navy-900); }
+.dispatch-map__legend rect { fill: var(--color-white); stroke: var(--color-line); }
+.dispatch-map__legend text { font-size: 16px; font-weight: 600; fill: var(--color-charcoal); }
 .dispatch-map figcaption { margin-top: var(--space-3); font-size: var(--fs-300); color: var(--color-muted); }
