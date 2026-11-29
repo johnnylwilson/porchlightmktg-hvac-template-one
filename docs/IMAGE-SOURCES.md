@@ -46,6 +46,17 @@ and confirm the alt text still matches what's visible.
 | `blog-refrigerant-gauge.webp` | 1200×800 | [6471912](https://www.pexels.com/photo/person-holding-a-pressure-gauge-6471912/) | José Andrés Pacheco Cortes | 3823×5467 **portrait — check crop** | Blog post → in-content image |
 | `thermostat-comfortable-home.webp` | 1600×900 | [27638181](https://www.pexels.com/photo/a-digital-thermostat-on-a-wall-next-to-a-window-27638181/) | rebornfilmes (username; **confirm display name**) | not yet confirmed | Blog index → featured; Blog post → hero |
 
+**Placeholder blog post cards** (demo only, shown while `PUBLIC_SHOW_PLACEHOLDERS=true`; each has its own photo):
+
+| Local file | Size | Pexels photo | Photographer | Source | Used on |
+|---|---|---|---|---|---|
+| `blog-ac-tune-up.webp` | 1200×800 | [5463576](https://www.pexels.com/photo/man-taping-a-hose-5463576/) | José Andrés Pacheco Cortes | 4000x6000 portrait — check crop | Placeholder blog post card — "What a professional AC tune-up actually includes" (demo only) |
+| `blog-filter-schedule.webp` | 1200×800 | [16695385](https://www.pexels.com/photo/man-hand-holding-remote-16695385/) | Jakub Zerdzicki | 2998x2000 landscape | Placeholder blog post card — "How often should you change your AC filter in Florida?" (demo only) |
+| `blog-ac-sounds.webp` | 1200×800 | [5463582](https://www.pexels.com/photo/technician-fixing-an-aircon-5463582/) | José Andrés Pacheco Cortes | 4000x6000 portrait — check crop | Placeholder blog post card — "Five sounds your air conditioner shouldn't make" (demo only) |
+| `blog-mini-split-bonus-room.webp` | 1200×800 | [32737485](https://www.pexels.com/photo/modern-air-conditioner-control-panel-close-up-32737485/) | Geri Tech | size not listed (landscape) | Placeholder blog post card — "Is a mini-split the right fix for a hot bonus room?" (demo only) |
+| `blog-rooftop-units.webp` | 1200×800 | [17159024](https://www.pexels.com/photo/large-air-conditioner-17159024/) | Joaquin Carfagna | 6240x4160 landscape | Placeholder blog post card — "Rooftop unit upkeep for small offices" (demo only) |
+| `blog-before-you-call.webp` | 1200×800 | [34558052](https://www.pexels.com/photo/man-adjusting-thermostat-in-modern-home-interior-34558052/) | HONG SON | 4393x6590 portrait — check crop | Placeholder blog post card — "What to check before you call for AC repair" (demo only) |
+
 ### Still needed
 
 | Local file | Size | Used on | Note |
@@ -60,6 +71,9 @@ and confirm the alt text still matches what's visible.
 | `service-area-map.svg` | Original illustration. |
 
 ## Selection notes
+
+- **No duplicates:** every slot uses a different Pexels photo (checked against the manifest). The only repeat across
+  the site is the service-blocks component, which shows the same six service images on Home and on service-area pages.
 
 - I chose photos from their Pexels descriptions and tags; none mention a visible brand or logo. I couldn't view
   the actual pixels from the authoring environment, so the post-download review step matters.

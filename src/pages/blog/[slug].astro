@@ -54,7 +54,7 @@ const related: CardItem[] = (await getPostsForService(service.id, 4))
 if (site.showPlaceholders) {
   for (const ph of placeholderPosts.filter((x) => x.categorySlug === service.id)) {
     if (related.length >= 2) break;
-    related.push({ category, title: ph.title, href: null, image: service.data.blockImage });
+    related.push({ category, title: ph.title, href: null, image: ph.image });
   }
 }
 ---

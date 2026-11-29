@@ -1,9 +1,68 @@
 [
-  { "category": "AC Maintenance", "categorySlug": "maintenance", "title": "What a professional AC tune-up actually includes" },
-  { "category": "Indoor Air Quality", "categorySlug": "air-quality", "title": "How often should you change your AC filter in Florida?" },
-  { "category": "AC Repair", "categorySlug": "ac-repair", "title": "Five sounds your air conditioner shouldn't make" },
-  { "category": "AC Installation", "categorySlug": "installation", "title": "How to size a new AC system for a Florida home" },
-  { "category": "Ductless Systems", "categorySlug": "ductless", "title": "Is a mini-split the right fix for a hot bonus room?" },
-  { "category": "Commercial HVAC", "categorySlug": "commercial", "title": "Rooftop unit upkeep for small offices" },
-  { "category": "AC Repair", "categorySlug": "ac-repair", "title": "What to check before you call for AC repair" }
+  {
+    "category": "AC Maintenance",
+    "categorySlug": "maintenance",
+    "title": "What a professional AC tune-up actually includes",
+    "image": {
+      "src": "/images/blog-ac-tune-up.webp",
+      "alt": "Technician working on the hose connections of an outdoor air conditioning unit",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "category": "Indoor Air Quality",
+    "categorySlug": "air-quality",
+    "title": "How often should you change your AC filter in Florida?",
+    "image": {
+      "src": "/images/blog-filter-schedule.webp",
+      "alt": "Hand using a remote to control an indoor air conditioner",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "category": "AC Repair",
+    "categorySlug": "ac-repair",
+    "title": "Five sounds your air conditioner shouldn't make",
+    "image": {
+      "src": "/images/blog-ac-sounds.webp",
+      "alt": "Close-up of a technician working on an air conditioning unit with tools",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "category": "Ductless Systems",
+    "categorySlug": "ductless",
+    "title": "Is a mini-split the right fix for a hot bonus room?",
+    "image": {
+      "src": "/images/blog-mini-split-bonus-room.webp",
+      "alt": "Close-up of an air conditioner control panel showing the temperature",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "category": "Commercial HVAC",
+    "categorySlug": "commercial",
+    "title": "Rooftop unit upkeep for small offices",
+    "image": {
+      "src": "/images/blog-rooftop-units.webp",
+      "alt": "Aerial view of an air conditioning unit with fans on a commercial rooftop",
+      "width": 1200,
+      "height": 800
+    }
+  },
+  {
+    "category": "AC Repair",
+    "categorySlug": "ac-repair",
+    "title": "What to check before you call for AC repair",
+    "image": {
+      "src": "/images/blog-before-you-call.webp",
+      "alt": "Man adjusting a wall thermostat at home",
+      "width": 1200,
+      "height": 800
+    }
+  }
 ]

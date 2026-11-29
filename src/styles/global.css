@@ -585,7 +585,9 @@ p + p { margin-top: var(--space-4); }
 .cta-band p { margin-top: var(--space-4); font-size: var(--fs-500); max-width: 34rem; }
 .cta-band .btn-row { justify-content: flex-end; }
 .cta-band .btn--outline:hover { background: var(--color-charcoal); }
-.section--light + .cta-band, .cta-band--light { background: var(--color-off-white); }
+/* The CTA box is its own color block, so the band simply continues the background of the section above it. */
+.section--light + .cta-band { background: var(--color-off-white); }
+.section--surface + .cta-band { background: var(--color-surface); }
 
 .site-footer { background: #08223A; color: #C3D1DE; padding-top: clamp(3rem, 2rem + 4vw, 5.5rem); font-size: 0.9375rem; }
 .site-footer a { color: #E6EEF5; text-decoration: none; }
@@ -1087,10 +1089,11 @@ p + p { margin-top: var(--space-4); }
 .pricing-note { grid-template-columns: 1fr auto; }
 .pricing-note .btn-row { flex-wrap: nowrap; }
 
-/* Blog cards: featured image on every card */
-.post-card__image {
-  width: calc(100% + 2 * var(--space-6)); max-width: none; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-2);
-  aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-md) var(--radius-md) 0 0;
+/* Blog cards: featured image runs edge to edge; only the top corners follow the card's radius */
+.post-card .post-card__image {
+  display: block; width: calc(100% + 2 * var(--space-6)); max-width: none;
+  margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-2);
+  aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0;
 }
 .post-card { overflow: hidden; }
 
@@ -1099,3 +1102,6 @@ p + p { margin-top: var(--space-4); }
   .pricing-note { grid-template-columns: 1fr; }
   .pricing-note .btn-row { flex-wrap: wrap; }
 }
+
+/* Comparison table: header row gets its own color, distinct from any section background */
+.compare thead th { background: var(--color-navy-900); color: var(--color-white); border-bottom: 0; }

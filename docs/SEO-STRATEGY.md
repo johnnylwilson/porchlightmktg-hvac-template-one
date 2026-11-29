@@ -188,6 +188,10 @@ Home/About/Contact/Location pages only, Service schema on service and service-ar
 - **Image beside content = same height.** Any image in a left/right column fills the height of the content column
   next to it (enforced in `global.css`; the image crops with `object-fit: cover`). On mobile, images stack with a fixed ratio.
 - **Neighbouring sections never share a background.** Alternate white / light tint / dark / blue tint. The trust strip is tinted.
+  Exception: the CTA band. Its lime box is already its own color, so the band continues the background of the section above it.
+- **Table header rows get their own color** (navy), never the section background.
+- **No duplicate images** on the site, including placeholder blog cards: each post has its own featured image.
+- **Blog card images run edge to edge** in the card, with only the top corners rounded (by the card) and square bottom corners.
 - **Every blog post has two images:** a featured image (shown on blog cards, the blog index and the post hero) and at
   least one in-content image. The build fails if the body has no image.
 - **No team section** until team information is collected from the client.

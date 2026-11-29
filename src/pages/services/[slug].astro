@@ -54,7 +54,7 @@ const cards: CardItem[] = posts.map((p) => ({ category: d.name, title: p.data.ti
 if (site.showPlaceholders) {
   for (const ph of placeholderPosts.filter((x) => x.categorySlug === service.id)) {
     if (cards.length >= 3) break;
-    cards.push({ category: d.name, title: ph.title, href: null, image: d.blockImage });
+    cards.push({ category: d.name, title: ph.title, href: null, image: ph.image });
   }
 }
 const ctaLabel = d.ctaLabel ?? 'Schedule Service';
@@ -174,7 +174,7 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
   <CtaBand heading={d.cta.heading} text={d.cta.text} light service={service.id} />
 
   {cards.length > 0 && (
-    <section class="section section--tight" aria-labelledby="blog-title">
+    <section class="section section--light section--tight" aria-labelledby="blog-title">
       <div class="container">
         <div class="section-head section-head--split">
           <div><p class="eyebrow">From the blog</p><h2 id="blog-title" class="h-sub">{d.blogHeading ?? `${d.name} tips`}</h2></div>

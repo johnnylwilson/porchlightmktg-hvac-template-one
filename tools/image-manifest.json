@@ -154,6 +154,72 @@
       "source": "3823x5467 portrait — check crop",
       "alt": "Technician adjusting a refrigerant manifold gauge during air conditioning maintenance",
       "usedOn": "Blog post (AC blowing warm air) → in-content image"
+    },
+    {
+      "slot": "blog-ac-tune-up.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 5463576,
+      "pexelsUrl": "https://www.pexels.com/photo/man-taping-a-hose-5463576/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "4000x6000 portrait — check crop",
+      "alt": "Technician working on the hose connections of an outdoor air conditioning unit",
+      "usedOn": "Placeholder blog post card — \"What a professional AC tune-up actually includes\" (demo only)"
+    },
+    {
+      "slot": "blog-filter-schedule.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 16695385,
+      "pexelsUrl": "https://www.pexels.com/photo/man-hand-holding-remote-16695385/",
+      "photographer": "Jakub Zerdzicki",
+      "source": "2998x2000 landscape",
+      "alt": "Hand using a remote to control an indoor air conditioner",
+      "usedOn": "Placeholder blog post card — \"How often should you change your AC filter in Florida?\" (demo only)"
+    },
+    {
+      "slot": "blog-ac-sounds.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 5463582,
+      "pexelsUrl": "https://www.pexels.com/photo/technician-fixing-an-aircon-5463582/",
+      "photographer": "José Andrés Pacheco Cortes",
+      "source": "4000x6000 portrait — check crop",
+      "alt": "Close-up of a technician working on an air conditioning unit with tools",
+      "usedOn": "Placeholder blog post card — \"Five sounds your air conditioner shouldn't make\" (demo only)"
+    },
+    {
+      "slot": "blog-mini-split-bonus-room.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 32737485,
+      "pexelsUrl": "https://www.pexels.com/photo/modern-air-conditioner-control-panel-close-up-32737485/",
+      "photographer": "Geri Tech",
+      "source": "size not listed (landscape)",
+      "alt": "Close-up of an air conditioner control panel showing the temperature",
+      "usedOn": "Placeholder blog post card — \"Is a mini-split the right fix for a hot bonus room?\" (demo only)"
+    },
+    {
+      "slot": "blog-rooftop-units.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 17159024,
+      "pexelsUrl": "https://www.pexels.com/photo/large-air-conditioner-17159024/",
+      "photographer": "Joaquin Carfagna",
+      "source": "6240x4160 landscape",
+      "alt": "Aerial view of an air conditioning unit with fans on a commercial rooftop",
+      "usedOn": "Placeholder blog post card — \"Rooftop unit upkeep for small offices\" (demo only)"
+    },
+    {
+      "slot": "blog-before-you-call.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 34558052,
+      "pexelsUrl": "https://www.pexels.com/photo/man-adjusting-thermostat-in-modern-home-interior-34558052/",
+      "photographer": "HONG SON",
+      "source": "4393x6590 portrait — check crop",
+      "alt": "Man adjusting a wall thermostat at home",
+      "usedOn": "Placeholder blog post card — \"What to check before you call for AC repair\" (demo only)"
     }
   ],
   "stillNeeded": [
