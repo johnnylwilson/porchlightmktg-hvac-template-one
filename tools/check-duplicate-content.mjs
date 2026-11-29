@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Duplicate-content guard (docs/SEO-STRATEGY.md §16). Runs after `astro build` as part of `npm run build`.
+ * Duplicate-content guard (docs/SEO-STRATEGY.md §16). Manual: run `npm run check:duplicates` after a build.
  *
  * Reads every built page in dist/, takes the text inside <main>, and FAILS THE BUILD if any run of
  * SHINGLE (7) consecutive words appears on two or more pages.
