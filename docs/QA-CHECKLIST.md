@@ -34,6 +34,7 @@ Check at 1440, 1024, 768 and 390 px.
 - [ ] Home H1 "HVAC Company in Orlando, FL"; service H1 "AC Repair in Orlando, FL"
 - [ ] AC Repair page: sticky form + process near the top, blog strip (≤3) above the GBP section, GBP H2 "AC Repair in Orlando"
 - [ ] Blog post: category label visible, `article:section` meta present, no date, contextual link to /services/ac-repair/
+- [ ] No office city appears as a service area (the build enforces this)
 - [ ] Winter Park: no address/hours/office schema; GBP section + directions at the bottom
 - [ ] `robots.txt` disallows all in preview, and allows + lists the sitemap when `PUBLIC_NOINDEX=false`
 - [ ] `/this-page-does-not-exist/` shows the 404 page in `npm run preview`

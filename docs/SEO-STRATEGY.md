@@ -147,6 +147,10 @@ Page-bottom order: `… → Final CTA → [Service blog strip] → GBP section �
 
 ## 11. Service-area pages (city with no office)
 
+**An office city is never a service area.** It's covered by its Contact/location page, so a service-area entry for it
+(page or list-only) would compete with that page. The build fails if `src/content/areas/` contains an office city; when
+a client opens an office in a city that was a service area, delete that area file.
+
 Order: Hero (dispatched-from-office eyebrow, H1, schedule form) → overview → services as visual blocks →
 local needs → why us → process → reviews → final CTA → GBP section (nearest office) →
 **directions from this city to the nearest office**.

@@ -5,8 +5,21 @@ export async function getServices(): Promise<CollectionEntry<'services'>[]> {
   return (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 }
 
+/**
+ * Service-area cities. An office city is NEVER a service area (docs/SEO-STRATEGY.md §11): it already has the
+ * Contact/location page, so a service-area page for it would compete with that page. The build fails if one is.
+ */
 export async function getAreas(): Promise<CollectionEntry<'areas'>[]> {
-  return (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+  const areas = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+  const key = (city: string, region: string) => `${city.trim().toLowerCase()}|${region.trim().toLowerCase()}`;
+  const officeCities = new Set(site.offices.map((o) => key(o.city, o.region)));
+  const clash = areas.filter((a) => officeCities.has(key(a.data.city, a.data.region)));
+  if (clash.length) {
+    throw new Error(
+      `Office cities can't be service areas. Remove ${clash.map((a) => `src/content/areas/${a.id}.md (${a.data.city}, ${a.data.region})`).join(', ')} — the office's Contact/location page covers that city.`,
+    );
+  }
+  return areas;
 }
 
 /** Published posts, featured first, then by `order`. */
