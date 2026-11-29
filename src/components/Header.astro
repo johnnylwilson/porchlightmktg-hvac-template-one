@@ -18,7 +18,8 @@ interface Props {
 const { current = '' } = Astro.props;
 const path = Astro.url.pathname;
 const services = await getServices();
-const areas = (await getAreas()).filter((a) => a.data.page || site.showPlaceholders);
+// Only cities with a finished page; listed-only cities never appear in the dropdown.
+const areas = (await getAreas()).filter((a) => areaHref(a));
 const cur = (key: NavKey) => (key === current ? 'page' : undefined);
 const curPath = (href: string | null) => (href === path ? 'page' : undefined);
 ---
@@ -47,12 +48,8 @@ const curPath = (href: string | null) => (href === path ? 'page' : undefined);
           <button class="nav-dropdown__toggle" type="button" aria-expanded="false" aria-controls="areas-menu">Areas <Icon name="chevron" /></button>
           <ul class="nav-dropdown__panel" id="areas-menu">
             {areas.map((a) => {
-              const href = areaHref(a);
-              return href ? (
-                <li><a href={href} aria-current={curPath(href)}><strong>{a.data.city}</strong></a></li>
-              ) : (
-                <li><span class="nav-dropdown__soon"><strong>{a.data.city}</strong><span>Page not built yet</span></span></li>
-              );
+              const href = areaHref(a)!;
+              return <li><a href={href} aria-current={curPath(href)}><strong>{a.data.city}</strong></a></li>;
             })}
           </ul>
         </li>}

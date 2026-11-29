@@ -24,6 +24,7 @@ import { postHref } from '../../lib/urls';
 import { servicePageGraph } from '../../lib/schema';
 import { serviceH1 } from '../../lib/headings';
 import { fill } from '../../lib/text';
+import { resolveLinks } from '../../lib/links';
 import type { CardItem } from '../../lib/types';
 import placeholderPosts from '../../data/placeholder-posts.json';
 
@@ -59,6 +60,8 @@ if (site.showPlaceholders) {
   }
 }
 const ctaLabel = d.ctaLabel ?? 'Schedule Service';
+// The urgent note may link to a related service ({{service:slug|text}}).
+const urgent = await resolveLinks(fill(d.signs.urgent));
 ---
 <BaseLayout title={title} description={description} current="services" schemas={[schema]}>
   <section class="page-hero" aria-labelledby="page-title">
@@ -85,7 +88,7 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
         <p class="eyebrow">{d.signs.eyebrow}</p>
         <h2 id="signs-title">{d.signs.heading}</h2>
         <p class="muted" style="margin-top:1rem">{d.signs.intro}</p>
-        <p class="signs__urgent" set:html={d.signs.urgent} />
+        <p class="signs__urgent" set:html={urgent} />
       </div>
       <ul class="signs__list">
         {d.signs.items.map((s) => <li><strong>{s.title}</strong><span>{s.text}</span></li>)}

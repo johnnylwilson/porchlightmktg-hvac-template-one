@@ -32,7 +32,7 @@ export const industry = {
     heroLead:
       'Air conditioning repair, replacement and maintenance for homes and small businesses across Central Florida — with clear options, written estimates and technicians who explain what they find.',
     heroImage: { src: '/images/hvac-technician-outdoor-unit.webp', alt: 'Technician inspecting an outdoor air conditioning unit beside a home', width: 1200, height: 1000 },
-    estimateHelper: { label: 'Planning a new system?', link: 'Request an installation estimate', service: 'installation' },
+    estimateHelper: { label: 'Planning a new system?', link: 'Request an installation estimate', service: 'ac-installation' },
     problem: {
       heading: "It's hot outside, warm inside, and nobody can tell you why.",
       lead: "A system that runs all afternoon without catching up is stressful — especially when you're not sure whether it's a quick fix or a big decision. Most homeowners want three things: the house comfortable again, a straight explanation, and no surprises on the invoice.",
@@ -78,10 +78,10 @@ export const industry = {
       items: [
         { q: 'How quickly can someone come out?', a: "It depends on the day's schedule, but you'll have a firm time before you hang up. If your system isn't cooling at all, calling is the fastest route — or start with our {{service:ac-repair|AC repair service}} page to see what the visit includes." },
         { q: 'Do you charge for a diagnostic visit?', a: 'A diagnostic visit covers travel, testing and a written explanation of what we found. The fee is confirmed on the phone before we schedule, so there are no surprises.' },
-        { q: 'How do I know whether to repair or replace my system?', a: "We compare the repair cost with the system's age, condition and refrigerant type, then lay out both paths in writing. If replacement makes sense, an {{service:installation|AC installation estimate}} is free of pressure; if it doesn't, we'll say so." },
-        { q: 'How often should an air conditioner be serviced in Florida?', a: 'At least once a year, ideally in spring before peak heat, because systems here run most of the year. {{service:maintenance|AC maintenance visits}} are the simplest way to stay ahead of breakdowns.' },
+        { q: 'How do I know whether to repair or replace my system?', a: "We compare the repair cost with the system's age, condition and refrigerant type, then lay out both paths in writing. If replacement makes sense, an {{service:ac-installation|AC installation estimate}} is free of pressure; if it doesn't, we'll say so." },
+        { q: 'How often should an air conditioner be serviced in Florida?', a: 'At least once a year, ideally in spring before peak heat, because systems here run most of the year. {{service:ac-maintenance|AC maintenance visits}} are the simplest way to stay ahead of breakdowns.' },
         { q: 'What should I check before calling?', a: "Make sure the thermostat is set to cool, the breaker hasn't tripped and the filter isn't clogged. If the outdoor unit hums but its fan won't turn, shut it down and phone us." },
-        { q: 'Can you help with humidity or allergies?', a: 'Yes. Our {{service:air-quality|indoor air quality}} options include better filtration, whole-home dehumidification and ventilation.' },
+        { q: 'Can you help with humidity or allergies?', a: 'Yes. Our {{service:indoor-air-quality|indoor air quality}} options include better filtration, whole-home dehumidification and ventilation.' },
       ],
     },
     cta: { heading: "Too warm inside? Let's fix that.", text: "Tell us what's going on and we'll confirm a time that works for you." },

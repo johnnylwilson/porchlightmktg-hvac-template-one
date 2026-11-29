@@ -36,11 +36,11 @@ overview:
 servicesHeading: HVAC services in Winter Park
 serviceBlurbs:
   ac-repair: Fast fixes for older Winter Park systems, including closet air handlers and long duct runs.
-  installation: Replacement units chosen to fit tight attics and hallway closets without losing service access.
-  maintenance: Spring and fall visits that keep lakefront humidity from wearing down coils and drains.
-  ductless: A clean way to cool additions, sunrooms and converted garages in older homes.
-  air-quality: Dehumidification and filtration for shaded, tree-covered lots that hold moisture.
-  commercial: Rooftop and split-system service for Park Avenue shops and small offices.
+  ac-installation: Replacement units chosen to fit tight attics and hallway closets without losing service access.
+  ac-maintenance: Spring and fall visits that keep lakefront humidity from wearing down coils and drains.
+  ductless-systems: A clean way to cool additions, sunrooms and converted garages in older homes.
+  indoor-air-quality: Dehumidification and filtration for shaded, tree-covered lots that hold moisture.
+  commercial-hvac: Rooftop and split-system service for Park Avenue shops and small offices.
 
 needs:
   eyebrow: Common local needs

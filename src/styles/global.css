@@ -865,9 +865,6 @@ p + p { margin-top: var(--space-4); }
 }
 .nav-dropdown[data-current] > .nav-dropdown__toggle { color: var(--color-blue-700); }
 .nav-dropdown__panel a[aria-current="page"] { background: var(--color-blue-100); }
-.nav-dropdown__soon { display: block; padding: 0.65rem 0.85rem; color: #8A939B; }
-.nav-dropdown__soon strong { font-weight: 600; }
-.nav-dropdown__soon span { display: block; font-size: 0.75rem; }
 #areas-menu { min-width: 240px; }
 
 /* Rating widget (from GBP) */

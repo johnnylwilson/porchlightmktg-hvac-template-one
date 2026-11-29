@@ -1,6 +1,5 @@
 ---
 /** Service-area cities. Each city with a page links to it; there is never a blanket areas page. */
-import { site } from '../config/site';
 import { getAreas } from '../lib/content';
 import { areaHref } from '../lib/urls';
 
@@ -15,11 +14,7 @@ const areas = (await getAreas()).filter((a) => !office || a.data.office === offi
 <ul class="city-list" data-boilerplate>
   {areas.map((a) => {
     const href = areaHref(a);
-    if (!href && !site.showPlaceholders) return <li>{a.data.city}</li>;
-    return href ? (
-      <li><a href={href}>{a.data.city}</a><small>Service area</small></li>
-    ) : (
-      <li>{a.data.city}<small>Page not built yet</small></li>
-    );
+    // Cities with a page link to it; listed-only cities are plain text (no "coming soon" labels).
+    return href ? <li><a href={href}>{a.data.city}</a><small>Service area</small></li> : <li>{a.data.city}</li>;
   })}
 </ul>

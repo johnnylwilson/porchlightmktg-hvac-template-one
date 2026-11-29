@@ -35,16 +35,32 @@ and confirm the alt text still matches what's visible.
 | `home-technician-servicing-ac.webp` | 1000×1200 | [5463580](https://www.pexels.com/photo/man-repairing-an-aircon-5463580/) | José Andrés Pacheco Cortes | 4000×6000 portrait | Home → problem/outcome |
 | `residential-ac-repair.webp` | 1200×900 | [5463575](https://www.pexels.com/photo/man-checking-an-air-conditioner-5463575/) | José Andrés Pacheco Cortes | 5293×3760 landscape | AC Repair → hero |
 | `hvac-technician-air-handler.webp` | 1200×800 | [32588555](https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/) | Bulat843 | 2268×4032 **portrait — check crop** | Service blocks → AC Repair; AC Repair → What's included |
-| `ac-installation-new-system.webp` | 1200×800 | [7347538](https://www.pexels.com/photo/man-in-gray-t-shirt-fixing-the-aircon-7347538/) | Richard Low Hong | 8256×5504 landscape | Service blocks → AC Installation |
-| `condenser-coil-cleaning.webp` | 1200×800 | [6471914](https://www.pexels.com/photo/close-up-shot-of-a-man-working-6471914/) | José Andrés Pacheco Cortes | 3875×5890 **portrait — check crop** | Service blocks → AC Maintenance |
-| `ductless-mini-split-living-room.webp` | 1200×800 | [16592625](https://www.pexels.com/photo/air-conditioner-in-a-house-16592625/) | Airam Dato-on | 2048×3072 **portrait — check crop** | Service blocks → Ductless Systems |
-| `commercial-rooftop-units.webp` | 1200×800 | [30118609](https://www.pexels.com/photo/aerial-view-of-industrial-building-roof-30118609/) | Elly Sartain | 3623×5534 **portrait — check crop** | Service blocks → Commercial HVAC |
+| `ac-installation-new-system.webp` | 1200×800 | [7347538](https://www.pexels.com/photo/man-in-gray-t-shirt-fixing-the-aircon-7347538/) | Richard Low Hong | 8256×5504 landscape | Service blocks → AC Installation; AC Installation → hero |
+| `condenser-coil-cleaning.webp` | 1200×800 | [6471914](https://www.pexels.com/photo/close-up-shot-of-a-man-working-6471914/) | José Andrés Pacheco Cortes | 3875×5890 **portrait — check crop** | Service blocks → AC Maintenance; AC Maintenance → hero |
+| `ductless-mini-split-living-room.webp` | 1200×800 | [16592625](https://www.pexels.com/photo/air-conditioner-in-a-house-16592625/) | Airam Dato-on | 2048×3072 **portrait — check crop** | Service blocks → Ductless Systems; Ductless Systems → hero |
+| `commercial-rooftop-units.webp` | 1200×800 | [30118609](https://www.pexels.com/photo/aerial-view-of-industrial-building-roof-30118609/) | Elly Sartain | 3623×5534 **portrait — check crop** | Service blocks → Commercial HVAC; Commercial HVAC → hero |
 | `about-technician-testing-unit.webp` | 1000×1200 | [5463585](https://www.pexels.com/photo/a-person-with-a-hat-sitting-on-the-floor-holding-a-unit-switch-5463585/) | José Andrés Pacheco Cortes | 4000×6000 portrait | About → How we work |
 | `central-florida-home-exterior.webp` | 1600×900 | [8031875](https://www.pexels.com/photo/trees-behind-a-house-8031875/) | Curtis Adams | 5472×3648 landscape | AC Repair → Florida conditions |
 | `florida-summer-humidity.webp` | 1200×800 | [8406983](https://www.pexels.com/photo/a-concrete-road-on-residential-area-8406983/) | Tara Winstead | 5691×3794 landscape | Winter Park → common local needs |
 | `about-hero-technician.webp` | 1200×1000 | [5463587](https://www.pexels.com/photo/repairman-repairing-a-air-conditioner-5463587/) | José Andrés Pacheco Cortes | 4840×4000 landscape | About → hero |
 | `blog-refrigerant-gauge.webp` | 1200×800 | [6471912](https://www.pexels.com/photo/person-holding-a-pressure-gauge-6471912/) | José Andrés Pacheco Cortes | 3823×5467 **portrait — check crop** | Blog post → in-content image |
 | `thermostat-comfortable-home.webp` | 1600×900 | [27638181](https://www.pexels.com/photo/a-digital-thermostat-on-a-wall-next-to-a-window-27638181/) | rebornfilmes (username; **confirm display name**) | not yet confirmed | Blog index → featured; Blog post → hero |
+
+| `indoor-air-quality-monitor.webp` | 1200×800 | [32079711](https://www.pexels.com/photo/compact-indoor-air-quality-monitor-displaying-co2-levels-32079711/) | Tim Witzdam | 7952×5304 landscape | Service blocks → Indoor Air Quality; Indoor Air Quality → hero |
+| `installation-outdoor-unit-garden.webp` | 1600×900 | [38067300](https://www.pexels.com/photo/modern-heat-pump-in-residential-setting-38067300/) | confirm on Pexels | **review on preview** | AC Installation → Central Florida section |
+| `maintenance-suburban-street.webp` | 1600×900 | [9305070](https://www.pexels.com/photo/houses-in-a-residential-area-9305070/) | confirm on Pexels | **review on preview** | AC Maintenance → Central Florida section |
+| `ductless-wall-unit-home.webp` | 1600×900 | [38788452](https://www.pexels.com/photo/wall-mounted-air-conditioner-in-modern-interior-38788452/) | NEOSiAM 18+ | **review on preview** | Ductless Systems → Florida homes section |
+| `iaq-hygrometer-humidity.webp` | 1600×900 | [35655037](https://www.pexels.com/photo/digital-hygrometer-on-desk-displaying-temperature-and-humidity-35655037/) | FOX | 6000×3666 landscape | Indoor Air Quality → Central Florida section |
+| `commercial-rooftop-city.webp` | 1600×900 | [2539462](https://www.pexels.com/photo/aerial-photography-of-brown-concrete-building-2539462/) | confirm on Pexels | **review on preview** | Commercial HVAC → Central Florida section |
+| `area-lake-dock.webp` | 1200×800 | [34065353](https://www.pexels.com/photo/peaceful-lakeside-dock-at-sunrise-with-calm-water-34065353/) | confirm on Pexels | 4160×6240 **portrait — check crop** | Maitland → local needs |
+| `area-townhouses.webp` | 1200×800 | [10628469](https://www.pexels.com/photo/home-exterior-in-a-suburban-area-10628469/) | Curtis Adams | **review on preview** | Altamonte Springs → local needs |
+| `area-neighborhood-aerial.webp` | 1200×800 | [32270915](https://www.pexels.com/photo/aerial-view-of-residential-neighborhood-in-florida-32270915/) | confirm on Pexels | **review on preview** | Oviedo → local needs |
+| `area-new-home-framing.webp` | 1200×800 | [27938317](https://www.pexels.com/photo/new-home-constructions-27938317/) | confirm on Pexels | **review on preview** | Winter Garden → local needs |
+| `area-plant-nursery.webp` | 1200×800 | [19851407](https://www.pexels.com/photo/aerial-view-of-a-plant-nursery-19851407/) | confirm on Pexels | **review on preview** | Apopka → local needs |
+
+Service pages other than AC Repair use their service-block photo as the page hero (service-block photos may repeat;
+every other photo appears on one page only). The new rows above were chosen from Pexels search descriptions, so check
+each one on the preview for logos, crops and alt-text accuracy.
 
 **Placeholder blog post cards** (demo only, shown while `PUBLIC_SHOW_PLACEHOLDERS=true`; each has its own photo):
 
@@ -59,9 +75,7 @@ and confirm the alt text still matches what's visible.
 
 ### Still needed
 
-| Local file | Size | Used on | Note |
-|---|---|---|---|
-| `air-filter-replacement.webp` | 1200×800 | Service blocks → Indoor Air Quality | No suitable logo-free Pexels photo found yet. Try "air purifier", "hvac filter", "clean air home", then add it to the manifest. |
+None.
 
 ### Not stock photos (kept as-is)
 

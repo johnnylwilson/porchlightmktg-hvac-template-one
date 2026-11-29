@@ -25,6 +25,9 @@ import { homeH1 } from '../lib/headings';
 const home = industry.home;
 const h1 = homeH1();
 const services = await getServices();
+// "Request an installation estimate" goes to that service's page when it has one (else the preselected form).
+const estimateService = services.find((s) => s.id === home.estimateHelper.service);
+const estimateHref = estimateService ? serviceHref(estimateService) : contactHref(home.estimateHelper.service);
 const areas = await getAreas();
 for (const a of areas) {
   if (!site.offices.some((o) => o.slug === a.data.office)) throw new Error(`Area "${a.id}" has office "${a.data.office}", which is not in site.ts offices.`);
@@ -48,7 +51,7 @@ const description = `${industry.category} repair, installation, maintenance and 
         <h1 class="h-display" id="hero-title">{h1.prefix}{h1.location && <span class="accent-text">{h1.location}</span>}</h1>
         <p class="hero__lead">{home.heroLead}</p>
         <div class="hero__actions cta-last__cta"><CtaPair dark /></div>
-        <p class="hero__helper"><strong>{home.estimateHelper.label}</strong> <a class="text-link" href={contactHref(home.estimateHelper.service)}>{home.estimateHelper.link}</a></p>
+        <p class="hero__helper"><strong>{home.estimateHelper.label}</strong> <a class="text-link" href={estimateHref}>{home.estimateHelper.link}</a></p>
         <RatingWidget />
       </div>
       <div class="hero__media">

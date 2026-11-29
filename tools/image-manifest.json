@@ -220,17 +220,130 @@
       "source": "4393x6590 portrait — check crop",
       "alt": "Man adjusting a wall thermostat at home",
       "usedOn": "Placeholder blog post card — \"What to check before you call for AC repair\" (demo only)"
-    }
-  ],
-  "stillNeeded": [
+    },
     {
-      "slot": "air-filter-replacement.webp",
+      "slot": "indoor-air-quality-monitor.webp",
       "width": 1200,
       "height": 800,
-      "usedOn": "Service blocks → Indoor Air Quality",
-      "note": "No suitable logo-free Pexels match found yet. Try searches: 'air purifier', 'hvac filter', 'clean air home'."
+      "pexelsId": 32079711,
+      "pexelsUrl": "https://www.pexels.com/photo/compact-indoor-air-quality-monitor-displaying-co2-levels-32079711/",
+      "photographer": "Tim Witzdam",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Digital indoor air quality monitor showing carbon dioxide and particle readings",
+      "usedOn": "Service blocks → Indoor Air Quality; Indoor Air Quality → hero"
+    },
+    {
+      "slot": "installation-outdoor-unit-garden.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 38067300,
+      "pexelsUrl": "https://www.pexels.com/photo/modern-heat-pump-in-residential-setting-38067300/",
+      "photographer": "(see Pexels page)",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Outdoor heat pump unit installed beside a home in a planted garden",
+      "usedOn": "AC Installation → local conditions"
+    },
+    {
+      "slot": "maintenance-suburban-street.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 9305070,
+      "pexelsUrl": "https://www.pexels.com/photo/houses-in-a-residential-area-9305070/",
+      "photographer": "(see Pexels page)",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Quiet suburban street lined with houses and trees under a clear sky",
+      "usedOn": "AC Maintenance → local conditions"
+    },
+    {
+      "slot": "ductless-wall-unit-home.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 38788452,
+      "pexelsUrl": "https://www.pexels.com/photo/wall-mounted-air-conditioner-in-modern-interior-38788452/",
+      "photographer": "NEOSiAM 18+",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Close-up of a wall-mounted air conditioner inside a modern room",
+      "usedOn": "Ductless Systems → local conditions"
+    },
+    {
+      "slot": "iaq-hygrometer-humidity.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 35655037,
+      "pexelsUrl": "https://www.pexels.com/photo/digital-hygrometer-on-desk-displaying-temperature-and-humidity-35655037/",
+      "photographer": "FOX",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Digital hygrometer on a desk showing indoor temperature and humidity",
+      "usedOn": "Indoor Air Quality → local conditions"
+    },
+    {
+      "slot": "commercial-rooftop-city.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 2539462,
+      "pexelsUrl": "https://www.pexels.com/photo/aerial-photography-of-brown-concrete-building-2539462/",
+      "photographer": "(see Pexels page)",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Several air conditioning units on a flat city rooftop seen from above",
+      "usedOn": "Commercial HVAC → local conditions"
+    },
+    {
+      "slot": "area-lake-dock.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 34065353,
+      "pexelsUrl": "https://www.pexels.com/photo/peaceful-lakeside-dock-at-sunrise-with-calm-water-34065353/",
+      "photographer": "(see Pexels page)",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Wooden dock extending over a calm lake at sunrise",
+      "usedOn": "Maitland → local needs"
+    },
+    {
+      "slot": "area-townhouses.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 10628469,
+      "pexelsUrl": "https://www.pexels.com/photo/home-exterior-in-a-suburban-area-10628469/",
+      "photographer": "Curtis Adams",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Row of modern townhouses with garages in a suburban neighborhood",
+      "usedOn": "Altamonte Springs → local needs"
+    },
+    {
+      "slot": "area-neighborhood-aerial.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 32270915,
+      "pexelsUrl": "https://www.pexels.com/photo/aerial-view-of-residential-neighborhood-in-florida-32270915/",
+      "photographer": "(see Pexels page)",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Aerial view of a tree-filled Florida residential neighborhood",
+      "usedOn": "Oviedo → local needs"
+    },
+    {
+      "slot": "area-new-home-framing.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 27938317,
+      "pexelsUrl": "https://www.pexels.com/photo/new-home-constructions-27938317/",
+      "photographer": "(see Pexels page)",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Timber-framed house under construction in a new subdivision",
+      "usedOn": "Winter Garden → local needs"
+    },
+    {
+      "slot": "area-plant-nursery.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 19851407,
+      "pexelsUrl": "https://www.pexels.com/photo/aerial-view-of-a-plant-nursery-19851407/",
+      "photographer": "(see Pexels page)",
+      "source": "chosen from Pexels search description; review on preview",
+      "alt": "Aerial view of a plant nursery with greenhouses and growing fields",
+      "usedOn": "Apopka → local needs"
     }
   ],
+  "stillNeeded": [],
   "keptAsPlaceholders": [
     {
       "slot": "og-placeholder.jpg",

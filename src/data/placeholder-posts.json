@@ -1,7 +1,7 @@
 [
   {
     "category": "AC Maintenance",
-    "categorySlug": "maintenance",
+    "categorySlug": "ac-maintenance",
     "title": "What a professional AC tune-up actually includes",
     "image": {
       "src": "/images/blog-ac-tune-up.webp",
@@ -12,7 +12,7 @@
   },
   {
     "category": "Indoor Air Quality",
-    "categorySlug": "air-quality",
+    "categorySlug": "indoor-air-quality",
     "title": "How often should you change your AC filter in Florida?",
     "image": {
       "src": "/images/blog-filter-schedule.webp",
@@ -34,7 +34,7 @@
   },
   {
     "category": "Ductless Systems",
-    "categorySlug": "ductless",
+    "categorySlug": "ductless-systems",
     "title": "Is a mini-split the right fix for a hot bonus room?",
     "image": {
       "src": "/images/blog-mini-split-bonus-room.webp",
@@ -45,7 +45,7 @@
   },
   {
     "category": "Commercial HVAC",
-    "categorySlug": "commercial",
+    "categorySlug": "commercial-hvac",
     "title": "Rooftop unit upkeep for small offices",
     "image": {
       "src": "/images/blog-rooftop-units.webp",

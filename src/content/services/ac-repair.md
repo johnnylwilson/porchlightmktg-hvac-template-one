@@ -185,12 +185,12 @@ faq:
         schedule an AC repair visit for a proper diagnosis.
     - q: How do I prevent future breakdowns?
       a: >-
-        Most emergency calls trace back to skipped upkeep. An annual {{service:maintenance|AC maintenance visit}}
+        Most emergency calls trace back to skipped upkeep. An annual {{service:ac-maintenance|AC maintenance visit}}
         catches worn parts before they fail.
     - q: "What if repair doesn't make sense for my system?"
       a: >-
         We'll show you the numbers. If a repair is a large share of the cost of a new system on aging equipment,
-        you can request an {{service:installation|AC installation estimate}} — the decision is always yours.
+        you can request an {{service:ac-installation|AC installation estimate}} — the decision is always yours.
 
 cta:
   heading: "Need AC repair? Let's get you on the schedule."

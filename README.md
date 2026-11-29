@@ -80,7 +80,7 @@ are in **[docs/SEO-STRATEGY.md](docs/SEO-STRATEGY.md)**, and the components enfo
 |---|---|---|
 | `SITE_URL` | `https://www.example.com` | client's domain |
 | `PUBLIC_NOINDEX` | `true`: every page gets `noindex, nofollow`; robots.txt disallows all | **`false`** |
-| `PUBLIC_SHOW_PLACEHOLDERS` | `true`: demo tags, placeholder blog cards, "page not built" cities | **`false`** |
+| `PUBLIC_SHOW_PLACEHOLDERS` | `true`: demo tags and placeholder blog cards | **`false`** |
 
 ## Creating a client site
 
