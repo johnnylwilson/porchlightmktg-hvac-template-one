@@ -10,8 +10,8 @@ import { postHref } from '../lib/urls';
 import { getEntry } from 'astro:content';
 import type { CardItem } from '../lib/types';
 import placeholderPosts from '../data/placeholder-posts.json';
+import { BLOG_PAGE_SIZE as PAGE_SIZE } from '../lib/blog';
 
-const PAGE_SIZE = 12; // keep in sync with src/pages/blog/page/[page].astro
 
 interface Props {
   page: number;

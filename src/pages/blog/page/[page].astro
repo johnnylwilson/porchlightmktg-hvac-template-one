@@ -7,14 +7,13 @@ import { site } from '../../../config/site';
 import { industry } from '../../../config/industry';
 import { getPosts } from '../../../lib/content';
 import placeholderPosts from '../../../data/placeholder-posts.json';
-
-const PAGE_SIZE = 12; // keep in sync with BlogListing.astro
+import { BLOG_PAGE_SIZE } from '../../../lib/blog';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
   const featured = posts.some((p) => p.data.featured) ? 1 : 0;
   const count = posts.length - featured + (site.showPlaceholders ? placeholderPosts.length : 0);
-  const pages = Math.max(1, Math.ceil(count / PAGE_SIZE));
+  const pages = Math.max(1, Math.ceil(count / BLOG_PAGE_SIZE));
   return Array.from({ length: pages - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
 }) satisfies GetStaticPaths;
 
