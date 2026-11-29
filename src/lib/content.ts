@@ -20,8 +20,16 @@ export async function getPostsForService(serviceId: string, limit = 3): Promise<
 }
 
 /** Reviews for ONE page. A review never appears on more than one page (docs/SEO-STRATEGY.md §16). */
+/**
+ * Reviews for one page: those pinned to `placement` first, then unpinned reviews (no `placement`) to fill the
+ * remaining slots. Reviews are the one allowed exception to the no-duplicate-content rule, because many clients
+ * only have a handful, so the unpinned pool may repeat on every page.
+ */
 export async function getTestimonials(placement: string, limit = 3): Promise<CollectionEntry<'testimonials'>[]> {
-  return (await getCollection('testimonials')).filter((t) => t.data.placement === placement).slice(0, limit);
+  const all = await getCollection('testimonials');
+  const pinned = all.filter((t) => t.data.placement === placement);
+  const pool = all.filter((t) => !t.data.placement);
+  return [...pinned, ...pool].slice(0, limit);
 }
 
 export function getOffice(slug: string): Office {

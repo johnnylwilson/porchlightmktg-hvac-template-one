@@ -101,9 +101,10 @@ const legal = defineCollection({
 const testimonials = defineCollection({
   loader: file('./src/data/testimonials.json'),
   schema: z.object({
-    /** Where this review is shown. Each review appears on exactly ONE page (no duplicate content):
-     *  "home" | "about" | "service:<slug>" | "area:<slug>" | "location:<slug>" */
-    placement: z.string(),
+    /** Optional: pin this review to one page ("home" | "about" | "service:<slug>" | "area:<slug>" |
+     *  "location:<slug>"). Leave it out to put the review in the shared pool shown on any page that needs reviews.
+     *  Reviews are allowed to repeat across pages (exempt from the duplicate-content check). */
+    placement: z.string().optional(),
     text: z.string(),
     name: z.string(),
     city: z.string(),

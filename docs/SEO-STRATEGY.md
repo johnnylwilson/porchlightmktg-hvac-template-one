@@ -204,10 +204,10 @@ Home/About/Contact/Location pages only, Service schema on service and service-ar
 
 Every sentence of copy on a page must be unique to that page. Copy-pasted text across pages is a build failure, not a style issue.
 
-- **Reviews:** each review appears on exactly one page. `src/data/testimonials.json` gives every review a `placement` (`home`, `about`, `service:<slug>`, `area:<slug>`). A page with no reviews of its own simply omits the section.
+- **Reviews (the one exception):** reviews may repeat across pages, because many clients only have a few. In `src/data/testimonials.json`, a review with no `placement` goes into a shared pool used by every reviews section. Give it a `placement` (`home`, `about`, `service:<slug>`, `area:<slug>`) to pin it to one page, where it shows first. When a client has enough reviews, pin them so each page gets its own. The review list is marked `data-boilerplate`, so the checker skips it.
 - **Service blocks:** the images may repeat; the text may not. The homepage uses each service's `blockDescription`; each area page supplies its own `serviceBlurbs` (one per service). The build throws if a blurb is missing.
 - **Trust strip:** the homepage uses `industry.trust`; each service page has its own `trust` items in front matter.
 - **Post CTAs:** every blog post has its own `cta` heading and text in front matter. There is no shared post CTA.
 - **Process steps, FAQs, directions, legal pages:** written per page. Don't paste a step or answer from another page and tweak a word.
-- **Allowed repeats (structural UI only):** nav, footer, the GBP/NAP block, hours table, rating widget, forms, CTA button rows, the area list and post-card grids. These are wrapped in `data-boilerplate` so the checker skips them. Never put paragraph copy inside a `data-boilerplate` element to get it past the check.
+- **Allowed repeats (reviews plus structural UI):** customer reviews, nav, footer, the GBP/NAP block, hours table, rating widget, forms, CTA button rows, the area list and post-card grids. These are wrapped in `data-boilerplate` so the checker skips them. Never put paragraph copy inside a `data-boilerplate` element to get it past the check.
 - **Enforcement:** `npm run build` ends with `tools/check-duplicate-content.mjs`, which compares 7-word runs of `<main>` text across every built page and fails the build with the offending passages listed. Run it alone with `npm run check:duplicates` after a build.

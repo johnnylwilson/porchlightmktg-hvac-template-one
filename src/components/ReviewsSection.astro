@@ -6,7 +6,8 @@ import { getTestimonials } from '../lib/content';
 
 interface Props {
   heading: string;
-  /** Which reviews to show (see testimonials.json `placement`). Section is omitted if none match. */
+  /** Page key for pinned reviews (see testimonials.json `placement`); unpinned reviews fill the rest.
+   *  The section is omitted if there are no reviews at all. */
   placement: string;
   eyebrow?: string;
   light?: boolean;
@@ -32,7 +33,7 @@ const anyDemo = reviews.some((r) => r.data.isDemo);
         {site.showPlaceholders && <span class="ph-tag">GBP placeholder</span>}
       </p>
     </div>
-    <div class="reviews__list">
+    <div class="reviews__list" data-boilerplate>
       {reviews.map((r) => (
         <figure class="review">
           <div class="review__stars" role="img" aria-label={`${r.data.rating} out of 5 stars`}>
