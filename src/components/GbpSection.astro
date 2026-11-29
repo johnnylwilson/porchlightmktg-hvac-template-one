@@ -1,6 +1,7 @@
 ---
 /**
- * Google Business Profile section (docs/SEO-STRATEGY.md §9). One column set per office.
+ * Google Business Profile section (docs/SEO-STRATEGY.md §9). One office: info beside its map. Two or three
+ * offices: one column each in a single section. Four or more: extra sections, up to three columns each.
  * heading: text for every office, where {city} becomes each office's city (e.g. "AC Repair in {city}"),
  *   or omit for "Office in {City}, {ST}".
  * link: whether the H2 links to the office's location page (Contact for single-office clients).
@@ -24,30 +25,39 @@ interface Props {
 
 const { heading, link = true, offices = site.offices, onContactPage = false, showAreas = onContactPage } = Astro.props;
 const areaPages = showAreas ? (await getAreas()).filter((a) => a.data.page) : [];
+
+// Layout: 1 office → info beside its map. 2–3 offices → one section, one column per office.
+// 4+ offices → several sections of up to 3 columns, as evenly sized as possible (4 → 2+2, 5 → 3+2, 7 → 3+2+2).
+const rowCount = Math.ceil(offices.length / 3);
+const rows: { office: Office; index: number }[][] = Array.from({ length: rowCount }, () => []);
+offices.forEach((office, index) => {
+  const base = Math.floor(offices.length / rowCount), extra = offices.length % rowCount;
+  let row = 0, seen = 0;
+  while (index >= seen + base + (row < extra ? 1 : 0)) { seen += base + (row < extra ? 1 : 0); row++; }
+  rows[row].push({ office, index });
+});
+const single = offices.length === 1;
+const titleFor = (o: Office) => (heading ? heading.replace('{city}', o.city) : `Office in ${o.city}, ${o.region}`);
+const servedFor = (o: Office) => areaPages.filter((a) => a.data.office === o.slug);
 ---
-<section class="section section--surface" aria-labelledby="gbp-title-0" data-boilerplate>
-  <div class="container">
-    {offices.map((o, i) => {
-      const text = heading ? heading.replace('{city}', o.city) : `Office in ${o.city}, ${o.region}`;
-      return (
-        <div class="gbp cta-last cta-last--wide">
-          <div class="gbp__info cta-last__main">
-            <h2 id={`gbp-title-${i}`}>{link ? <a href={officeHref(o)}>{text}</a> : text}</h2>
+{rows.map((row) => (
+  <section class="section section--surface" aria-labelledby={`gbp-title-${row[0].index}`} data-boilerplate>
+    <div class="container">
+    <div class:list={{ 'gbp-cols': !single, [`gbp-cols--${row.length}`]: !single }}>
+      {row.map(({ office: o, index: i }) => (
+        <div class:list={[single ? 'gbp cta-last cta-last--wide' : 'gbp-col']}>
+          <div class:list={['gbp__info', { 'cta-last__main': single }]}>
+            <h2 id={`gbp-title-${i}`}>{link ? <a href={officeHref(o)}>{titleFor(o)}</a> : titleFor(o)}</h2>
             <p class="gbp__label">Address</p>
             <address>{o.street}<br />{o.city}, {o.region} {o.zip}</address>
             {site.showPlaceholders && <p class="small muted"><span class="ph-tag">Demo address</span></p>}
-            {showAreas && (() => {
-              const served = areaPages.filter((a) => a.data.office === o.slug);
-              return served.length > 0 && (
-                <p class="gbp__areas"><strong>Other areas served:</strong>{' '}
-                  {served.map((a, j) => <Fragment><a href={areaHref(a)!}>{a.data.city}</a>{j < served.length - 1 ? ', ' : ''}</Fragment>)}
-                </p>
-              );
-            })()}
-            {!onContactPage && (
-              <div class="btn-row cta-last__cta">
-                <a class="btn btn--brand" href={contactHref()}>Contact us</a>
-              </div>
+            {showAreas && servedFor(o).length > 0 && (
+              <p class="gbp__areas"><strong>Other areas served:</strong>{' '}
+                {servedFor(o).map((a, j) => <Fragment><a href={areaHref(a)!}>{a.data.city}</a>{j < servedFor(o).length - 1 ? ', ' : ''}</Fragment>)}
+              </p>
+            )}
+            {single && !onContactPage && (
+              <div class="btn-row cta-last__cta"><a class="btn btn--brand" href={contactHref()}>Contact us</a></div>
             )}
           </div>
           {o.mapEmbedUrl ? (
@@ -60,8 +70,13 @@ const areaPages = showAreas ? (await getAreas()).filter((a) => a.data.page) : []
               </div>
             </div>
           )}
+          {/* Columns (docs/SEO-STRATEGY.md §9): the Contact button sits below each office's map. */}
+          {!single && !onContactPage && (
+            <div class="btn-row gbp-col__cta"><a class="btn btn--brand" href={contactHref()}>Contact us</a></div>
+          )}
         </div>
-      );
-    })}
-  </div>
-</section>
+      ))}
+    </div>
+    </div>
+  </section>
+))}

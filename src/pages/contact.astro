@@ -5,15 +5,11 @@
  * Then: next steps + service areas → GBP (heading not linked) → directions from two high-traffic areas.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
-import RatingWidget from '../components/RatingWidget.astro';
-import HoursTable from '../components/HoursTable.astro';
-import ContactForm from '../components/ContactForm.astro';
+import ContactHero from '../components/ContactHero.astro';
 import GbpSection from '../components/GbpSection.astro';
 import Directions from '../components/Directions.astro';
 import { site, primaryOffice, isMultiOffice } from '../config/site';
 import { industry } from '../config/industry';
-import { telHref } from '../lib/urls';
 
 const c = industry.contact;
 const o = primaryOffice;
@@ -22,25 +18,11 @@ const title = isMultiOffice ? `Contact ${site.name}` : `Contact Our ${industry.c
 const description = `Request ${industry.categoryLong} service or an estimate. Office address, hours, map and directions for ${site.name} in ${cityLabel}.`;
 ---
 <BaseLayout title={title} description={description} current="contact">
-  <section class="page-hero page-hero--contact" aria-labelledby="page-title">
-    <div class="container page-hero__grid page-hero__grid--form cta-last">
-      <div class="cta-last__main">
-        {isMultiOffice ? (
-          <h1 class="h-display" id="page-title">Contact <span class="accent-text">{site.name}</span></h1>
-        ) : (
-          <h1 class="h-display" id="page-title">Contact Our {industry.category} Office in <span class="accent-text">{cityLabel}</span></h1>
-        )}
-        <p class="page-hero__lead">{c.lead}</p>
-        <div class="hero__actions cta-last__cta"><a class="btn btn--accent" href={telHref(site.phone.e164)}><Icon name="phone" /> Call {site.phone.display}</a></div>
-        <RatingWidget />
-        <div class="hero-hours">
-          <h2>Office hours</h2>
-          <HoursTable />
-        </div>
-      </div>
-      <ContactForm heading={c.formHeading} />
-    </div>
-  </section>
+  <ContactHero lead={c.lead} formHeading={c.formHeading}>
+    {isMultiOffice
+      ? <Fragment>Contact <span class="accent-text">{site.name}</span></Fragment>
+      : <Fragment>Contact Our {industry.category} Office in <span class="accent-text">{cityLabel}</span></Fragment>}
+  </ContactHero>
 
   <section class="section" aria-labelledby="next-title">
     <div class="container">

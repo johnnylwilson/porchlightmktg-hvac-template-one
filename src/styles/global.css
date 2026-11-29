@@ -1195,3 +1195,26 @@ p + p { margin-top: var(--space-4); }
 /* GBP section on the contact page: other service areas, linked */
 .gbp__areas { margin-top: var(--space-5); font-size: var(--fs-400, 1rem); color: var(--color-charcoal); line-height: 1.7; }
 .gbp__areas a { color: var(--color-blue-700); font-weight: 600; }
+
+/* GBP section with 2+ offices: one column per office (max 3 per section; see GbpSection.astro) */
+.gbp-cols { display: grid; gap: clamp(1.5rem, 1rem + 2.5vw, 3rem); align-items: start; }
+.gbp-cols--2 { grid-template-columns: repeat(2, 1fr); }
+.gbp-cols--3 { grid-template-columns: repeat(3, 1fr); }
+.gbp-col { display: flex; flex-direction: column; }
+.gbp-col .gbp__map { min-height: 260px; margin-top: var(--space-5); }
+.gbp-col__cta { margin-top: var(--space-5); }
+@media (max-width: 899px) {
+  .gbp-cols--3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 639px) {
+  .gbp-cols--2, .gbp-cols--3 { grid-template-columns: 1fr; }
+  .gbp-col + .gbp-col { padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+}
+
+/* Contact-style hero (Contact + location pages): keep the form close to the left column's height */
+.page-hero__grid--form { grid-template-columns: 0.95fr 1.05fr; }
+.form-card--hero { padding: 1.5rem 1.75rem; }
+.form-card--hero .form-grid { gap: 0.7rem 1rem; margin-top: 0.85rem; }
+.form-card--hero .field input, .form-card--hero .field select { min-height: 42px; }
+.form-card--hero .field textarea { min-height: 52px; }
+.hero-hours { margin-top: 2rem; }

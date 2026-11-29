@@ -1,0 +1,35 @@
+---
+/**
+ * Contact-style hero, shared by the Contact page and every location page (docs/SEO-STRATEGY.md §12):
+ * left column = H1 (slot), lead, green call button, rating widget, office hours;
+ * right column = the contact form. Keep the left column close to the form's height.
+ */
+import Icon from './Icon.astro';
+import RatingWidget from './RatingWidget.astro';
+import HoursTable from './HoursTable.astro';
+import ContactForm from './ContactForm.astro';
+import { site } from '../config/site';
+import { telHref } from '../lib/urls';
+
+interface Props {
+  lead: string;
+  formHeading: string;
+}
+
+const { lead, formHeading } = Astro.props;
+---
+<section class="page-hero page-hero--contact" aria-labelledby="page-title">
+  <div class="container page-hero__grid page-hero__grid--form cta-last">
+    <div class="cta-last__main">
+      <h1 class="h-display" id="page-title"><slot /></h1>
+      <p class="page-hero__lead">{lead}</p>
+      <div class="hero__actions cta-last__cta"><a class="btn btn--accent" href={telHref(site.phone.e164)}><Icon name="phone" /> Call {site.phone.display}</a></div>
+      <RatingWidget />
+      <div class="hero-hours">
+        <h2>Office hours</h2>
+        <HoursTable />
+      </div>
+    </div>
+    <ContactForm heading={formHeading} />
+  </div>
+</section>

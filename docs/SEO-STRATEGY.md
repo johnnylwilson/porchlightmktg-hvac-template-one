@@ -116,7 +116,8 @@ No service, company, area or legal link columns. The sticky nav covers those.
 
 ## 9. GBP section (bottom of key pages)
 
-Two columns: **left** = H2 heading + address + Contact button (+ Call button, per §7); **right** = embedded GBP map.
+One office: two columns, **left** = H2 heading + "Address" label + address + Contact button; **right** = embedded GBP map.
+No call button and no business name (review rounds 7–8).
 
 | Page | H2 text | H2 links to |
 |---|---|---|
@@ -126,7 +127,10 @@ Two columns: **left** = H2 heading + address + Contact button (+ Call button, pe
 | Contact | `Office in {City}, {ST}` | Not linked |
 | Location page | `Office in {City}, {ST}` | Not linked (it's this page) |
 
-With multiple offices, each office gets its own column: H2, address, map, and the Contact button below the map.
+With multiple offices, each office gets its own column in **one** section: H2, address, map, and the Contact button
+below the map. Two offices = two columns, three = three columns; only with four or more do offices continue in
+another section (up to three columns each, split evenly: 4 → 2+2, 5 → 3+2). On the Contact page there are no buttons,
+and each column ends with "Other areas served:" (also on location pages).
 
 Page-bottom order: `… → Final CTA → [Service blog strip] → GBP section → [Directions] → Footer`.
 
@@ -168,15 +172,15 @@ local needs → why us → process → reviews → final CTA → GBP section (ne
 
 ## 12. Location pages (and Contact for single-office clients)
 
-- **Contact page hero:** H1 + short lead + green call button + rating widget + **office hours** on the left; the
-  contact form in the right column. Keep the two columns roughly equal in height: a lean form (no "required fields"
-  note, no captions under phone/ZIP, short message box). No separate phone/address/hours section below, because the
+- **Contact page hero (also every location page's hero):** H1 + short lead + green call button + rating widget +
+  **office hours** on the left; the contact form in the right column (shared `ContactHero` component). Keep the two columns roughly equal in height: a lean form (no "required fields"
+  note, no captions under phone/ZIP or the message box, short message box). No separate phone/address/hours section below, because the
   phone and address already appear in the GBP section and footer.
 
 - No breadcrumbs. No eyebrow such as "office location · staffed…".
 - A small **review widget** in the banner (stars + review count from GBP) instead of a full reviews section.
-- NAP + hours, GBP map section with an "Other areas served:" line linking that office's service-area pages (no
-  separate cities section, no business name in the address), **directions from two nearby high-traffic areas**, each naming 1–2 local non-chain businesses.
+- Location page order: contact hero (hours left, form right) → GBP section with an "Other areas served:" line → 
+  **directions from two nearby high-traffic areas**, each naming 1–2 local non-chain businesses.
 - No services section, no "about this office" section, no reviews section, no FAQ.
 
 ## 13. About page
