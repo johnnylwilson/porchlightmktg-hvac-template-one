@@ -21,12 +21,12 @@ const { heading, link = true, offices = site.offices } = Astro.props;
     {offices.map((o, i) => {
       const text = heading ?? `Office in ${o.city}, ${o.region}`;
       return (
-        <div class="gbp">
-          <div class="gbp__info">
+        <div class="gbp cta-last cta-last--wide">
+          <div class="gbp__info cta-last__main">
             <h2 id={`gbp-title-${i}`}>{link ? <a href={officeHref(o)}>{text}</a> : text}</h2>
             <address>{site.name}<br />{o.street}<br />{o.city}, {o.region} {o.zip}</address>
             {site.showPlaceholders && <p class="small muted"><span class="ph-tag">Demo address</span></p>}
-            <div class="btn-row">
+            <div class="btn-row cta-last__cta">
               <a class="btn btn--brand" href={contactHref()}>Contact us</a>
               <a class="btn btn--outline" href={telHref(site.phone.e164)}><Icon name="phone" /> Call {site.phone.display}</a>
             </div>

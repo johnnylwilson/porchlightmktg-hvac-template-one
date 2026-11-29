@@ -47,12 +47,12 @@ const schema = serviceNode(Astro.site!, { name: `HVAC service in ${d.city}, ${d.
 ---
 <BaseLayout title={title} description={description} current="areas" schemas={[schema]}>
   <section class="page-hero" aria-labelledby="page-title">
-    <div class="container page-hero__grid">
-      <div>
+    <div class="container page-hero__grid cta-last">
+      <div class="cta-last__main">
         <p class="local-note"><Icon name="pin" /> Service area · dispatched from our {office.city} office</p>
         <h1 class="h-display" id="page-title" set:html={d.h1} />
         <p class="page-hero__lead">{f(d.heroLead)}</p>
-        <div class="hero__actions"><CtaPair dark /></div>
+        <div class="hero__actions cta-last__cta"><CtaPair dark /></div>
         <RatingWidget />
       </div>
       <ScheduleForm formId="hero-form" heading={d.formHeading ?? `Request service in ${d.city}`} />

@@ -211,3 +211,11 @@ Every sentence of copy on a page must be unique to that page. Copy-pasted text a
 - **Process steps, FAQs, directions, legal pages:** written per page. Don't paste a step or answer from another page and tweak a word.
 - **Allowed repeats (reviews plus structural UI):** customer reviews, nav, footer, the GBP/NAP block, hours table, rating widget, forms, CTA button rows, the area list and post-card grids. These are wrapped in `data-boilerplate` so the checker skips them. Never put paragraph copy inside a `data-boilerplate` element to get it past the check.
 - **Checking:** after a build, run `npm run check:duplicates`. It compares 7-word runs of `<main>` text across every page in `dist/` and lists each passage that appears on more than one page. It is a manual check and is not part of `npm run build`, so it never blocks a deploy.
+
+## 17. Mobile and tablet layout (review round 5)
+
+- **Buttons end the section.** Once columns stack (≤899px; heroes and GBP blocks ≤1023px), a section's button row is always the last thing in it, below any image, map, list or form that sat in the other column on desktop. Desktop placement is unchanged. Markup: add `cta-last` to the grid container (`cta-last cta-last--wide` for heroes and GBP blocks), `cta-last__main` to the column holding the buttons, and `cta-last__cta` to the button row (`<CtaPair class="cta-last__cta" />`). Any new two-column section with buttons must use this.
+- **Hero images are hidden on tablet and mobile** (≤1023px). Hero text runs full width.
+- **Maps sit above the buttons** on tablet and mobile (home service-area section, About "Local roots", GBP blocks); this follows from the first rule.
+- **No sticky call/schedule bar** at the bottom of mobile screens.
+- **Comparison tables never side-scroll.** On phones (≤767px) each row becomes a card: the row label is a navy header and every cell shows its column name above the value (`data-label` on each `<td>`).

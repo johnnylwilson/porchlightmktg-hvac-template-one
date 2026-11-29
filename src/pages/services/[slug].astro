@@ -61,11 +61,11 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
 ---
 <BaseLayout title={title} description={description} current="services" schemas={[schema]}>
   <section class="page-hero" aria-labelledby="page-title">
-    <div class="container page-hero__grid">
-      <div>
+    <div class="container page-hero__grid cta-last cta-last--wide">
+      <div class="cta-last__main">
         <h1 class="h-display" id="page-title">{h1.prefix}<span class="accent-text">{h1.location}</span></h1>
         <p class="page-hero__lead">{d.heroLead}</p>
-        <div class="hero__actions"><CtaPair scheduleLabel={ctaLabel} service={service.id} dark /></div>
+        <div class="hero__actions cta-last__cta"><CtaPair scheduleLabel={ctaLabel} service={service.id} dark /></div>
         <RatingWidget />
       </div>
       <figure class="page-hero__media">
@@ -93,12 +93,12 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
   </section>
 
   <section class="section" aria-labelledby="included-title">
-    <div class="container included">
-      <div>
+    <div class="container included cta-last">
+      <div class="cta-last__main">
         <p class="eyebrow">{d.included.eyebrow}</p>
         <h2 id="included-title">{d.included.heading}</h2>
         <p class="lead">{d.included.lead}</p>
-        <CtaPair scheduleLabel={ctaLabel} service={service.id} />
+        <CtaPair scheduleLabel={ctaLabel} service={service.id} class="cta-last__cta" />
       </div>
       <ul class="included__list">
         {d.included.items.map((i) => (
@@ -115,13 +115,12 @@ const ctaLabel = d.ctaLabel ?? 'Schedule Service';
         <h2 id="options-title">{d.comparison.heading}</h2>
         <p>{d.comparison.intro}</p>
       </div>
-      <p class="table-hint">Scroll sideways to see all columns →</p>
       <div class="table-wrap" tabindex="0" role="region" aria-label={d.comparison.heading}>
         <table class="compare">
           <caption>{d.comparison.caption}</caption>
           <thead><tr><th scope="col">Consideration</th>{d.comparison.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
           <tbody>
-            {d.comparison.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((c) => <td>{c}</td>)}</tr>)}
+            {d.comparison.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.cells.map((c, ci) => <td data-label={d.comparison.columns[ci]}>{c}</td>)}</tr>)}
           </tbody>
         </table>
       </div>

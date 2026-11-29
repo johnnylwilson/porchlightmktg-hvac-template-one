@@ -39,11 +39,11 @@ const schema = businessNode(Astro.site!, [cityLabel, ...served], office, {
 ---
 <BaseLayout title={`${industry.category} Office in ${cityLabel} | ${site.name}`} description={`${site.name} office in ${cityLabel}: address, phone, hours, map, areas served and directions.`} current="contact" schemas={[schema]}>
   <section class="page-hero" aria-labelledby="page-title">
-    <div class="container page-hero__grid">
-      <div>
+    <div class="container page-hero__grid cta-last cta-last--wide">
+      <div class="cta-last__main">
         <h1 class="h-display" id="page-title">{industry.category} Office in <span class="accent-text">{cityLabel}</span></h1>
         <p class="page-hero__lead">{office.intro}</p>
-        <div class="hero__actions"><CtaPair dark /></div>
+        <div class="hero__actions cta-last__cta"><CtaPair dark /></div>
         <RatingWidget />
       </div>
     </div>

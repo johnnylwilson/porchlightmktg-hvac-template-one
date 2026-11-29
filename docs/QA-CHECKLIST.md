@@ -25,6 +25,7 @@ Check at 1440, 1024, 768 and 390 px.
 - [ ] Services without pages link to `/contact/?service=<slug>#request-form` and preselect the form
 - [ ] FAQ accordion works by keyboard
 - [ ] Forms: empty submit shows errors and focuses the first one; valid submit shows the prototype message
+- [ ] Mobile/tablet: every section's buttons are the last thing in the section (below images, maps, lists, forms); no hero images; no sticky bottom bar; comparison table shows as cards with nothing cut off
 - [ ] Every CTA pair has schedule + call; forms have one submit button; contact hero has only the green call button
 
 ## SEO specifics

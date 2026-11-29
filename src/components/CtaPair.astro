@@ -9,11 +9,13 @@ interface Props {
   service?: string;
   dark?: boolean;
   callLabel?: string;
+  /** Extra class on the button row (e.g. cta-last__cta to move it to the end of a stacked section). */
+  class?: string;
 }
 
-const { scheduleLabel = 'Schedule Service', service, dark = false, callLabel } = Astro.props;
+const { scheduleLabel = 'Schedule Service', service, dark = false, callLabel, class: className } = Astro.props;
 ---
-<div class="btn-row" data-boilerplate>
+<div class:list={['btn-row', className]} data-boilerplate>
   <a class:list={['btn', dark ? 'btn--accent' : 'btn--brand']} href={contactHref(service)}><Icon name="calendar" /> {scheduleLabel}</a>
   <a class:list={['btn', dark ? 'btn--outline-light' : 'btn--outline']} href={telHref(site.phone.e164)}><Icon name="phone" /> {callLabel ?? `Call ${site.phone.display}`}</a>
 </div>

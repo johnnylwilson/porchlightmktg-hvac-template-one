@@ -18,12 +18,12 @@ const description = `How ${site.name} works: our approach, credentials, reviews 
 ---
 <BaseLayout title={title} description={description} current="about" schemas={[businessNode(Astro.site!, cities)]}>
   <section class="page-hero" aria-labelledby="page-title">
-    <div class="container page-hero__grid">
-      <div>
+    <div class="container page-hero__grid cta-last cta-last--wide">
+      <div class="cta-last__main">
         <p class="eyebrow">{a.eyebrow}</p>
         <h1 class="h-display" id="page-title">{a.h1} <span class="accent-text">{a.h1Highlight}</span></h1>
         <p class="page-hero__lead">{a.lead}</p>
-        <div class="hero__actions"><CtaPair dark /></div>
+        <div class="hero__actions cta-last__cta"><CtaPair dark /></div>
         <RatingWidget />
       </div>
       <figure class="page-hero__media">
@@ -76,15 +76,15 @@ const description = `How ${site.name} works: our approach, credentials, reviews 
   </section>
 
   <section class="section" aria-labelledby="roots-title">
-    <div class="container split split--reverse">
+    <div class="container split split--reverse cta-last">
       <figure class="split__media area__map">
         <img src={industry.home.area.mapImage.src} alt={industry.home.area.mapImage.alt} width="600" height="520" loading="lazy" />
       </figure>
-      <div class="split__content">
+      <div class="split__content cta-last__main">
         <p class="eyebrow">{a.localRoots.eyebrow}</p>
         <h2 id="roots-title">{a.localRoots.heading}</h2>
         {a.localRoots.paragraphs.map((p) => <p>{p}</p>)}
-        <CtaPair />
+        <CtaPair class="cta-last__cta" />
       </div>
     </div>
   </section>

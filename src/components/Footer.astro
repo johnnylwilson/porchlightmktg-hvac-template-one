@@ -1,9 +1,8 @@
 ---
 /** Minimal footer (docs/SEO-STRATEGY.md §6). */
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
 import { site } from '../config/site';
-import { officeHref, contactHref, telHref } from '../lib/urls';
+import { officeHref, telHref } from '../lib/urls';
 ---
 <footer class="site-footer">
   <div class="container">
@@ -39,7 +38,3 @@ import { officeHref, contactHref, telHref } from '../lib/urls';
     </div>
   </div>
 </footer>
-<div class="mobile-cta-bar">
-  <a class="btn btn--brand" href={telHref(site.phone.e164)}><Icon name="phone" /> Call now</a>
-  <a class="btn btn--accent" href={contactHref()}>Schedule</a>
-</div>
