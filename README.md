@@ -24,8 +24,11 @@ npm run preview   # serve dist/ at http://localhost:4321
 npm run images    # download the Pexels photos in tools/image-manifest.json into public/images/
 ```
 
-> The stock photos aren't committed yet (the authoring environment couldn't reach Pexels). Run `npm run images`
-> once, review the results, then commit `public/images/`.
+> **Images:** `npm run build` first runs `tools/fetch-images.mjs --build`, which downloads the Pexels photos in
+> `tools/image-manifest.json` over any file that is still a placeholder (on Vercel too). It never fails the build:
+> if a download fails, the placeholder stays and the build log explains why. For reliable downloads, add a free
+> `PEXELS_API_KEY` env var. Once you're happy with the photos, commit `public/images/` (and optionally set
+> `SKIP_IMAGE_FETCH=1`).
 
 Copy `.env.example` to `.env` to change the preview switches locally.
 

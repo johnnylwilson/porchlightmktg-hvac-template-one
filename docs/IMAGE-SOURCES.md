@@ -9,7 +9,11 @@ people shown endorse or work for the business.
 
 ## Status
 
-The photo files are **not yet in `public/images/`**. The authoring environment couldn't reach Pexels, so
+**Automatic:** every `npm run build` (including on Vercel) downloads these photos over any slot that still holds its
+placeholder. It never overwrites real photos (it checks `tools/placeholder-hashes.json`) and never fails the build.
+Add `PEXELS_API_KEY` in Vercel → Settings → Environment Variables for the most reliable downloads.
+
+The photo files are **not yet committed to `public/images/`**. The authoring environment couldn't reach Pexels, so
 those slots still hold labelled placeholders. To pull the real photos:
 
 ```bash

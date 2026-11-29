@@ -1,0 +1,19 @@
+{
+  "_readme": "SHA-256 of the generated placeholder images. In --build mode, tools/fetch-images.mjs only replaces files that still match one of these, so real photos committed later are never overwritten.",
+  "hashes": {
+    "hvac-technician-outdoor-unit.webp": "64fd9297430e2a7ee2ad2fc0047bcd1f1fe9a6ddc2bbc60bf961f07e22c46817",
+    "homeowner-hvac-consultation.webp": "27e9be7ab663d008c3b8729a0c36db17ce6e6ae36a791f61227b87112c093656",
+    "residential-ac-repair.webp": "e3317e5014d3037ba6b62c3b46014d79f0f7a9de0ca30add905470811b9a0900",
+    "hvac-technician-air-handler.webp": "8f4400b4b03000151a9337251ae8013922ea22cfcb39b3b943f2ec4c3840a3c2",
+    "ac-installation-new-system.webp": "848d96cd90abf82f99347f224743edc7a5a82189f5bab9710f1c797da926788c",
+    "condenser-coil-cleaning.webp": "442ae299afc7fbb26bda3df50fe1618603f5f22eb3357ee16e18b7325596293b",
+    "ductless-mini-split-living-room.webp": "d71e3c325f9ecb8ba223bd696398dac006eb527f9515f069143dcb4feed38f33",
+    "commercial-rooftop-units.webp": "997f048d3aff5d8be999ca31108b36c4932c21b3f07114cafdc9096a134a0dee",
+    "service-van-residential-street.webp": "534872805706d9d1a261fc60144d7a21e9ab4a6093de0f4884de1ae67a8f7902",
+    "central-florida-home-exterior.webp": "b95701cab8341d0846352f5b7d36d6ad7afd09a486cfecbf1ae6bf7839a316a3",
+    "florida-summer-humidity.webp": "3dbdced93f956a138a00e643bae5cf9d13bbfd5bc226da3d66641f23ca9215aa",
+    "hvac-team-placeholder.webp": "1d947a54d758915693ec2fdeafa6af53d35cf21f5785f569e52d9cc2db1b354c",
+    "thermostat-comfortable-home.webp": "38c7e0cc82ea0f8e8e4acebf62414c078b3e0091e3c5998fe081c716f55dc488",
+    "air-filter-replacement.webp": "83d2b1ceef7be117a67f650f041370818bf1353eca0384c687139ba3067cba8f"
+  }
+}
