@@ -15,8 +15,8 @@ Check at 1440, 1024, 768 and 390 px.
 - [ ] `<link rel="canonical">` = `SITE_URL` + path with trailing slash
 - [ ] OG title, description, URL and image
 - [ ] `noindex, nofollow` present while `PUBLIC_NOINDEX=true`, absent when `false`
-- [ ] JSON-LD validates (https://validator.schema.org and Google's Rich Results Test): Organization + HVACBusiness
-      graph on the homepage only (exactly one script); one business + Service graph on each service page (Service
+- [ ] JSON-LD validates (https://validator.schema.org and Google's Rich Results Test): Organization + one HVACBusiness
+      node per office on the homepage only (exactly one script); one business + Service graph on each service page (Service
       `@id` = canonical + `#service`, provider = `SITE_URL#localbusiness`); none on About, Contact, location or
       service-area pages; BlogPosting with `articleSection` on posts; no dates; no empty values or relative URLs
 - [ ] No horizontal scroll; images load; no console errors

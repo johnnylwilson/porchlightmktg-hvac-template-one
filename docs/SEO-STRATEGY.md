@@ -224,14 +224,14 @@ Built in `src/lib/schema.ts` from the values in `src/config/site.ts`, serialized
 
 | Page | JSON-LD |
 | --- | --- |
-| Homepage | One `@graph`: `Organization` (`SITE_URL#org`) + business node (`SITE_URL#localbusiness`) with address, geo, hours, areaServed, knowsAbout and one `makesOffer` Offer per service that has its own page |
-| Each service page | One `@graph`: the same business node (same `@id`, same values) + a `Service` node with `@id` = the page's canonical URL + `#service`, page-specific name, serviceType, description (the visible hero lead) and areaServed (one `AdministrativeArea` per city) |
+| Homepage | One `@graph`: `Organization` (`SITE_URL#org`) + **one business node per office**, each with its own address, geo, map/GBP link and areaServed (its city + the service areas assigned to it), plus hours, knowsAbout and one `makesOffer` Offer per service that has its own page. The first office's node is `SITE_URL#localbusiness`; others are `SITE_URL#localbusiness-<office-slug>`. All link to the Organization with `parentOrganization` |
+| Each service page | One `@graph`: the first office's business node (same `@id` and values as on the homepage) + a `Service` node with `@id` = the page's canonical URL + `#service`, page-specific name, serviceType, description (the visible hero lead) and areaServed (one `AdministrativeArea` per city) |
 | Blog posts / blog index | `BlogPosting` / `Blog`; publisher = `{ "@id": SITE_URL#org }`; a post's `about` points to its service's `#service` node when that service has a page |
-| About, Contact, location, service-area, legal, 404 | None |
+| About, Contact, location pages, service-area pages, legal, 404 | None — location pages never carry schema; their offices are described on the homepage |
 
 - **Business type:** `HVACBusiness` (from `industry.schemaType`) on both the homepage and service pages. It is the accurate schema.org `LocalBusiness` subtype for this industry, so it is used instead of `LocalBusiness`/`ProfessionalService`. Change it per industry in `industry.ts`.
 - **Never invent values.** Optional properties (`logo`, `image`, `sameAs`, `hasMap`, `founder`, `potentialAction`) are filled only from `site.logoImage`, `site.schema.*` and each office's `gbpUrl`. If one is empty, the whole property is removed (`prune()`); no empty strings, arrays, objects, `null` or `undefined` are ever rendered.
 - **No ratings, reviews, prices or awards** in schema.
 - **Formats are enforced at build time:** E.164 phone, two-letter country code, numeric coordinates, 24-hour `HH:MM` hours, absolute HTTPS profile URLs. A bad value fails the build with a message pointing to `site.ts`.
 - **Stable IDs:** every `@id` is built from the homepage canonical URL (`SITE_URL`), so `#org` and `#localbusiness` are identical on every page.
-- **Multi-office clients:** the homepage graph describes the primary office (`site.offices[0]`). Location pages carry no business schema under this rule; revisit this if a client has several GBP locations.
+- **sameAs:** the Organization lists the company profiles plus every office's GBP URL. Each office node lists the company profiles plus its own GBP URL, so with one office the two lists are identical.

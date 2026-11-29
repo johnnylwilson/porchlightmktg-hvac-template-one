@@ -1,7 +1,7 @@
 /**
  * JSON-LD builders (docs/SEO-STRATEGY.md §18).
  *
- *   Homepage only ......... homeGraph()        Organization + business node (the full LocalBusiness graph)
+ *   Homepage only ......... homeGraph()        Organization + one business node PER OFFICE (the full LocalBusiness graph)
  *   Each service page ..... servicePageGraph() business node (same @id, same values) + that page's Service node
  *   Blog posts / index .... blogPostingNode() / blogNode() — reference the business by @id only
  *   Every other page ...... no Organization, LocalBusiness or Service schema
@@ -23,7 +23,12 @@ export function siteUrl(origin: URL | string): string {
   return new URL('/', origin).href;
 }
 export const orgId = (origin: URL | string) => `${siteUrl(origin)}#org`;
+/** The primary office's business node (site.offices[0]) — the provider every Service node references. */
 export const businessId = (origin: URL | string) => `${siteUrl(origin)}#localbusiness`;
+/** Business node @id for any office: the primary office keeps #localbusiness, others get #localbusiness-<slug>. */
+export function officeBusinessId(origin: URL | string, office: Office): string {
+  return office.slug === primaryOffice.slug ? businessId(origin) : `${businessId(origin)}-${office.slug}`;
+}
 
 /** Absolute URL for a root-relative or absolute path; undefined when empty. */
 function abs(path: string | undefined, origin: URL | string): string | undefined {
@@ -60,8 +65,9 @@ const E164 = /^\+[1-9]\d{6,14}$/;
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 /* ----- Shared business pieces (identical on the homepage and every service page) ----- */
-export function sameAsUrls(): string[] {
-  const urls = [...site.schema.sameAs, ...site.offices.map((o) => o.gbpUrl)].filter((u) => u && u.trim());
+/** Company profiles + the GBP URL of the given offices (all offices by default — the Organization's list). */
+export function sameAsUrls(offices: Office[] = site.offices): string[] {
+  const urls = [...site.schema.sameAs, ...offices.map((o) => o.gbpUrl)].filter((u) => u && u.trim());
   for (const u of urls) check(/^https:\/\//.test(u), `sameAs URL must be absolute HTTPS: "${u}"`);
   return [...new Set(urls)];
 }
@@ -110,27 +116,27 @@ function wrap(nodes: (Node | undefined)[]) {
 
 /* ----- Homepage ----- */
 export interface HomeGraphInput {
-  /** Cities served, as shown on the homepage service-area list ("Orlando, FL"). */
-  areaServed: string[];
+  /** Every office, each with the cities it serves ("Orlando, FL") — one business node per office. */
+  offices: { office: Office; areaServed: string[] }[];
   /** Services the business offers (all of them, page or not) — used for knowsAbout. */
   servicesOffered: string[];
   /** Services that have their own page — one Offer each. */
   servicePages: { name: string; url: string }[];
 }
 
-export function homeGraph(origin: URL | string, input: HomeGraphInput, office: Office = primaryOffice) {
-  const sameAs = sameAsUrls();
+export function homeGraph(origin: URL | string, input: HomeGraphInput) {
+  check(input.offices.length > 0, 'at least one office is required');
   const organization: Node = {
     '@type': 'Organization',
     '@id': orgId(origin),
     name: site.name,
     url: siteUrl(origin),
     logo: abs(site.logoImage, origin),
-    sameAs,
+    sameAs: sameAsUrls(input.offices.map((o) => o.office)),
   };
-  const business: Node = {
+  const businesses: Node[] = input.offices.map(({ office, areaServed }) => ({
     '@type': industry.schemaType,
-    '@id': businessId(origin),
+    '@id': officeBusinessId(origin, office),
     name: site.name,
     url: siteUrl(origin),
     image: abs(site.schema.image, origin),
@@ -141,16 +147,17 @@ export function homeGraph(origin: URL | string, input: HomeGraphInput, office: O
     address: postalAddress(office),
     geo: geo(office),
     openingHoursSpecification: openingHours(),
-    areaServed: input.areaServed.map((name) => ({ '@type': 'City', name })),
-    sameAs,
+    areaServed: [...new Set(areaServed)].map((name) => ({ '@type': 'City', name })),
+    // Single office: identical to the Organization's sameAs. Several offices: company profiles + this office's GBP.
+    sameAs: sameAsUrls([office]),
     hasMap: office.gbpUrl || undefined,
     knowsAbout: input.servicesOffered,
     makesOffer: input.servicePages.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, url: s.url },
     })),
-  };
-  return wrap([organization, business]);
+  }));
+  return wrap([organization, ...businesses]);
 }
 
 /* ----- Individual service page ----- */
@@ -177,7 +184,7 @@ export function servicePageGraph(origin: URL | string, input: ServicePageInput, 
     address: postalAddress(office),
     geo: geo(office),
     openingHoursSpecification: openingHours(),
-    sameAs: sameAsUrls(),
+    sameAs: sameAsUrls([office]),
   };
   const service: Node = {
     '@type': 'Service',
@@ -187,7 +194,7 @@ export function servicePageGraph(origin: URL | string, input: ServicePageInput, 
     description: input.description,
     url: input.url,
     provider: { '@id': businessId(origin) },
-    areaServed: input.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
+    areaServed: [...new Set(input.areaServed)].map((name) => ({ '@type': 'AdministrativeArea', name })),
   };
   return wrap([business, service]);
 }

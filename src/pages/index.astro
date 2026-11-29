@@ -15,7 +15,7 @@ import ServiceAreaList from '../components/ServiceAreaList.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import CtaBand from '../components/CtaBand.astro';
 import GbpSection from '../components/GbpSection.astro';
-import { site, primaryOffice } from '../config/site';
+import { site } from '../config/site';
 import { industry } from '../config/industry';
 import { getAreas, getServices } from '../lib/content';
 import { homeGraph } from '../lib/schema';
@@ -24,10 +24,17 @@ import { homeH1 } from '../lib/headings';
 
 const home = industry.home;
 const h1 = homeH1();
-const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((a) => `${a.data.city}, ${a.data.region}`)];
 const services = await getServices();
+const areas = await getAreas();
+for (const a of areas) {
+  if (!site.offices.some((o) => o.slug === a.data.office)) throw new Error(`Area "${a.id}" has office "${a.data.office}", which is not in site.ts offices.`);
+}
 const schema = homeGraph(Astro.site!, {
-  areaServed: cities,
+  // One business node per office, each listing its own city plus the service-area cities assigned to it.
+  offices: site.offices.map((office) => ({
+    office,
+    areaServed: [`${office.city}, ${office.region}`, ...areas.filter((a) => a.data.office === office.slug).map((a) => `${a.data.city}, ${a.data.region}`)],
+  })),
   servicesOffered: services.map((s) => s.data.name),
   servicePages: services.filter((s) => s.data.page).map((s) => ({ name: s.data.name, url: new URL(serviceHref(s), Astro.site).href })),
 });
