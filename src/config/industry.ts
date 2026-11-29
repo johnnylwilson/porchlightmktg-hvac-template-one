@@ -75,7 +75,7 @@ export const industry = {
     },
     area: {
       eyebrow: 'Service area',
-      heading: `Serving ${officeList} and nearby communities`,
+      heading: `Serving ${officeCities.join(', ')} and nearby communities`,
       lead: `Technicians are dispatched from our ${multi ? `offices in ${officeList}` : `${city} office`} and cover the surrounding cities below. If you're near the edge of the map, call and we'll tell you honestly whether we can reach you.`,
     },
     faq: {

@@ -13,7 +13,7 @@ lng: -81.2081
 seoTitle: "Air Conditioning Service in Oviedo, FL | Two-Story Home Comfort | {company}"
 metaDescription: "AC repair, upstairs comfort fixes and system replacement for Oviedo family homes, with service sent out from our {city} office."
 heroLead: >-
-  Oviedo is a short drive south of our {city} office, and that's where our technicians set out from for
+  Oviedo is a short drive southeast of our {city} office, and that's where our technicians set out from for
   every call here. Much of our Oviedo work involves two-story homes where the upstairs never quite keeps up.
 formHeading: Request service in Oviedo
 
@@ -81,7 +81,7 @@ process:
         equipment, ductwork or both.
     - title: We confirm and set out
       text: >-
-        You'll receive a confirmed window, then a message when the technician leaves {city} and heads south
+        You'll receive a confirmed window, then a message when the technician leaves {city} and heads southeast
         to Oviedo.
     - title: Test both floors
       text: >-
