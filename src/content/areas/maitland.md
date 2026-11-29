@@ -43,8 +43,8 @@ needs:
   eyebrow: What Maitland homes need
   heading: HVAC issues we often find in Maitland.
   image:
-    src: /images/area-lake-shoreline.webp
-    alt: Calm lake edged with palms and dense green trees
+    src: /images/area-lakeside-homes.webp
+    alt: Homes and palm trees reflected in a calm lake at dusk
     width: 1200
     height: 800
   items:

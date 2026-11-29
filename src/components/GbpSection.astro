@@ -3,7 +3,8 @@
  * Google Business Profile section (docs/SEO-STRATEGY.md §9). One column set per office.
  * heading: fixed text for every office (e.g. a service focus keyword), or omit for "Office in {City}, {ST}".
  * link: whether the H2 links to the office's location page (Contact for single-office clients).
- * onContactPage: no buttons and no business name (the page is already the contact page), plus an
+ * Address block is labelled "Address" (no business name).
+ * onContactPage: no buttons (the page is already the contact page), plus an
  *   "Other areas served" line linking the service-area pages for that office.
  * No call button in GBP sections (review round 7).
  */
@@ -29,7 +30,8 @@ const areaPages = onContactPage ? (await getAreas()).filter((a) => a.data.page) 
         <div class="gbp cta-last cta-last--wide">
           <div class="gbp__info cta-last__main">
             <h2 id={`gbp-title-${i}`}>{link ? <a href={officeHref(o)}>{text}</a> : text}</h2>
-            <address>{!onContactPage && <Fragment>{site.name}<br /></Fragment>}{o.street}<br />{o.city}, {o.region} {o.zip}</address>
+            <p class="gbp__label">Address</p>
+            <address>{o.street}<br />{o.city}, {o.region} {o.zip}</address>
             {site.showPlaceholders && <p class="small muted"><span class="ph-tag">Demo address</span></p>}
             {onContactPage ? (() => {
               const served = areaPages.filter((a) => a.data.office === o.slug);

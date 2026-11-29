@@ -913,7 +913,8 @@ p + p { margin-top: var(--space-4); }
 .gbp__info { align-self: center; }
 .gbp__info h2 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--color-accent-strong); }
 .gbp__info h2 a:hover { color: var(--color-blue-700); }
-.gbp__info address { font-style: normal; margin-top: var(--space-4); font-size: var(--fs-500); color: var(--color-charcoal); line-height: 1.5; }
+.gbp__label { margin-top: var(--space-4); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
+.gbp__info address { font-style: normal; margin-top: var(--space-1); font-size: var(--fs-500); color: var(--color-charcoal); line-height: 1.5; }
 .gbp__info .btn-row { margin-top: var(--space-5); }
 .gbp__map {
   min-height: 340px; border-radius: var(--radius-lg); border: 1px solid var(--color-line); display: grid; place-items: center; text-align: center;
@@ -1147,12 +1148,13 @@ p + p { margin-top: var(--space-4); }
    Only when JS is running (.reveal-on set in <head>) and the visitor hasn't asked for reduced motion.
    If main.js hasn't run within 3s, .reveal-all shows everything (safety net). */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-on main > section, .reveal-on main > .cta-band {
+  /* Only the content fades; section backgrounds stay put. */
+  .reveal-on main > section > .container {
     opacity: 0; transform: translateY(18px);
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
   }
-  .reveal-on main > section.is-visible, .reveal-on main > .cta-band.is-visible,
-  .reveal-all main > section, .reveal-all main > .cta-band { opacity: 1; transform: none; }
+  .reveal-on main > section.is-visible > .container,
+  .reveal-all main > section > .container { opacity: 1; transform: none; }
 }
 
 /* Service-area dispatch map (src/components/DispatchMap.astro) */

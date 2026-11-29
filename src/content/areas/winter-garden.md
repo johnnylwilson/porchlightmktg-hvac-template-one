@@ -43,8 +43,8 @@ needs:
   eyebrow: Local needs in Winter Garden
   heading: What Winter Garden homes typically need.
   image:
-    src: /images/area-new-home-framing.webp
-    alt: Timber-framed house under construction in a new subdivision
+    src: /images/area-new-home-street.webp
+    alt: Street of newer two-story homes with palm trees under a blue sky
     width: 1200
     height: 800
   items:

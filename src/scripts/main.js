@@ -7,7 +7,7 @@
 
   /* Scroll fade-in ---------------------------------------------------------- */
   window.__revealReady = true;
-  const revealTargets = document.querySelectorAll("main > section, main > .cta-band");
+  const revealTargets = document.querySelectorAll("main > section");
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

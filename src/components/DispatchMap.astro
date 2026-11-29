@@ -111,5 +111,5 @@ const otherLabels = others.map((p) => {
       <text x={W / 2} y={H - 35} text-anchor="middle">{focus ? `About ${miles} miles ${dir} of the ${office.city} office` : `Every visit is dispatched from our ${office.city} office`}</text>
     </g>
   </svg>
-  <figcaption>{focus ? `Approximate locations, straight-line distance. Every visit is dispatched from our ${office.city} office.` : 'Approximate locations of the cities with service-area pages.'}</figcaption>
+  {!focus && <figcaption>Approximate locations of the cities with service-area pages.</figcaption>}
 </figure>

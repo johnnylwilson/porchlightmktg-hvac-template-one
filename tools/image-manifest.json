@@ -291,16 +291,17 @@
       "notes": "viewed on the live preview"
     },
     {
-      "slot": "area-new-home-framing.webp",
+      "slot": "area-new-home-street.webp",
       "width": 1200,
       "height": 800,
-      "source": "pexels",
-      "id": 27938317,
-      "url": "https://www.pexels.com/photo/new-home-constructions-27938317/",
-      "photographer": "D Goug",
-      "alt": "Timber-framed house under construction in a new subdivision",
+      "source": "unsplash",
+      "id": "SBeSUc7X00o",
+      "url": "https://unsplash.com/photos/white-and-brown-house-near-green-trees-under-blue-sky-during-daytime-SBeSUc7X00o",
+      "photographer": "E Mens",
+      "alt": "Street of newer two-story homes with palm trees under a blue sky",
       "usedOn": "Winter Garden → local needs",
-      "notes": "viewed on the live preview"
+      "notes": "Unsplash License; viewed before use",
+      "cdn": "https://images.unsplash.com/photo-1627317973631-39e09a7f5456"
     },
     {
       "slot": "area-plant-nursery.webp",
@@ -315,16 +316,17 @@
       "notes": "viewed on the live preview"
     },
     {
-      "slot": "area-lake-shoreline.webp",
+      "slot": "area-lakeside-homes.webp",
       "width": 1200,
       "height": 800,
-      "source": "pexels",
-      "id": 17376052,
-      "url": "https://www.pexels.com/photo/17376052/",
-      "photographer": "Jeffrey Eisen",
-      "alt": "Calm lake edged with palms and dense green trees",
+      "source": "unsplash",
+      "id": "JTnSqEuIRHE",
+      "url": "https://unsplash.com/photos/a-body-of-water-with-buildings-along-it-JTnSqEuIRHE",
+      "photographer": "Casey Lovegrove",
+      "alt": "Homes and palm trees reflected in a calm lake at dusk",
       "usedOn": "Maitland → local needs",
-      "notes": "6000x4000 landscape; viewed before use"
+      "notes": "Unsplash License; viewed before use",
+      "cdn": "https://images.unsplash.com/photo-1668225106747-9364f00c1713"
     },
     {
       "slot": "installation-florida-home.webp",
