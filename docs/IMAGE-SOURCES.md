@@ -5,7 +5,8 @@ Every stock photo used by the template, with its Pexels source. The machine-read
 
 **Sources and licenses** (all free for commercial use, no attribution required; credit is still recorded here):
 - **Pexels** ([license](https://www.pexels.com/license/)): don't sell unaltered copies or imply people shown endorse the business.
-- **Unsplash** ([license](https://unsplash.com/license)): free photos only, never Unsplash+ (marked "Unsplash+" on the site);
+- **Unsplash** ([license](https://unsplash.com/license)): record the photo's `cdn` address (its page's og:image,
+  e.g. `https://images.unsplash.com/photo-…`) in the manifest, since unsplash.com blocks scripted downloads. Free photos only, never Unsplash+ (marked "Unsplash+" on the site);
   don't compile photos to build a competing service.
 - **Pixabay** ([license summary](https://pixabay.com/service/license/)): no commercial use of photos showing recognisable
   trademarks, logos or brands.

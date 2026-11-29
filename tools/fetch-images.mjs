@@ -4,7 +4,8 @@
  * slot's size (subject-aware crop), compressed to at most MAX_BYTES (100 KB).
  *
  * Supported sources (manifest `source` field): "pexels", "unsplash", "pixabay". Each entry also has `id`
- * (the photo's ID on that site) and `url` (its photo page). All three licenses allow free commercial use without
+ * (the photo's ID on that site) and `url` (its photo page). Unsplash entries also need `cdn`: the photo's
+ * images.unsplash.com address (the og:image of its page, without the query string). All three licenses allow free commercial use without
  * attribution, but never use a photo showing a brand logo or name (docs/IMAGE-SOURCES.md).
  *
  *   npm run images              Manual run: replaces every slot, fails loudly on errors.
@@ -21,7 +22,7 @@
  *
  * Download routes, per source, in order:
  *   pexels:   API (PEXELS_API_KEY) → CDN pattern images.pexels.com/photos/<id>/… → photo page og:image
- *   unsplash: API (UNSPLASH_ACCESS_KEY) → unsplash.com/photos/<id>/download → photo page og:image
+ *   unsplash: `cdn` address → API (UNSPLASH_ACCESS_KEY) → unsplash.com/photos/<id>/download → page og:image
  *   pixabay:  API (PIXABAY_API_KEY, recommended: full-size image) → photo page og:image (smaller preview)
  *
  * Set SKIP_IMAGE_FETCH=1 to skip entirely (e.g. once real photos are committed).
@@ -102,6 +103,8 @@ const routes = {
     async () => ({ buf: await ogImage(img.url), via: 'Pexels page og:image' }),
   ],
   unsplash: (img) => [
+    // Public CDN address recorded in the manifest (unsplash.com itself returns 401 to scripts without an API key).
+    img.cdn && (async () => ({ buf: await bytes(`${img.cdn}?w=2400&fm=jpg&q=85`), via: 'Unsplash CDN' })),
     keys.unsplash && (async () => {
       const auth = { Authorization: `Client-ID ${keys.unsplash}` };
       const data = await (await get(`https://api.unsplash.com/photos/${img.id}`, auth)).json();

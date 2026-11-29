@@ -227,7 +227,8 @@
       "photographer": "FilterGrade",
       "alt": "Sunny residential street lined with tile-roof homes and palm trees",
       "usedOn": "AC Maintenance → local conditions",
-      "notes": "Unsplash License; viewed before use"
+      "notes": "Unsplash License; viewed before use",
+      "cdn": "https://images.unsplash.com/photo-1555636222-cae831e670b3"
     },
     {
       "slot": "ductless-wall-unit-home.webp",
