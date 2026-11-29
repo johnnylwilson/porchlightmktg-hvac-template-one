@@ -86,6 +86,17 @@ const words = (s) => s.toLowerCase().replace(/[^a-z0-9'’ ]+/g, ' ').split(/\s+
 async function main() {
   try { await fs.access(distDir); } catch { console.error(`[duplicates] ${distDir} not found — run astro build first.`); process.exit(1); }
   const files = await htmlFiles(distDir);
+  // Unfilled copy tokens ({city}, {region}, {company}, {{service:…}}) mean a template forgot to fill a field.
+  const tokenHits = [];
+  for (const file of files) {
+    const html = await fs.readFile(file, 'utf8');
+    const m = html.match(/\{(?:city|region|company)\}|\{\{(?:service|post):/);
+    if (m) tokenHits.push(`${path.relative(distDir, file)}: "${m[0]}"`);
+  }
+  if (tokenHits.length) {
+    console.error(`[duplicates] ✗ Unfilled copy tokens:\n  ${tokenHits.join('\n  ')}`);
+    if (process.env.ALLOW_DUPLICATE_CONTENT !== '1') process.exitCode = 1;
+  }
   const shingles = new Map(); // shingle -> Map(page -> chunk)
   for (const file of files) {
     const page = '/' + path.relative(distDir, file).replace(/index\.html$/, '').replace(/\\/g, '/');
@@ -108,6 +119,7 @@ async function main() {
     groups.get(id).phrases.push(key);
   }
   if (!groups.size) {
+    if (tokenHits.length) return;
     console.log(`[duplicates] ✓ No duplicate copy across ${files.length} pages (${SHINGLE}-word check).`);
     return;
   }

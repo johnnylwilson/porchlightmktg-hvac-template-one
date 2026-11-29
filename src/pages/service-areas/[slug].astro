@@ -49,7 +49,7 @@ const title = f(d.seoTitle ?? `HVAC Service in ${d.city}, ${d.region} | {company
 const description = f(d.metaDescription ?? d.heroLead);
 // Overview body and local-needs text may link to service pages ({{service:slug|text}}).
 const overviewBody = await resolveLinks(f(d.overview.body));
-const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: i.title, html: await resolveLinks(f(i.text)) })));
+const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: f(i.title), html: await resolveLinks(f(i.text)) })));
 ---
 <BaseLayout title={title} description={description} current="areas">
   <section class="page-hero" aria-labelledby="page-title">
@@ -101,13 +101,13 @@ const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: i.
     </div>
   </section>
 
-  <EditorialList eyebrow={d.why.eyebrow} heading={d.why.heading} items={d.why.items.map((i) => ({ title: i.title, text: f(i.text) }))} light />
+  <EditorialList eyebrow={d.why.eyebrow} heading={d.why.heading} items={d.why.items.map((i) => ({ title: f(i.title), text: f(i.text) }))} light />
 
-  <Steps eyebrow={d.process.eyebrow} heading={d.process.heading} steps={d.process.steps.map((s) => ({ title: s.title, text: f(s.text) }))} />
+  <Steps eyebrow={d.process.eyebrow} heading={d.process.heading} steps={d.process.steps.map((s) => ({ title: f(s.title), text: f(s.text) }))} />
 
   <ReviewsSection heading={d.reviewsHeading ?? `Reviews from customers near ${d.city}.`} placement={`area:${area.id}`} cta={false} />
 
-  <CtaBand heading={d.cta.heading} text={d.cta.text} />
+  <CtaBand heading={f(d.cta.heading)} text={f(d.cta.text)} />
 
   <GbpSection offices={[office]} />
 
