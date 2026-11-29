@@ -87,10 +87,12 @@ None.
 
 ### Not stock photos (kept as-is)
 
+Service-area maps are drawn in code from city coordinates (`src/components/DispatchMap.astro`), not stored as images.
+
+
 | Local file | Why |
 |---|---|
 | `og-placeholder.jpg` | Generated social-share card. Replace per client with a branded image. |
-| `service-area-map.svg` | Original illustration. |
 
 ## Selection notes
 

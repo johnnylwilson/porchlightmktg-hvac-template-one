@@ -15,7 +15,8 @@ import ServiceAreaList from '../components/ServiceAreaList.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import CtaBand from '../components/CtaBand.astro';
 import GbpSection from '../components/GbpSection.astro';
-import { site } from '../config/site';
+import DispatchMap from '../components/DispatchMap.astro';
+import { site, primaryOffice } from '../config/site';
 import { industry } from '../config/industry';
 import { getAreas, getServices } from '../lib/content';
 import { homeGraph } from '../lib/schema';
@@ -29,6 +30,7 @@ const services = await getServices();
 const estimateService = services.find((s) => s.id === home.estimateHelper.service);
 const estimateHref = estimateService ? serviceHref(estimateService) : contactHref(home.estimateHelper.service);
 const areas = await getAreas();
+const mapCities = areas.filter((a) => a.data.page && a.data.lat !== undefined && a.data.lng !== undefined).map((a) => ({ name: a.data.city, lat: a.data.lat!, lng: a.data.lng! }));
 for (const a of areas) {
   if (!site.offices.some((o) => o.slug === a.data.office)) throw new Error(`Area "${a.id}" has office "${a.data.office}", which is not in site.ts offices.`);
 }
@@ -110,9 +112,7 @@ const description = `${industry.category} repair, installation, maintenance and 
         <ServiceAreaList />
         <CtaPair class="cta-last__cta" />
       </div>
-      <figure class="area__map">
-        <img src={home.area.mapImage.src} alt={home.area.mapImage.alt} width={home.area.mapImage.width} height={home.area.mapImage.height} loading="lazy" />
-      </figure>
+      <DispatchMap office={primaryOffice} others={mapCities} />
     </div>
   </section>
 

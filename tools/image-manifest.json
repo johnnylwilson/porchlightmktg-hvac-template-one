@@ -392,10 +392,6 @@
     {
       "slot": "og-placeholder.jpg",
       "reason": "Generated social card; replace per client with a branded image."
-    },
-    {
-      "slot": "service-area-map.svg",
-      "reason": "Original illustration, not a photo."
     }
   ]
 }

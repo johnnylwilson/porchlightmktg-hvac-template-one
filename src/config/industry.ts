@@ -70,7 +70,6 @@ export const industry = {
       eyebrow: 'Service area',
       heading: `Serving ${city} and nearby communities`,
       lead: `Technicians are dispatched from our ${city} office and cover the surrounding cities below. If you're near the edge of the map, call and we'll tell you honestly whether we can reach you.`,
-      mapImage: { src: '/images/service-area-map.svg', alt: `Simplified, not-to-scale graphic of Central Florida showing the ${city} office and surrounding cities served`, width: 600, height: 520 },
     },
     faq: {
       eyebrow: 'FAQ',
