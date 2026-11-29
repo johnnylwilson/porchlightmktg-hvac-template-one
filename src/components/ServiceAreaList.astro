@@ -1,5 +1,5 @@
 ---
-/** Service-area cities. Each city with a page links to it; there is never a blanket areas page. */
+/** Service-area cities that have a finished page, each linking to it. Listed-only cities are not shown. */
 import { getAreas } from '../lib/content';
 import { areaHref } from '../lib/urls';
 
@@ -9,12 +9,8 @@ interface Props {
 }
 
 const { office } = Astro.props;
-const areas = (await getAreas()).filter((a) => !office || a.data.office === office);
+const areas = (await getAreas()).filter((a) => a.data.page && (!office || a.data.office === office));
 ---
 <ul class="city-list" data-boilerplate>
-  {areas.map((a) => {
-    const href = areaHref(a);
-    // Cities with a page link to it; listed-only cities are plain text (no "coming soon" labels).
-    return href ? <li><a href={href}>{a.data.city}</a><small>Service area</small></li> : <li>{a.data.city}</li>;
-  })}
+  {areas.map((a) => <li><a href={areaHref(a)!}>{a.data.city}</a><small>Service area</small></li>)}
 </ul>

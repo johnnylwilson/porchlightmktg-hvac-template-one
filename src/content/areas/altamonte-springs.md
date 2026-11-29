@@ -6,6 +6,9 @@ region: FL
 order: 3
 page: true
 office: orlando
+# Approximate city-center coordinates (decimal degrees), used for the dispatch map graphic.
+lat: 28.6611
+lng: -81.3656
 
 seoTitle: "HVAC Service in Altamonte Springs, FL | AC Repair for Condos & Homes | {company}"
 metaDescription: "AC repair and maintenance for Altamonte Springs condos, townhomes, houses and offices, with technicians sent from our {city} office."
@@ -27,12 +30,6 @@ overview:
     association needs notice before work starts. For detached homes we look at the usual suspects, such as aging
     outdoor units, dirty coils and drain lines, and suggest {{service:ac-maintenance|seasonal maintenance}} when a
     system has gone a while without care.
-  listHeading: How we cover Altamonte Springs
-  list:
-    - "Calls dispatched from our {city} office, usually reached by I-4 and SR 436"
-    - Condo and HOA access rules noted when you book
-    - Rates identical to the rest of the area we serve
-    - A text alert sent when your technician is on the way
 
 servicesHeading: HVAC services available in Altamonte Springs
 serviceBlurbs:

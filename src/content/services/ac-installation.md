@@ -9,7 +9,7 @@ navDescription: Replacement systems and estimates
 blockDescription: Properly sized replacement systems with clear, written options.
 blockImage:
   src: /images/ac-installation-new-system.webp
-  alt: Technician working on an outdoor air conditioning unit mounted on a building wall
+  alt: Outdoor air conditioning unit mounted on brackets against white siding
   width: 1200
   height: 800
 
@@ -22,7 +22,7 @@ heroLead: >-
   side by side, and plan the install day so you know exactly what will happen and when.
 heroImage:
   src: /images/ac-installation-new-system.webp
-  alt: Installer fitting a wall-mounted outdoor condensing unit
+  alt: New outdoor condenser on a wall bracket beside a home with lap siding
   width: 1200
   height: 800
 ctaLabel: Request an Installation Estimate
@@ -179,8 +179,8 @@ local:
   eyebrow: Installing for Central Florida
   heading: What a new system has to handle here.
   image:
-    src: /images/installation-outdoor-unit-garden.webp
-    alt: Outdoor heat pump unit installed beside a home in a planted garden
+    src: /images/installation-florida-home.webp
+    alt: Single-story white home with a dark tile roof and tall palm trees
     width: 1600
     height: 900
   items:

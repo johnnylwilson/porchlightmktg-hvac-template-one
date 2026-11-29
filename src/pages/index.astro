@@ -33,10 +33,10 @@ for (const a of areas) {
   if (!site.offices.some((o) => o.slug === a.data.office)) throw new Error(`Area "${a.id}" has office "${a.data.office}", which is not in site.ts offices.`);
 }
 const schema = homeGraph(Astro.site!, {
-  // One business node per office, each listing its own city plus the service-area cities assigned to it.
+  // One business node per office: its own city plus the service-area cities with pages (visible on the site).
   offices: site.offices.map((office) => ({
     office,
-    areaServed: [`${office.city}, ${office.region}`, ...areas.filter((a) => a.data.office === office.slug).map((a) => `${a.data.city}, ${a.data.region}`)],
+    areaServed: [`${office.city}, ${office.region}`, ...areas.filter((a) => a.data.page && a.data.office === office.slug).map((a) => `${a.data.city}, ${a.data.region}`)],
   })),
   servicesOffered: services.map((s) => s.data.name),
   servicePages: services.filter((s) => s.data.page).map((s) => ({ name: s.data.name, url: new URL(serviceHref(s), Astro.site).href })),

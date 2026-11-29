@@ -6,6 +6,9 @@ region: FL
 order: 5
 page: true
 office: orlando
+# Approximate city-center coordinates (decimal degrees), used for the dispatch map graphic.
+lat: 28.5653
+lng: -81.5862
 
 seoTitle: "HVAC Service in Winter Garden, FL | New-Build & Historic Home AC | {company}"
 metaDescription: "AC service for Winter Garden's new-build neighborhoods and historic downtown homes, with technicians traveling from our {city} office."
@@ -27,12 +30,6 @@ overview:
     that haven't been changed since move-in. In older homes near downtown, ductwork may have been added decades
     after the house was built, squeezed into crawl spaces or attics where it was never planned. Both deserve a
     careful look, and a first {{service:ac-maintenance|maintenance visit}} is usually the best place to start.
-  listHeading: Serving Winter Garden
-  list:
-    - "Every call dispatched from {city}, usually by SR 408 or SR 50"
-    - First visits for new homeowners who want a baseline check
-    - The same pricing as all of our service area
-    - Arrival updates sent by text so you're not waiting around
 
 servicesHeading: HVAC services for Winter Garden
 serviceBlurbs:

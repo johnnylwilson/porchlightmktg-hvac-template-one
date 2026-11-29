@@ -147,6 +147,10 @@ Page-bottom order: `… → Final CTA → [Service blog strip] → GBP section �
 
 ## 11. Service-area pages (city with no office)
 
+**Only cities with a finished page are shown** (Areas menu, service-area lists and schema `areaServed`). Listed-only
+city files (`page: false`) stay in `src/content/areas/` as stubs but appear nowhere until their page is written.
+The overview section pairs the copy with a dispatch map drawn from the city's `lat`/`lng` (no "how we serve" list).
+
 **An office city is never a service area.** It's covered by its Contact/location page, so a service-area entry for it
 (page or list-only) would compete with that page. The build fails if `src/content/areas/` contains an office city; when
 a client opens an office in a city that was a service area, delete that area file.
@@ -241,3 +245,10 @@ Built in `src/lib/schema.ts` from the values in `src/config/site.ts`, serialized
 - **Formats are enforced at build time:** E.164 phone, two-letter country code, numeric coordinates, 24-hour `HH:MM` hours, absolute HTTPS profile URLs. A bad value fails the build with a message pointing to `site.ts`.
 - **Stable IDs:** every `@id` is built from the homepage canonical URL (`SITE_URL`), so `#org` and `#localbusiness` are identical on every page.
 - **sameAs:** the Organization lists the company profiles plus every office's GBP URL. Each office node lists the company profiles plus its own GBP URL, so with one office the two lists are identical.
+
+## 19. Review round 6
+
+- **CTA bands** sit close to the section above (small top padding); the band's colored box provides the separation.
+- **Page fade-in:** `main` fades in over 0.4s on load, skipped when the visitor prefers reduced motion.
+- **Blog:** every service has at least one real post. Placeholder cards are off (`src/data/placeholder-posts.json` is empty).
+- **Images:** every photo is viewed before use (docs/IMAGE-SOURCES.md).

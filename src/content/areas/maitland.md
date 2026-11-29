@@ -6,6 +6,9 @@ region: FL
 order: 2
 page: true
 office: orlando
+# Approximate city-center coordinates (decimal degrees), used for the dispatch map graphic.
+lat: 28.6278
+lng: -81.3631
 
 seoTitle: "AC Repair & HVAC Service in Maitland, FL | {company}"
 metaDescription: "Heating and cooling help for Maitland houses and offices near the lakes, sent from our {city} office just down I-4."
@@ -27,12 +30,6 @@ overview:
     piece, so we check that the indoor and outdoor equipment still match before recommending anything. Newer infill
     homes and townhomes tend to have tighter construction, where {{service:indoor-air-quality|humidity control and
     fresh air}} deserve as much attention as cooling capacity.
-  listHeading: Serving Maitland from {city}
-  list:
-    - "Technicians head out from our {city} office, normally by way of I-4 or US-17/92"
-    - Homes, townhomes and small office suites all on the same schedule
-    - Pricing matches what customers pay elsewhere in our service area
-    - Arrival windows confirmed by call or text before the technician leaves
 
 servicesHeading: Heating and cooling services for Maitland
 serviceBlurbs:
@@ -47,8 +44,8 @@ needs:
   eyebrow: What Maitland homes need
   heading: HVAC issues we often find in Maitland.
   image:
-    src: /images/area-lake-dock.webp
-    alt: Wooden dock extending over a calm lake at sunrise
+    src: /images/area-lake-shoreline.webp
+    alt: Calm lake edged with palms and dense green trees
     width: 1200
     height: 800
   items:

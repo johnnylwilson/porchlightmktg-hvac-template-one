@@ -113,7 +113,7 @@ export const industry = {
     howWeWork: {
       eyebrow: 'How we work',
       heading: 'Small habits that add up to fewer callbacks.',
-      image: { src: '/images/about-technician-testing-unit.webp', alt: 'Technician testing an air conditioning unit with a multimeter outdoors', width: 1000, height: 1200 },
+      image: { src: '/images/about-technician-testing-unit.webp', alt: 'Worker in a hard hat kneeling to inspect a floor air vent', width: 1000, height: 1200 },
       items: [
         { strong: 'One technician owns your job', text: 'from diagnosis to final test, so nothing gets lost in a hand-off.' },
         { strong: 'Parts are restocked every evening', text: "so tomorrow's repairs aren't waiting on a supply-house run." },

@@ -18,6 +18,7 @@ import ReviewsSection from '../../components/ReviewsSection.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import GbpSection from '../../components/GbpSection.astro';
 import Directions from '../../components/Directions.astro';
+import DispatchMap from '../../components/DispatchMap.astro';
 import { getAreas, getOffice } from '../../lib/content';
 import { fill } from '../../lib/text';
 import { resolveLinks } from '../../lib/links';
@@ -37,6 +38,11 @@ if (!d.h1 || !d.heroLead || !d.overview || !d.needs || !d.why || !d.process || !
   throw new Error(`Area "${area.id}" has page: true but is missing page content fields.`);
 }
 const office = getOffice(d.office);
+if (d.lat === undefined || d.lng === undefined) throw new Error(`Area "${area.id}" needs lat/lng for its dispatch map.`);
+// Other cities with pages, drawn faintly on the dispatch map for context.
+const mapOthers = (await getAreas())
+  .filter((a) => a.data.page && a.id !== area.id && a.data.lat !== undefined && a.data.lng !== undefined)
+  .map((a) => ({ name: a.data.city, lat: a.data.lat!, lng: a.data.lng! }));
 const f = (t: string) => fill(t, { city: office.city, region: office.region });
 
 const title = f(d.seoTitle ?? `HVAC Service in ${d.city}, ${d.region} | {company}`);
@@ -67,10 +73,7 @@ const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: i.
         <p class="lead">{f(d.overview.lead)}</p>
         <p set:html={overviewBody} />
       </div>
-      <div>
-        <h3 class="h-sub" style="font-size:1.25rem;margin-bottom:1rem">{d.overview.listHeading}</h3>
-        <ul class="check-list">{d.overview.list.map((i) => <li>{f(i)}</li>)}</ul>
-      </div>
+      <DispatchMap office={office} city={{ name: d.city, lat: d.lat!, lng: d.lng! }} others={mapOthers} />
     </div>
   </section>
 

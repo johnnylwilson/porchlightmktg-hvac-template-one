@@ -26,7 +26,7 @@ import { serviceH1 } from '../../lib/headings';
 import { fill } from '../../lib/text';
 import { resolveLinks } from '../../lib/links';
 import type { CardItem } from '../../lib/types';
-import placeholderPosts from '../../data/placeholder-posts.json';
+import { placeholderPosts } from '../../lib/placeholders';
 
 export const getStaticPaths = (async () => {
   const services = await getServices();
@@ -46,7 +46,7 @@ if (!d.trust || !d.heroLead || !d.process || !d.signs || !d.included || !d.compa
 const h1 = serviceH1(d.name);
 const title = fill(d.seoTitle ?? `${d.name} in {city}, {region} | {company}`);
 const description = fill(d.metaDescription ?? d.heroLead);
-const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((a) => `${a.data.city}, ${a.data.region}`)];
+const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).filter((a) => a.data.page).map((a) => `${a.data.city}, ${a.data.region}`)];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Page-specific Service node (+ the shared business node). Description = the visible hero lead.
 const schema = servicePageGraph(Astro.site!, { name: `${d.name} in ${h1.location}`, serviceType: d.schemaServiceType ?? d.name, description: d.heroLead, url: canonical, areaServed: cities });

@@ -1134,3 +1134,37 @@ p + p { margin-top: var(--space-4); }
   .compare tbody tr td:not(:last-child) { border-bottom: 1px solid var(--color-line); }
   .compare td::before { content: attr(data-label); display: block; font-weight: 600; color: var(--color-charcoal); margin-bottom: var(--space-1); }
 }
+
+/* ==========================================================================
+   Review round 6
+   ========================================================================== */
+
+/* CTA bands: the section above already supplies bottom padding, so the band only needs a little top space. */
+* + .cta-band { padding-top: clamp(0.5rem, 0.25rem + 1vw, 1.25rem); }
+
+/* Quick fade-in when a page loads (skipped for people who prefer reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  main { animation: page-fade-in 0.4s ease-out both; }
+}
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Service-area dispatch map (src/components/DispatchMap.astro) */
+.dispatch-map { margin: 0; align-self: center; }
+.dispatch-map svg { display: block; width: 100%; height: auto; }
+.dispatch-map__bg { fill: var(--color-surface); }
+.dispatch-map__dot { fill: rgba(11, 47, 78, 0.12); }
+.dispatch-map text { font-family: var(--font-body); }
+.dispatch-map__other circle { fill: #9AA7B2; }
+.dispatch-map__other text { font-size: 13px; fill: var(--color-muted); }
+.dispatch-map__route { stroke: var(--color-blue-700); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
+.dispatch-map__office circle { fill: var(--color-navy-900); }
+.dispatch-map__office .dispatch-map__office-core { fill: var(--color-accent); }
+.dispatch-map__office text { font-size: 14px; font-weight: 600; fill: var(--color-charcoal); }
+.dispatch-map__city circle { fill: var(--color-accent); stroke: var(--color-navy-900); stroke-width: 3; }
+.dispatch-map__city .dispatch-map__halo { fill: var(--color-accent); stroke: none; opacity: 0.35; }
+.dispatch-map__city-name { font-family: var(--font-heading) !important; font-size: 21px; font-weight: 700; fill: var(--color-navy-900); }
+.dispatch-map__city-meta { font-size: 13px; fill: var(--color-charcoal); }
+.dispatch-map figcaption { margin-top: var(--space-3); font-size: var(--fs-300); color: var(--color-muted); }

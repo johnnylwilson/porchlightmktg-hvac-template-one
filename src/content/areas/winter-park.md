@@ -6,6 +6,9 @@ region: FL
 order: 1
 page: true
 office: orlando
+# Approximate city-center coordinates (decimal degrees), used for the dispatch map graphic.
+lat: 28.5999
+lng: -81.3392
 
 seoTitle: "HVAC Service in Winter Park, FL | AC Repair & Maintenance | {company}"
 metaDescription: "AC repair, maintenance and installation for Winter Park homes, dispatched from our nearby {city} office."
@@ -26,12 +29,6 @@ overview:
     to over the years. That often means mismatched ductwork, undersized returns or an air handler squeezed into a
     hallway closet. We account for that when diagnosing comfort problems — a warm back bedroom isn't always an
     equipment issue.
-  listHeading: How we serve Winter Park
-  list:
-    - "Served by our {city} team, a short drive down US-17/92"
-    - Scheduling handled by the same local team that dispatches your technician
-    - The same pricing structure as the rest of our service area
-    - Visits scheduled around HOA and building access rules
 
 servicesHeading: HVAC services in Winter Park
 serviceBlurbs:

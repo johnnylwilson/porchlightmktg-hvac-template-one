@@ -15,7 +15,7 @@ import { getPosts, getPostsForService } from '../../lib/content';
 import { postHref, serviceHref } from '../../lib/urls';
 import { blogPostingNode } from '../../lib/schema';
 import type { CardItem } from '../../lib/types';
-import placeholderPosts from '../../data/placeholder-posts.json';
+import { placeholderPosts } from '../../lib/placeholders';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();

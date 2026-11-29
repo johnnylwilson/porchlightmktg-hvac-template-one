@@ -49,12 +49,12 @@
       "slot": "ac-installation-new-system.webp",
       "width": 1200,
       "height": 800,
-      "pexelsId": 7347538,
-      "pexelsUrl": "https://www.pexels.com/photo/man-in-gray-t-shirt-fixing-the-aircon-7347538/",
-      "photographer": "Richard Low Hong",
-      "source": "8256x5504 landscape",
-      "alt": "Technician working on an outdoor air conditioning unit mounted on a building wall",
-      "usedOn": "Service blocks → AC Installation"
+      "pexelsId": 41253532,
+      "pexelsUrl": "https://www.pexels.com/photo/41253532/",
+      "photographer": "Erik Mclean",
+      "source": "6000x4000 landscape; viewed before use",
+      "alt": "Outdoor air conditioning unit mounted on brackets against white siding",
+      "usedOn": "Service blocks → AC Installation; AC Installation → hero"
     },
     {
       "slot": "condenser-coil-cleaning.webp",
@@ -93,11 +93,11 @@
       "slot": "about-technician-testing-unit.webp",
       "width": 1000,
       "height": 1200,
-      "pexelsId": 5463585,
-      "pexelsUrl": "https://www.pexels.com/photo/a-person-with-a-hat-sitting-on-the-floor-holding-a-unit-switch-5463585/",
-      "photographer": "José Andrés Pacheco Cortes",
-      "source": "4000x6000 portrait",
-      "alt": "Technician testing an air conditioning unit with a multimeter outdoors",
+      "pexelsId": 8293646,
+      "pexelsUrl": "https://www.pexels.com/photo/8293646/",
+      "photographer": "RDNE Stock project",
+      "source": "4500x3000 landscape; viewed before use",
+      "alt": "Worker in a hard hat kneeling to inspect a floor air vent",
       "usedOn": "About → How we work"
     },
     {
@@ -156,17 +156,6 @@
       "usedOn": "Blog post (AC blowing warm air) → in-content image"
     },
     {
-      "slot": "blog-ac-tune-up.webp",
-      "width": 1200,
-      "height": 800,
-      "pexelsId": 5463576,
-      "pexelsUrl": "https://www.pexels.com/photo/man-taping-a-hose-5463576/",
-      "photographer": "José Andrés Pacheco Cortes",
-      "source": "4000x6000 portrait — check crop",
-      "alt": "Technician working on the hose connections of an outdoor air conditioning unit",
-      "usedOn": "Placeholder blog post card — \"What a professional AC tune-up actually includes\" (demo only)"
-    },
-    {
       "slot": "blog-filter-schedule.webp",
       "width": 1200,
       "height": 800,
@@ -175,18 +164,7 @@
       "photographer": "Jakub Zerdzicki",
       "source": "2998x2000 landscape",
       "alt": "Hand using a remote to control an indoor air conditioner",
-      "usedOn": "Placeholder blog post card — \"How often should you change your AC filter in Florida?\" (demo only)"
-    },
-    {
-      "slot": "blog-ac-sounds.webp",
-      "width": 1200,
-      "height": 800,
-      "pexelsId": 5463582,
-      "pexelsUrl": "https://www.pexels.com/photo/technician-fixing-an-aircon-5463582/",
-      "photographer": "José Andrés Pacheco Cortes",
-      "source": "4000x6000 portrait — check crop",
-      "alt": "Close-up of a technician working on an air conditioning unit with tools",
-      "usedOn": "Placeholder blog post card — \"Five sounds your air conditioner shouldn't make\" (demo only)"
+      "usedOn": "Blog post \"Why your house feels humid even with the AC running\" → featured"
     },
     {
       "slot": "blog-mini-split-bonus-room.webp",
@@ -197,7 +175,7 @@
       "photographer": "Geri Tech",
       "source": "size not listed (landscape)",
       "alt": "Close-up of an air conditioner control panel showing the temperature",
-      "usedOn": "Placeholder blog post card — \"Is a mini-split the right fix for a hot bonus room?\" (demo only)"
+      "usedOn": "Blog post \"Is a mini-split the right fix for a hot bonus room?\" → featured"
     },
     {
       "slot": "blog-rooftop-units.webp",
@@ -208,18 +186,7 @@
       "photographer": "Joaquin Carfagna",
       "source": "6240x4160 landscape",
       "alt": "Aerial view of an air conditioning unit with fans on a commercial rooftop",
-      "usedOn": "Placeholder blog post card — \"Rooftop unit upkeep for small offices\" (demo only)"
-    },
-    {
-      "slot": "blog-before-you-call.webp",
-      "width": 1200,
-      "height": 800,
-      "pexelsId": 34558052,
-      "pexelsUrl": "https://www.pexels.com/photo/man-adjusting-thermostat-in-modern-home-interior-34558052/",
-      "photographer": "HONG SON",
-      "source": "4393x6590 portrait — check crop",
-      "alt": "Man adjusting a wall thermostat at home",
-      "usedOn": "Placeholder blog post card — \"What to check before you call for AC repair\" (demo only)"
+      "usedOn": "Blog post \"Rooftop unit upkeep for small offices\" → featured"
     },
     {
       "slot": "indoor-air-quality-monitor.webp",
@@ -233,24 +200,13 @@
       "usedOn": "Service blocks → Indoor Air Quality; Indoor Air Quality → hero"
     },
     {
-      "slot": "installation-outdoor-unit-garden.webp",
-      "width": 1600,
-      "height": 900,
-      "pexelsId": 38067300,
-      "pexelsUrl": "https://www.pexels.com/photo/modern-heat-pump-in-residential-setting-38067300/",
-      "photographer": "(see Pexels page)",
-      "source": "chosen from Pexels search description; review on preview",
-      "alt": "Outdoor heat pump unit installed beside a home in a planted garden",
-      "usedOn": "AC Installation → local conditions"
-    },
-    {
       "slot": "maintenance-suburban-street.webp",
       "width": 1600,
       "height": 900,
       "pexelsId": 9305070,
       "pexelsUrl": "https://www.pexels.com/photo/houses-in-a-residential-area-9305070/",
-      "photographer": "(see Pexels page)",
-      "source": "chosen from Pexels search description; review on preview",
+      "photographer": "Stephen Andrews",
+      "source": "viewed on the live preview",
       "alt": "Quiet suburban street lined with houses and trees under a clear sky",
       "usedOn": "AC Maintenance → local conditions"
     },
@@ -282,21 +238,10 @@
       "height": 900,
       "pexelsId": 2539462,
       "pexelsUrl": "https://www.pexels.com/photo/aerial-photography-of-brown-concrete-building-2539462/",
-      "photographer": "(see Pexels page)",
-      "source": "chosen from Pexels search description; review on preview",
+      "photographer": "Sergei A",
+      "source": "viewed on the live preview",
       "alt": "Several air conditioning units on a flat city rooftop seen from above",
       "usedOn": "Commercial HVAC → local conditions"
-    },
-    {
-      "slot": "area-lake-dock.webp",
-      "width": 1200,
-      "height": 800,
-      "pexelsId": 34065353,
-      "pexelsUrl": "https://www.pexels.com/photo/peaceful-lakeside-dock-at-sunrise-with-calm-water-34065353/",
-      "photographer": "(see Pexels page)",
-      "source": "chosen from Pexels search description; review on preview",
-      "alt": "Wooden dock extending over a calm lake at sunrise",
-      "usedOn": "Maitland → local needs"
     },
     {
       "slot": "area-townhouses.webp",
@@ -315,8 +260,8 @@
       "height": 800,
       "pexelsId": 32270915,
       "pexelsUrl": "https://www.pexels.com/photo/aerial-view-of-residential-neighborhood-in-florida-32270915/",
-      "photographer": "(see Pexels page)",
-      "source": "chosen from Pexels search description; review on preview",
+      "photographer": "Chris The Island",
+      "source": "viewed on the live preview",
       "alt": "Aerial view of a tree-filled Florida residential neighborhood",
       "usedOn": "Oviedo → local needs"
     },
@@ -326,8 +271,8 @@
       "height": 800,
       "pexelsId": 27938317,
       "pexelsUrl": "https://www.pexels.com/photo/new-home-constructions-27938317/",
-      "photographer": "(see Pexels page)",
-      "source": "chosen from Pexels search description; review on preview",
+      "photographer": "D Goug",
+      "source": "viewed on the live preview",
       "alt": "Timber-framed house under construction in a new subdivision",
       "usedOn": "Winter Garden → local needs"
     },
@@ -337,10 +282,109 @@
       "height": 800,
       "pexelsId": 19851407,
       "pexelsUrl": "https://www.pexels.com/photo/aerial-view-of-a-plant-nursery-19851407/",
-      "photographer": "(see Pexels page)",
-      "source": "chosen from Pexels search description; review on preview",
+      "photographer": "Ahmet Kurt",
+      "source": "viewed on the live preview",
       "alt": "Aerial view of a plant nursery with greenhouses and growing fields",
       "usedOn": "Apopka → local needs"
+    },
+    {
+      "slot": "area-lake-shoreline.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 17376052,
+      "pexelsUrl": "https://www.pexels.com/photo/17376052/",
+      "photographer": "Jeffrey Eisen",
+      "source": "6000x4000 landscape; viewed before use",
+      "alt": "Calm lake edged with palms and dense green trees",
+      "usedOn": "Maitland → local needs"
+    },
+    {
+      "slot": "installation-florida-home.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 12558933,
+      "pexelsUrl": "https://www.pexels.com/photo/12558933/",
+      "photographer": "Christopher Moon",
+      "source": "3408x2252 landscape; viewed before use",
+      "alt": "Single-story white home with a dark tile roof and tall palm trees",
+      "usedOn": "AC Installation → Central Florida section"
+    },
+    {
+      "slot": "post-installation-wall-unit.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 39318564,
+      "pexelsUrl": "https://www.pexels.com/photo/39318564/",
+      "photographer": "Nevtuğ Yalçın",
+      "source": "viewed before use",
+      "alt": "Outdoor air conditioning unit mounted high on a white wall against a blue sky",
+      "usedOn": "AC installation post → featured"
+    },
+    {
+      "slot": "post-installation-living-room.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 7214171,
+      "pexelsUrl": "https://www.pexels.com/photo/7214171/",
+      "photographer": "Max Vakhtbovych",
+      "source": "viewed before use",
+      "alt": "Bright living room with a sectional sofa, built-in shelves and a wall-mounted air conditioner",
+      "usedOn": "AC installation post → in-content"
+    },
+    {
+      "slot": "post-maintenance-filter.webp",
+      "width": 1600,
+      "height": 900,
+      "pexelsId": 7541975,
+      "pexelsUrl": "https://www.pexels.com/photo/7541975/",
+      "photographer": "cottonbro studio",
+      "source": "viewed before use",
+      "alt": "Person holding a pleated air filter in both hands",
+      "usedOn": "AC maintenance post → featured"
+    },
+    {
+      "slot": "post-maintenance-controls.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 7859953,
+      "pexelsUrl": "https://www.pexels.com/photo/7859953/",
+      "photographer": "Heiko Ruth",
+      "source": "viewed before use",
+      "alt": "Gloved hands adjusting the controls on a piece of heating and cooling equipment",
+      "usedOn": "AC maintenance post → in-content"
+    },
+    {
+      "slot": "post-ductless-living-room.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 8082565,
+      "pexelsUrl": "https://www.pexels.com/photo/8082565/",
+      "photographer": "Max Vakhtbovych",
+      "source": "viewed before use",
+      "alt": "Living room with a sofa, curtains and a slim wall-mounted ductless unit near the ceiling",
+      "usedOn": "Ductless post → in-content"
+    },
+    {
+      "slot": "post-iaq-thermostat.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 7616651,
+      "pexelsUrl": "https://www.pexels.com/photo/7616651/",
+      "photographer": "Erik Mclean",
+      "source": "viewed before use",
+      "alt": "Modern digital thermostat mounted on a light wall",
+      "usedOn": "Indoor air quality post → in-content"
+    },
+    {
+      "slot": "post-commercial-office.webp",
+      "width": 1200,
+      "height": 800,
+      "pexelsId": 16370914,
+      "pexelsUrl": "https://www.pexels.com/photo/16370914/",
+      "photographer": "Eric Nixon",
+      "source": "viewed before use",
+      "alt": "Modern multi-story office building with brick and glass facade among trees",
+      "usedOn": "Commercial post → in-content"
     }
   ],
   "stillNeeded": [],

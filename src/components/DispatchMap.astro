@@ -1,0 +1,76 @@
+---
+/**
+ * Service-area "dispatch map": a small schematic drawn from real coordinates (no stock photo, no map tiles).
+ * Shows the dispatching office, the current city (highlighted, with straight-line distance and direction)
+ * and the other cities that have pages. Positions are projected from lat/lng, so the layout is to scale.
+ */
+import type { Office } from '../config/site';
+
+interface Place { name: string; lat: number; lng: number }
+interface Props {
+  office: Office;
+  /** The city this page is about. */
+  city: Place;
+  /** Other service-area cities with pages (drawn faintly for context). */
+  others: Place[];
+}
+
+const { office, city, others } = Astro.props;
+
+const W = 600, H = 400, PAD = 70;
+const all = [{ lat: office.lat, lng: office.lng }, city, ...others];
+const kx = Math.cos((office.lat * Math.PI) / 180); // shrink longitude to match latitude scale
+const xs = all.map((p) => p.lng * kx), ys = all.map((p) => p.lat);
+const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+const scale = Math.min((W - PAD * 2) / (maxX - minX || 1), (H - PAD * 2) / (maxY - minY || 1));
+const offX = (W - (maxX - minX) * scale) / 2, offY = (H - (maxY - minY) * scale) / 2;
+const proj = (p: { lat: number; lng: number }) => ({
+  x: Math.round(offX + (p.lng * kx - minX) * scale),
+  y: Math.round(H - (offY + (p.lat - minY) * scale)),
+});
+
+// Straight-line distance (haversine, miles) and compass direction from the office.
+const R = 3958.8, rad = (d: number) => (d * Math.PI) / 180;
+const dLat = rad(city.lat - office.lat), dLng = rad(city.lng - office.lng);
+const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(office.lat)) * Math.cos(rad(city.lat)) * Math.sin(dLng / 2) ** 2;
+const miles = Math.round(2 * R * Math.asin(Math.sqrt(a)));
+const bearing = (Math.atan2(Math.sin(dLng) * Math.cos(rad(city.lat)), Math.cos(rad(office.lat)) * Math.sin(rad(city.lat)) - Math.sin(rad(office.lat)) * Math.cos(rad(city.lat)) * Math.cos(dLng)) * 180) / Math.PI;
+const dirs = ['north', 'northeast', 'east', 'southeast', 'south', 'southwest', 'west', 'northwest'];
+const dir = dirs[Math.round(((bearing + 360) % 360) / 45) % 8];
+
+const o = proj(office), c = proj(city);
+const label = (p: { x: number }) => (p.x > W - 150 ? { anchor: 'end', dx: -14 } : { anchor: 'start', dx: 14 });
+const cl = label(c);
+---
+<figure class="dispatch-map" data-boilerplate>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`dm-title-${city.name.replace(/\W+/g, '')}`}>
+    <title id={`dm-title-${city.name.replace(/\W+/g, '')}`}>{`Map: ${city.name} is about ${miles} miles ${dir} of our ${office.city} office`}</title>
+    <defs>
+      <pattern id="dm-grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" class="dispatch-map__dot" /></pattern>
+    </defs>
+    <rect width={W} height={H} rx="18" class="dispatch-map__bg" />
+    <rect width={W} height={H} rx="18" fill="url(#dm-grid)" />
+    {others.map((p) => {
+      const q = proj(p), l = label(q);
+      return (
+        <g class="dispatch-map__other">
+          <circle cx={q.x} cy={q.y} r="5" />
+          <text x={q.x + l.dx * 0.7} y={q.y + 4} text-anchor={l.anchor}>{p.name}</text>
+        </g>
+      );
+    })}
+    <line x1={o.x} y1={o.y} x2={c.x} y2={c.y} class="dispatch-map__route" />
+    <g class="dispatch-map__office">
+      <circle cx={o.x} cy={o.y} r="11" />
+      <circle cx={o.x} cy={o.y} r="4" class="dispatch-map__office-core" />
+      <text x={o.x} y={o.y + 30} text-anchor="middle">{office.city} office</text>
+    </g>
+    <g class="dispatch-map__city">
+      <circle cx={c.x} cy={c.y} r="16" class="dispatch-map__halo" />
+      <circle cx={c.x} cy={c.y} r="9" />
+      <text x={c.x + cl.dx} y={c.y - 2} text-anchor={cl.anchor} class="dispatch-map__city-name">{city.name}</text>
+      <text x={c.x + cl.dx} y={c.y + 16} text-anchor={cl.anchor} class="dispatch-map__city-meta">{`≈ ${miles} mi ${dir} of ${office.city}`}</text>
+    </g>
+  </svg>
+  <figcaption>Approximate locations, straight-line distance. Every visit is dispatched from our {office.city} office.</figcaption>
+</figure>

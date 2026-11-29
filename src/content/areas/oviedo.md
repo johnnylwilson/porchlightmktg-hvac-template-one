@@ -6,6 +6,9 @@ region: FL
 order: 4
 page: true
 office: orlando
+# Approximate city-center coordinates (decimal degrees), used for the dispatch map graphic.
+lat: 28.67
+lng: -81.2081
 
 seoTitle: "Air Conditioning Service in Oviedo, FL | Two-Story Home Comfort | {company}"
 metaDescription: "AC repair, upstairs comfort fixes and system replacement for Oviedo family homes, with service sent out from our {city} office."
@@ -27,12 +30,6 @@ overview:
     attic and how the supply is balanced between floors. Many of the original systems in these neighborhoods are
     now reaching replacement age, so we also help families compare repair costs against an
     {{service:ac-installation|AC installation}} that might add zoning or a second system.
-  listHeading: Our Oviedo coverage
-  list:
-    - "Visits dispatched from the {city} office, typically via SR 417 or SR 426"
-    - Appointment notes for school runs and pets passed to the technician
-    - The same rate card as every other city on our list
-    - Written findings you can share with everyone in the household
 
 servicesHeading: What we offer Oviedo homeowners
 serviceBlurbs:

@@ -59,13 +59,16 @@ const areas = defineCollection({
     page: z.boolean().default(false),
     /** Slug of the nearest office in site.ts. */
     office: z.string(),
+    /** Approximate city-center coordinates; required for pages (dispatch map graphic). */
+    lat: z.number().optional(),
+    lng: z.number().optional(),
     // --- page content (unique per city — never copy between areas) ---
     seoTitle: z.string().optional(),
     metaDescription: z.string().optional(),
     h1: z.string().optional(),
     heroLead: z.string().optional(),
     formHeading: z.string().optional(),
-    overview: z.object({ eyebrow: z.string(), heading: z.string(), lead: z.string(), body: z.string(), listHeading: z.string(), list: z.array(z.string()) }).optional(),
+    overview: z.object({ eyebrow: z.string(), heading: z.string(), lead: z.string(), body: z.string() }).strict().optional(),
     servicesHeading: z.string().optional(),
     /** City-specific one-liners for each service block (unique copy; never reuse the homepage text). */
     serviceBlurbs: z.record(z.string(), z.string()).optional(),

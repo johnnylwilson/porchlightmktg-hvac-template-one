@@ -6,6 +6,9 @@ region: FL
 order: 6
 page: true
 office: orlando
+# Approximate city-center coordinates (decimal degrees), used for the dispatch map graphic.
+lat: 28.6934
+lng: -81.5322
 
 seoTitle: "AC & HVAC Service in Apopka, FL | Homes, Workshops & Larger Lots | {company}"
 metaDescription: "Air conditioning service for Apopka homes, workshops and properties on larger lots, sent from our {city} office along US-441."
@@ -27,12 +30,6 @@ overview:
     are common here too, and many owners want them cooled without tying them into the house system, which is
     where a {{service:ductless-systems|ductless mini-split}} shines. In the newer neighborhoods along SR 429, the
     focus is usually keeping relatively new equipment clean and correctly set up.
-  listHeading: Our Apopka service
-  list:
-    - "Technicians travel from {city}, generally up US-441 or SR 414"
-    - Houses, outbuildings and home workshops all covered
-    - Our standard pricing, with no surcharge for the drive
-    - A heads-up text before arrival, with gate or access notes passed along
 
 servicesHeading: Services we provide in Apopka
 serviceBlurbs:
