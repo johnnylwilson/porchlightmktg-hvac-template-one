@@ -76,7 +76,7 @@ page hero (service-block photos may repeat); every other photo appears on one pa
 | `post-installation-wall-unit.webp` | 1600×900 | [39318564](https://www.pexels.com/photo/39318564/) | Nevtuğ Yalçın | viewed before use | AC installation post → featured |
 | `post-installation-living-room.webp` | 1200×800 | [7214171](https://www.pexels.com/photo/7214171/) | Max Vakhtbovych | viewed before use | AC installation post → in-content |
 | `post-maintenance-filter.webp` | 1600×900 | [7541975](https://www.pexels.com/photo/7541975/) | cottonbro studio | viewed before use | AC maintenance post → featured |
-| `post-maintenance-controls.webp` | 1200×800 | [7859953](https://www.pexels.com/photo/7859953/) | Heiko Ruth | viewed before use | AC maintenance post → in-content |
+| `post-maintenance-backyard-unit.webp` | 1200×800 | [4119844](https://www.pexels.com/photo/4119844/) | Curtis Adams | 5000x3333 landscape; viewed before use | AC maintenance post → in-content |
 | `post-ductless-living-room.webp` | 1200×800 | [8082565](https://www.pexels.com/photo/8082565/) | Max Vakhtbovych | viewed before use | Ductless post → in-content |
 | `post-iaq-thermostat.webp` | 1200×800 | [7616651](https://www.pexels.com/photo/7616651/) | Erik Mclean | viewed before use | Indoor air quality post → in-content |
 | `post-commercial-office.webp` | 1200×800 | [16370914](https://www.pexels.com/photo/16370914/) | Eric Nixon | viewed before use | Commercial post → in-content |

@@ -40,8 +40,8 @@ Testing is what turns a tune-up into useful information. Expect your technician 
 4. **Temperature drop:** the difference between air going into the indoor coil and air coming out.
 
 <figure>
-  <img src="/images/post-maintenance-controls.webp" alt="Gloved hands adjusting the controls on a piece of heating and cooling equipment" width="1200" height="800" loading="lazy" decoding="async" />
-  <figcaption>Readings recorded this year become the baseline for spotting changes next year.</figcaption>
+  <img src="/images/post-maintenance-backyard-unit.webp" alt="Backyard of a two-story home with a central air conditioning condenser beside the wall" width="1200" height="800" loading="lazy" decoding="async" />
+  <figcaption>Readings taken at the outdoor unit this year become the baseline for spotting changes next year.</figcaption>
 </figure>
 
 ## How to read the report
