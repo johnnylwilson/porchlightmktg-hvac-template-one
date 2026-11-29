@@ -8,7 +8,7 @@ navDescription: Diagnosis and same-visit repairs
 blockDescription: Diagnosis and repair for systems blowing warm air, leaking or short-cycling.
 blockImage:
   src: /images/hvac-technician-air-handler.webp
-  alt: Placeholder for a photo of a technician testing an indoor air handler
+  alt: Technician performing maintenance on an indoor air conditioning unit
   width: 1200
   height: 800
 
@@ -20,7 +20,7 @@ heroLead: >-
   options in writing and fix it right — then test the system before they leave.
 heroImage:
   src: /images/residential-ac-repair.webp
-  alt: Placeholder for a close-up photo of a technician repairing a residential air conditioner
+  alt: Technician using a manifold gauge to check an outdoor air conditioner
   width: 1200
   height: 900
 ctaLabel: Schedule AC Repair
@@ -80,7 +80,7 @@ included:
     fix or a more involved HVAC repair.
   image:
     src: /images/hvac-technician-air-handler.webp
-    alt: Placeholder for a photo of a technician testing an indoor air handler
+    alt: Technician performing maintenance on an indoor air conditioning unit
     width: 1200
     height: 800
   items:
@@ -146,7 +146,7 @@ local:
   heading: Why air conditioners here need repair more often.
   image:
     src: /images/central-florida-home-exterior.webp
-    alt: Placeholder for a photo of a single-story Central Florida home with palm trees
+    alt: Single-story house with a front lawn and surrounding trees
     width: 1600
     height: 900
   items:

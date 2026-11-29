@@ -31,7 +31,7 @@ export const industry = {
   home: {
     heroLead:
       'Air conditioning repair, replacement and maintenance for homes and small businesses across Central Florida — with clear options, written estimates and technicians who explain what they find.',
-    heroImage: { src: '/images/hvac-technician-outdoor-unit.webp', alt: 'Placeholder for a photo of a technician servicing an outdoor air-conditioning condenser beside a home', width: 1200, height: 1000 },
+    heroImage: { src: '/images/hvac-technician-outdoor-unit.webp', alt: 'Technician inspecting an outdoor air conditioning unit beside a home', width: 1200, height: 1000 },
     estimateHelper: { label: 'Planning a new system?', link: 'Request an installation estimate', service: 'installation' },
     problem: {
       heading: "It's hot outside, warm inside, and nobody can tell you why.",
@@ -40,7 +40,7 @@ export const industry = {
       before: ['Warm rooms and sticky humidity', 'Vague "could be a few things" answers', 'Waiting all day for an arrival'],
       afterTitle: 'What we aim for instead',
       after: ['Dependable comfort, room to room', 'Findings shown and written down', 'A confirmed arrival window'],
-      image: { src: '/images/homeowner-hvac-consultation.webp', alt: 'Placeholder for a photo of a technician explaining findings to a homeowner inside the home', width: 1200, height: 900 },
+      image: { src: '/images/homeowner-hvac-consultation.webp', alt: 'Two people reviewing paperwork together at a table at home', width: 1200, height: 900 },
     },
     services: { eyebrow: 'Services', heading: 'Heating and cooling services' },
     why: {
@@ -92,7 +92,7 @@ export const industry = {
     h1: 'A local crew that',
     h1Highlight: 'explains the work.',
     lead: `We're a ${city} heating and cooling company built on one simple rule: explain the problem the way you'd want it explained to your own family.`,
-    heroImage: { src: '/images/hvac-team-placeholder.webp', alt: 'Placeholder for a photo of a small HVAC team standing together outdoors', width: 1200, height: 1000 },
+    heroImage: { src: '/images/hvac-team-placeholder.webp', alt: 'Group of workers in safety gear talking together outdoors', width: 1200, height: 1000 },
     approach: {
       eyebrow: 'Our approach',
       heading: 'How we run every job.',
@@ -125,7 +125,7 @@ export const industry = {
     howWeWork: {
       eyebrow: 'How we work',
       heading: 'Small habits that add up to fewer callbacks.',
-      image: { src: '/images/service-van-residential-street.webp', alt: 'Placeholder for a photo of an unbranded white service van parked on a residential street', width: 1600, height: 900 },
+      image: { src: '/images/service-van-residential-street.webp', alt: 'White van parked on a quiet tree-lined street', width: 1600, height: 900 },
       items: [
         { strong: 'One technician owns your job', text: 'from diagnosis to final test, so nothing gets lost in a hand-off.' },
         { strong: 'Trucks are stocked', text: 'with the parts Florida systems fail most often.' },

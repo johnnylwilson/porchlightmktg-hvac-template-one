@@ -8,7 +8,7 @@ navDescription: Offices and light commercial
 blockDescription: Service for small offices, retail spaces and rooftop units.
 blockImage:
   src: /images/commercial-rooftop-units.webp
-  alt: Placeholder for a photo of rooftop HVAC units on a small commercial building
+  alt: High-angle view of HVAC units on an industrial building roof
   width: 1200
   height: 800
 ---

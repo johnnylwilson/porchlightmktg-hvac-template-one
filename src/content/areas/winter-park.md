@@ -40,7 +40,7 @@ needs:
   heading: What we see most in Winter Park homes.
   image:
     src: /images/florida-summer-humidity.webp
-    alt: Placeholder for a photo of a bright, humid afternoon in a tree-lined Florida neighborhood
+    alt: Residential street lined with palm trees under a clear sky
     width: 1200
     height: 800
   items:

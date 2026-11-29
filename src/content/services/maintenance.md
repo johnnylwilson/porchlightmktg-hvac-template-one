@@ -8,7 +8,7 @@ navDescription: Seasonal tune-ups
 blockDescription: Seasonal tune-ups that keep efficiency up and breakdowns down.
 blockImage:
   src: /images/condenser-coil-cleaning.webp
-  alt: Placeholder for a photo of a technician cleaning an outdoor condenser coil
+  alt: Technician kneeling beside an outdoor unit with HVAC service tools
   width: 1200
   height: 800
 ---

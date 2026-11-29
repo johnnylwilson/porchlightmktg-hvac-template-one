@@ -21,7 +21,11 @@ npm install
 npm run dev       # http://localhost:4321 with live reload
 npm run build     # static site → dist/
 npm run preview   # serve dist/ at http://localhost:4321
+npm run images    # download the Pexels photos in tools/image-manifest.json into public/images/
 ```
+
+> The stock photos aren't committed yet (the authoring environment couldn't reach Pexels). Run `npm run images`
+> once, review the results, then commit `public/images/`.
 
 Copy `.env.example` to `.env` to change the preview switches locally.
 
@@ -82,7 +86,8 @@ are in **[docs/SEO-STRATEGY.md](docs/SEO-STRATEGY.md)**, and the components enfo
    page content for it (copy the field structure from `ac-repair.md`). Delete services they don't offer.
 5. `src/content/areas/`: one file per target city without an office. Unique local copy per city, never copy-paste.
 6. `src/data/testimonials.json`: real GBP reviews (`isDemo: false`).
-7. Replace images in `public/images/` (see [docs/IMAGE-SOURCES.md](docs/IMAGE-SOURCES.md) and `tools/optimize-images.py`).
+7. Images: run `npm run images` to pull the stock photos in the ledger, or swap in the client's own photos
+   (see [docs/IMAGE-SOURCES.md](docs/IMAGE-SOURCES.md), `tools/image-manifest.json`, `tools/optimize-images.py`).
 8. Legal pages: replace with professionally reviewed copy.
 9. Wire the forms to a real endpoint (see `src/scripts/main.js` and the form components).
 10. In hosting: `SITE_URL`, `PUBLIC_NOINDEX=false`, `PUBLIC_SHOW_PLACEHOLDERS=false`. Then run the QA checklist.

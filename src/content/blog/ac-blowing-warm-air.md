@@ -6,7 +6,7 @@ category: ac-repair
 author: Author Name (placeholder)
 heroImage:
   src: /images/thermostat-comfortable-home.webp
-  alt: Placeholder for a photo of a wall thermostat in a comfortable home
+  alt: Digital thermostat on a wall next to a window
   width: 1600
   height: 900
 featured: true

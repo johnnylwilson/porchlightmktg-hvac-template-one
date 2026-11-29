@@ -1,46 +1,72 @@
-# Image Sources
+# Image Sources — Ledger
 
-## Status: placeholders — real photography still to be sourced
+Every stock photo used by the template, with its Pexels source. The machine-readable copy is
+[`tools/image-manifest.json`](../tools/image-manifest.json), which `npm run images` reads. Keep both in sync.
 
-The environment that built this prototype has no outbound network access from its shell, so Pexels photos
-**could not be downloaded**. Hotlinking was not allowed by the brief, so nothing is hotlinked either.
+**License:** all photos are from Pexels under the [Pexels License](https://www.pexels.com/license/): free for
+commercial use with no attribution required. You may not sell unaltered copies, and you may not imply that
+people shown endorse or work for the business.
 
-Instead, every image slot ships with an **original, locally generated placeholder** (a flat tone with a simple
-line drawing of the intended subject and a visible "PHOTO PLACEHOLDER" label). Each placeholder already has
-its final filename, final pixel dimensions, WebP format, and matching `width`/`height` attributes in the HTML,
-so swapping in real photos needs no markup changes other than updating alt text.
+## Status
 
-### How to swap in a real photo
+The photo files are **not yet in `public/images/`**. The authoring environment couldn't reach Pexels, so
+those slots still hold labelled placeholders. To pull the real photos:
 
-1. Search Pexels with the suggested query below and pick a horizontal image that meets the selection rules
-   (no visible logos/branding, no staged handshakes, no call-centre shots, no AI imagery, natural diverse people).
-2. Download the original JPEG.
-3. Run: `python3 tools/optimize-images.py path/to/download.jpg <slot-filename>.webp   (writes to public/images/)`
-4. Fill in the **Pexels URL** and **Photographer** columns below.
-5. Update the image `alt` text where it is set: src/config/industry.ts or the content file in src/content/ to describe what the chosen photo actually shows.
+```bash
+npm install
+PEXELS_API_KEY=your_key npm run images   # recommended: confirms photographers via the API
+# or without a key (uses the Pexels CDN URL pattern):
+npm run images
+```
 
----
+The script center-crops each photo to the slot's exact size with subject-aware cropping and saves it as WebP.
+**Then review each image:** check for logos or brand names, check that portrait sources cropped well,
+and confirm the alt text still matches what's visible.
 
-| Local file | Size | Pexels URL | Photographer | Suggested Pexels search | Used on (page → section) |
+## Ledger
+
+| Local file | Size | Pexels photo | Photographer | Source | Used on |
 |---|---|---|---|---|---|
-| `hvac-technician-outdoor-unit.webp` | 1200×1000 | _TBD_ | _TBD_ | "hvac technician outdoor unit" | Home → Hero |
-| `homeowner-hvac-consultation.webp` | 1200×900 | _TBD_ | _TBD_ | "technician talking homeowner kitchen" | Home → Problem/outcome |
-| `residential-ac-repair.webp` | 1200×900 | _TBD_ | _TBD_ | "air conditioner repair hands tools" | AC Repair → What's included |
-| `hvac-technician-air-handler.webp` | 1200×800 | _TBD_ | _TBD_ | "technician indoor air handler" | Service blocks → AC Repair (Home, Winter Park) |
-| `ac-installation-new-system.webp` | 1200×800 | _TBD_ | _TBD_ | "new air conditioner installation outdoor" | Service blocks → AC Installation |
-| `condenser-coil-cleaning.webp` | 1200×800 | _TBD_ | _TBD_ | "cleaning air conditioner condenser" | Service blocks → AC Maintenance |
-| `ductless-mini-split-living-room.webp` | 1200×800 | _TBD_ | _TBD_ | "mini split air conditioner living room" | Service blocks → Ductless Systems |
-| `air-filter-replacement.webp` | 1200×800 | _TBD_ | _TBD_ | "air filter replacement" | Service blocks → Indoor Air Quality |
-| `commercial-rooftop-units.webp` | 1200×800 | _TBD_ | _TBD_ | "rooftop hvac units building" | Service blocks → Commercial HVAC |
-| `service-van-residential-street.webp` | 1600×900 | _TBD_ | _TBD_ | "white van residential street" (check for logos) | About → How we work |
-| `central-florida-home-exterior.webp` | 1600×900 | _TBD_ | _TBD_ | "florida house palm trees single story" | AC Repair → Local relevance |
-| `florida-summer-humidity.webp` | 1200×800 | _TBD_ | _TBD_ | "florida summer neighborhood trees" | Winter Park → Common local needs |
-| `hvac-team-placeholder.webp` | 1200×1000 | _TBD_ | _TBD_ | "construction team portrait outdoors" | About → Hero |
-| `team-member-placeholder-1…4.webp` | 600×720 | _TBD_ | _TBD_ | Client's real staff photos (with consent) | About → Team (optional section) |
-| `thermostat-comfortable-home.webp` | 1600×900 | _TBD_ | _TBD_ | "thermostat wall home" | Blog index → Featured; Blog post → Hero |
-| `orlando-office-exterior.webp` | 1200×900 | _TBD_ | _TBD_ | Client's real office exterior | Contact → Hero; Location template → Hero |
-| `og-placeholder.jpg` | 1200×630 | n/a — generated | n/a | Branded social card per client | All pages → `og:image` |
-| `service-area-map.svg` | vector | n/a — original drawing | n/a | Regenerate city dots per client | Home → Service area; About → Local roots |
+| `hvac-technician-outdoor-unit.webp` | 1200×1000 | [32497161](https://www.pexels.com/photo/technician-inspecting-outdoor-hvac-unit-32497161/) | Kathleen Austin Kuhn | 5472×3648 landscape | Home → hero |
+| `homeowner-hvac-consultation.webp` | 1200×900 | [7821735](https://www.pexels.com/photo/a-woman-guiding-the-man-while-filling-up-the-form-7821735/) | RDNE Stock project | 6520×4347 landscape | Home → problem/outcome |
+| `residential-ac-repair.webp` | 1200×900 | [5463575](https://www.pexels.com/photo/man-checking-an-air-conditioner-5463575/) | José Andrés Pacheco Cortes | 5293×3760 landscape | AC Repair → hero |
+| `hvac-technician-air-handler.webp` | 1200×800 | [32588555](https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/) | Bulat843 | 2268×4032 **portrait — check crop** | Service blocks → AC Repair; AC Repair → What's included |
+| `ac-installation-new-system.webp` | 1200×800 | [7347538](https://www.pexels.com/photo/man-in-gray-t-shirt-fixing-the-aircon-7347538/) | Richard Low Hong | 8256×5504 landscape | Service blocks → AC Installation |
+| `condenser-coil-cleaning.webp` | 1200×800 | [6471914](https://www.pexels.com/photo/close-up-shot-of-a-man-working-6471914/) | José Andrés Pacheco Cortes | 3875×5890 **portrait — check crop** | Service blocks → AC Maintenance |
+| `ductless-mini-split-living-room.webp` | 1200×800 | [16592625](https://www.pexels.com/photo/air-conditioner-in-a-house-16592625/) | Airam Dato-on | 2048×3072 **portrait — check crop** | Service blocks → Ductless Systems |
+| `commercial-rooftop-units.webp` | 1200×800 | [30118609](https://www.pexels.com/photo/aerial-view-of-industrial-building-roof-30118609/) | Elly Sartain | 3623×5534 **portrait — check crop** | Service blocks → Commercial HVAC |
+| `service-van-residential-street.webp` | 1600×900 | [13297280](https://www.pexels.com/photo/white-van-parked-on-the-street-13297280/) | Timothy Huliselan | 4000×3000 landscape | About → How we work |
+| `central-florida-home-exterior.webp` | 1600×900 | [8031875](https://www.pexels.com/photo/trees-behind-a-house-8031875/) | Curtis Adams | 5472×3648 landscape | AC Repair → Florida conditions |
+| `florida-summer-humidity.webp` | 1200×800 | [8406983](https://www.pexels.com/photo/a-concrete-road-on-residential-area-8406983/) | Tara Winstead | 5691×3794 landscape | Winter Park → common local needs |
+| `hvac-team-placeholder.webp` | 1200×1000 | [36574302](https://www.pexels.com/photo/diverse-construction-team-collaborating-outdoors-36574302/) | Harrun Muhammad | 3167×5631 **portrait — check crop** | About → hero (**template only**: client sites use their real team photo) |
+| `thermostat-comfortable-home.webp` | 1600×900 | [27638181](https://www.pexels.com/photo/a-digital-thermostat-on-a-wall-next-to-a-window-27638181/) | rebornfilmes (username; **confirm display name**) | not yet confirmed | Blog index → featured; Blog post → hero |
 
-The six service-block images are a shared component, so they appear wherever the service blocks do (Home and
-service-area pages). Each one is used only once per page. In production, give each service its own distinct photo.
+### Still needed
+
+| Local file | Size | Used on | Note |
+|---|---|---|---|
+| `air-filter-replacement.webp` | 1200×800 | Service blocks → Indoor Air Quality | No suitable logo-free Pexels photo found yet. Try "air purifier", "hvac filter", "clean air home", then add it to the manifest. |
+
+### Not stock photos (kept as-is)
+
+| Local file | Why |
+|---|---|
+| `team-member-placeholder-1…4.webp` | Individual staff portraits must be the client's real people. Stock faces labelled as named staff would misrepresent the business. |
+| `og-placeholder.jpg` | Generated social-share card. Replace per client with a branded image. |
+| `service-area-map.svg` | Original illustration. |
+
+## Selection notes
+
+- I chose photos from their Pexels descriptions and tags; none mention a visible brand or logo. I couldn't view
+  the actual pixels from the authoring environment, so the post-download review step matters.
+- I avoided a thermostat photo uploaded by a heater manufacturer's account (product placement) and a
+  white-van photo tagged with a vehicle brand.
+- Several technician photos come from one photographer (José Andrés Pacheco Cortes), which keeps the style consistent.
+- `orlando-office-exterior.webp` was removed: the Contact page now has the form in the hero, so the image was unused.
+
+## Adding or replacing a photo
+
+1. Pick a landscape photo on pexels.com with no logos, no staged handshakes, no call-center shots and no AI imagery.
+2. Add or edit its entry in `tools/image-manifest.json` (slot, size, Pexels ID/URL, photographer, alt, usedOn).
+3. Run `npm run images -- --only <slot>`.
+4. Update the alt text where the image is referenced (`src/config/industry.ts` or the content file) and this ledger.
