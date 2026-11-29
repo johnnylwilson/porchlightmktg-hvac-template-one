@@ -94,7 +94,6 @@ process:
         After you approve the work, it's completed and the system is run long enough to confirm the far rooms are
         cooling properly.
 
-reviewsHeading: What customers near Apopka say.
 
 cta:
   heading: Need an HVAC visit in Apopka?

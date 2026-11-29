@@ -172,7 +172,6 @@ why:
     - title: Honest fit advice
       text: If extending your ducts makes more sense, we will say so.
 
-reviewsHeading: Ductless customers share their experience.
 
 local:
   eyebrow: Ductless in Florida homes

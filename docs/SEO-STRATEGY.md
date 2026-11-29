@@ -211,7 +211,7 @@ One H1 per page, logical H2–H4, unique titles and meta descriptions, placehold
 
 Every sentence of copy on a page must be unique to that page. Copy-pasted text across pages is a build failure, not a style issue.
 
-- **Reviews (the one exception):** reviews may repeat across pages, because many clients only have a few. In `src/data/testimonials.json`, a review with no `placement` goes into a shared pool used by every reviews section. Give it a `placement` (`home`, `about`, `service:<slug>`, `area:<slug>`) to pin it to one page, where it shows first. When a client has enough reviews, pin them so each page gets its own. The review list is marked `data-boilerplate`, so the checker skips it.
+- **Reviews (the one exception):** one review set sitewide (the client's real GBP reviews) under one heading, "What customers say." No service- or city-specific reviews or headings: inventing reviews per page would be misleading. Review lists are marked `data-boilerplate`.
 - **Service blocks:** the images may repeat; the text may not. The homepage uses each service's `blockDescription`; each area page supplies its own `serviceBlurbs` (one per service). The build throws if a blurb is missing.
 - **Trust strip:** the homepage uses `industry.trust`; each service page has its own `trust` items in front matter.
 - **Post CTAs:** every blog post has its own `cta` heading and text in front matter. There is no shared post CTA.
@@ -260,3 +260,11 @@ Built in `src/lib/schema.ts` from the values in `src/config/site.ts`, serialized
   the GBP section has no buttons (it's already the contact page) and adds "Other areas served:" with each service-area page linked.
 - **Contact page:** "What happens next" is a single full-width row of numbered steps; the service-area column is gone.
 - **Images:** Pexels, Unsplash and Pixabay are all supported; each image is under 100 KB and has alt text.
+
+## 21. Review round 8
+
+- **Site URL fallback:** when `SITE_URL` isn't set on Vercel, the build uses the project's production domain
+  (`VERCEL_PROJECT_PRODUCTION_URL`), so canonicals, `og:image`, schema IDs and the sitemap never point at example.com.
+  Set `SITE_URL` to the client's real domain at launch.
+- **Social image:** `og:image` (1200×630 JPEG, with width/height/alt) and `twitter:image` on every page.
+- **Reviews:** one sitewide set and heading (see §16).

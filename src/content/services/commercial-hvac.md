@@ -173,7 +173,6 @@ why:
     - title: Right-sized recommendations
       text: Replacement is recommended when repair costs and unit age justify it.
 
-reviewsHeading: What business owners say about our service.
 
 local:
   eyebrow: Commercial HVAC in Central Florida

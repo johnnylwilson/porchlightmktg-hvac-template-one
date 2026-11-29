@@ -138,7 +138,6 @@ why:
     - { title: No-pressure options, text: "If repair makes sense, we repair. Replacement comes up only when the numbers support it." }
     - { title: Written terms, text: "Every completed repair is itemised on the invoice with any warranty details." }
 
-reviewsHeading: "Recent AC repair visits, in customers' words."
 
 local:
   eyebrow: Built for Florida conditions

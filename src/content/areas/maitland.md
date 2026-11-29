@@ -96,7 +96,6 @@ process:
         Once you approve, the work is completed, the system is run until it is cooling steadily, and the area is
         left as clean as it was found.
 
-reviewsHeading: Feedback from customers near Maitland.
 
 cta:
   heading: Need heating or cooling help in Maitland?

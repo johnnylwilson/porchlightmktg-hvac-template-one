@@ -1,17 +1,29 @@
 [
-  { "id": "pool-1", "text": "Our system quit on a Saturday in August. They had someone out that afternoon, explained the problem in plain English and had the house cool again by dinner.", "name": "Danielle R.", "city": "Winter Park", "service": "AC repair", "rating": 5, "isDemo": true },
-  { "id": "pool-2", "text": "We got three replacement options with the trade-offs written out and no pressure to pick the priciest one. The install crew protected our floors and left nothing behind.", "name": "Marcus T.", "city": "Orlando", "service": "System replacement", "rating": 5, "isDemo": true },
-  { "id": "pool-3", "text": "Booking the spring tune-up took two minutes online. The tech recommended a different filter size for our return and showed us why the old one was whistling.", "name": "Priya S.", "city": "Maitland", "service": "Maintenance", "rating": 5, "isDemo": true },
-
-  { "id": "repair-1", "placement": "service:ac-repair", "text": "Upstairs was stuck at 81 degrees for two days. The technician tested the capacitor, showed me the reading on his meter and replaced it within the hour. No upsell.", "name": "Kevin M.", "city": "Altamonte Springs", "service": "AC repair", "rating": 5, "isDemo": true },
-  { "id": "repair-2", "placement": "service:ac-repair", "text": "Water was dripping from the air handler closet. They cleared the drain line, reset the float switch and explained how to keep it from clogging again.", "name": "Rosa G.", "city": "Orlando", "service": "AC repair", "rating": 5, "isDemo": true },
-  { "id": "repair-3", "placement": "service:ac-repair", "text": "I was braced for a compressor replacement. It turned out to be a failed fan motor, and they had the part on the truck. Honest diagnosis saved us thousands.", "name": "Tom B.", "city": "Oviedo", "service": "AC repair", "rating": 5, "isDemo": true },
-
-  { "id": "about-1", "placement": "about", "text": "What sold me was the written summary. I could read exactly what they checked and what they found instead of trying to remember a quick conversation in the driveway.", "name": "Alicia W.", "city": "Lake Nona", "service": "Diagnostic visit", "rating": 5, "isDemo": true },
-  { "id": "about-2", "placement": "about", "text": "Same technician came back for the follow-up visit, which I appreciated. He remembered our setup and didn't make us explain everything twice.", "name": "Greg H.", "city": "Sanford", "service": "Repair follow-up", "rating": 5, "isDemo": true },
-  { "id": "about-3", "placement": "about", "text": "They told us our ten-year-old unit still had life in it and talked us out of replacing it. That kind of advice is why we keep calling them.", "name": "Nadia K.", "city": "Apopka", "service": "Second opinion", "rating": 5, "isDemo": true },
-
-  { "id": "wp-1", "placement": "area:winter-park", "text": "Our 1950s house near Lake Virginia has a tiny closet air handler. They found a unit that fit without losing service access and the back bedroom finally cools.", "name": "Ellen P.", "city": "Winter Park", "service": "System replacement", "rating": 5, "isDemo": true },
-  { "id": "wp-2", "placement": "area:winter-park", "text": "Our HOA has strict rules about roof access and work hours. The scheduler sorted it out with the management office so we didn't have to.", "name": "Jordan L.", "city": "Winter Park", "service": "Condo AC repair", "rating": 5, "isDemo": true },
-  { "id": "wp-3", "placement": "area:winter-park", "text": "Shaded yard, lots of humidity, and the house always felt damp. They adjusted the blower speed and added a dehumidifier, and the difference was immediate.", "name": "Chris D.", "city": "Winter Park", "service": "Indoor air quality", "rating": 5, "isDemo": true }
+  {
+    "id": "pool-1",
+    "text": "Our system quit on a Saturday in August. They had someone out that afternoon, explained the problem in plain English and had the house cool again by dinner.",
+    "name": "Danielle R.",
+    "city": "Winter Park",
+    "service": "AC repair",
+    "rating": 5,
+    "isDemo": true
+  },
+  {
+    "id": "pool-2",
+    "text": "We got three replacement options with the trade-offs written out and no pressure to pick the priciest one. The install crew protected our floors and left nothing behind.",
+    "name": "Marcus T.",
+    "city": "Orlando",
+    "service": "System replacement",
+    "rating": 5,
+    "isDemo": true
+  },
+  {
+    "id": "pool-3",
+    "text": "Booking the spring tune-up took two minutes online. The tech recommended a different filter size for our return and showed us why the old one was whistling.",
+    "name": "Priya S.",
+    "city": "Maitland",
+    "service": "Maintenance",
+    "rating": 5,
+    "isDemo": true
+  }
 ]

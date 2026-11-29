@@ -32,16 +32,9 @@ export async function getPostsForService(serviceId: string, limit = 3): Promise<
   return (await getPosts()).filter((p) => p.data.category.id === serviceId).slice(0, limit);
 }
 
-/**
- * Reviews for one page: those pinned to `placement` first, then unpinned reviews (no `placement`) to fill the
- * remaining slots. Reviews are the one allowed exception to the no-duplicate-content rule, because many clients
- * only have a handful, so the unpinned pool may repeat on every page.
- */
-export async function getTestimonials(placement: string, limit = 3): Promise<CollectionEntry<'testimonials'>[]> {
-  const all = await getCollection('testimonials');
-  const pinned = all.filter((t) => t.data.placement === placement);
-  const pool = all.filter((t) => !t.data.placement);
-  return [...pinned, ...pool].slice(0, limit);
+/** The sitewide review set (the client's real GBP reviews). Every page shows the same reviews. */
+export async function getTestimonials(limit = 3): Promise<CollectionEntry<'testimonials'>[]> {
+  return (await getCollection('testimonials')).slice(0, limit);
 }
 
 export function getOffice(slug: string): Office {

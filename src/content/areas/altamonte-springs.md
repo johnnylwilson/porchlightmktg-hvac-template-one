@@ -95,7 +95,6 @@ process:
         Approved work is finished, the drain and safety switch are checked, and cooling is confirmed before the
         technician packs up.
 
-reviewsHeading: What Altamonte Springs customers tell us.
 
 cta:
   heading: Cooling trouble in Altamonte Springs?

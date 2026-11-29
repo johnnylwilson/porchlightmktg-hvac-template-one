@@ -95,7 +95,6 @@ process:
         You choose from written options. Approved work is completed and both floors are checked again before the
         visit ends.
 
-reviewsHeading: Oviedo-area customers share their experience.
 
 cta:
   heading: Upstairs too warm in your Oviedo home?

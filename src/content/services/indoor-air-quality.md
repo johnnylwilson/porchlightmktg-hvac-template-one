@@ -172,7 +172,6 @@ why:
     - title: Straight answers about limits
       text: We explain what each product can do and what it cannot.
 
-reviewsHeading: Homeowners describe their air quality visits.
 
 local:
   eyebrow: Air quality in Central Florida

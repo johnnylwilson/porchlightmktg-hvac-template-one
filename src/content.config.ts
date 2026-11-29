@@ -42,7 +42,6 @@ const services = defineCollection({
     comparison: z.object({ eyebrow: z.string(), heading: z.string(), intro: z.string(), caption: z.string(), columns: z.array(z.string()), rows: z.array(z.object({ label: z.string(), cells: z.array(z.string()) })) }).optional(),
     pricing: z.object({ eyebrow: z.string(), heading: z.string(), factors: z.array(titled), note: z.string() }).optional(),
     why: z.object({ eyebrow: z.string(), heading: z.string(), items: z.array(titled) }).optional(),
-    reviewsHeading: z.string().optional(),
     local: z.object({ eyebrow: z.string(), heading: z.string(), items: z.array(titled), image }).optional(),
     faq: z.object({ eyebrow: z.string(), heading: z.string(), items: z.array(faq) }).optional(),
     cta: z.object({ heading: z.string(), text: z.string() }).optional(),
@@ -74,7 +73,6 @@ const areas = defineCollection({
     needs: z.object({ eyebrow: z.string(), heading: z.string(), image, items: z.array(titled) }).optional(),
     why: z.object({ eyebrow: z.string(), heading: z.string(), items: z.array(titled) }).optional(),
     process: z.object({ eyebrow: z.string(), heading: z.string(), steps: z.array(titled) }).optional(),
-    reviewsHeading: z.string().optional(),
     cta: z.object({ heading: z.string(), text: z.string() }).optional(),
     directions: z.object({ heading: z.string(), intro: z.string(), routes: z.array(z.object({ from: z.string(), steps: z.array(z.string()) })) }).optional(),
   }),
@@ -105,10 +103,6 @@ const legal = defineCollection({
 const testimonials = defineCollection({
   loader: file('./src/data/testimonials.json'),
   schema: z.object({
-    /** Optional: pin this review to one page ("home" | "about" | "service:<slug>" | "area:<slug>" |
-     *  "location:<slug>"). Leave it out to put the review in the shared pool shown on any page that needs reviews.
-     *  Reviews are allowed to repeat across pages (exempt from the duplicate-content check). */
-    placement: z.string().optional(),
     text: z.string(),
     name: z.string(),
     city: z.string(),

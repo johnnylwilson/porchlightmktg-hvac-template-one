@@ -149,7 +149,7 @@ const urgent = await resolveLinks(fill(d.signs.urgent));
 
   <EditorialList eyebrow={d.why.eyebrow} heading={d.why.heading} items={d.why.items} light />
 
-  <ReviewsSection heading={d.reviewsHeading ?? 'What customers say.'} placement={`service:${service.id}`} light={false} service={service.id} />
+  <ReviewsSection light={false} service={service.id} />
 
   <section class="section section--light" aria-labelledby="local-title">
     <div class="container local-grid">

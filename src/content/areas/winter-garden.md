@@ -94,7 +94,6 @@ process:
       text: >-
         Approved work is completed and the final readings are added to your service record for next time.
 
-reviewsHeading: Customers around Winter Garden describe their visits.
 
 cta:
   heading: New home or historic house in Winter Garden?

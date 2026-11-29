@@ -5,18 +5,17 @@ import { site } from '../config/site';
 import { getTestimonials } from '../lib/content';
 
 interface Props {
-  heading: string;
-  /** Page key for pinned reviews (see testimonials.json `placement`); unpinned reviews fill the rest.
-   *  The section is omitted if there are no reviews at all. */
-  placement: string;
+  /** One heading sitewide; pages don't override it. */
+  heading?: string;
   eyebrow?: string;
   light?: boolean;
   service?: string;
   cta?: boolean;
 }
 
-const { heading, placement, eyebrow = 'Reviews', light = true, service, cta = true } = Astro.props;
-const reviews = await getTestimonials(placement, 3);
+const { heading = 'What customers say.', eyebrow = 'Reviews', light = true, service, cta = true } = Astro.props;
+// One review set sitewide (the client's real GBP reviews in production).
+const reviews = await getTestimonials(3);
 const anyDemo = reviews.some((r) => r.data.isDemo);
 ---
 {reviews.length > 0 && (

@@ -107,7 +107,7 @@ const needsItems = await Promise.all(d.needs.items.map(async (i) => ({ title: f(
 
   <Steps eyebrow={d.process.eyebrow} heading={d.process.heading} steps={d.process.steps.map((s) => ({ title: f(s.title), text: f(s.text) }))} />
 
-  <ReviewsSection heading={d.reviewsHeading ?? `Reviews from customers near ${d.city}.`} placement={`area:${area.id}`} cta={false} />
+  <ReviewsSection cta={false} />
 
   <CtaBand heading={f(d.cta.heading)} text={f(d.cta.text)} />
 

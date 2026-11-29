@@ -173,7 +173,6 @@ why:
     - title: Readings you can keep
       text: Commissioning numbers are written down, giving future service visits a baseline.
 
-reviewsHeading: What homeowners said after a new system went in.
 
 local:
   eyebrow: Installing for Central Florida

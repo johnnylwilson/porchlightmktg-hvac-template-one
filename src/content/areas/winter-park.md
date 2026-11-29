@@ -90,7 +90,6 @@ process:
         With your go-ahead, we complete the repair or service, confirm the system is cooling properly and tidy up
         before leaving.
 
-reviewsHeading: Reviews from customers in and around Winter Park.
 
 cta:
   heading: Winter Park service, without the long wait.

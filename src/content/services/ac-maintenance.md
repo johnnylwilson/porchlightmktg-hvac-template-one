@@ -174,7 +174,6 @@ why:
     - title: Your call on next steps
       text: Anything flagged comes with options and a price, and the decision stays with you.
 
-reviewsHeading: Comments from customers after a maintenance visit.
 
 local:
   eyebrow: Why maintenance matters here

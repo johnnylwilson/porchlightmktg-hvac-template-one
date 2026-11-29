@@ -78,7 +78,7 @@ are in **[docs/SEO-STRATEGY.md](docs/SEO-STRATEGY.md)**, and the components enfo
 
 | Env var | Template / preview | Launched client site |
 |---|---|---|
-| `SITE_URL` | `https://www.example.com` | client's domain |
+| `SITE_URL` | Vercel production domain (or `https://www.example.com` locally) | client's domain |
 | `PUBLIC_NOINDEX` | `true`: every page gets `noindex, nofollow`; robots.txt disallows all | **`false`** |
 | `PUBLIC_SHOW_PLACEHOLDERS` | `true`: demo tags and placeholder blog cards | **`false`** |
 

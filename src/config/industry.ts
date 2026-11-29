@@ -67,7 +67,6 @@ export const industry = {
         { title: 'Complete the work', text: 'After your OK, the job gets finished, performance gets checked and the area gets cleaned.' },
       ],
     },
-    reviewsHeading: 'Comfort restored, and the paperwork made sense.',
     area: {
       eyebrow: 'Service area',
       heading: `Serving ${city} and nearby communities`,
@@ -110,7 +109,6 @@ export const industry = {
       heading: 'Licensed, insured and accountable.',
       intro: "Values come from the intake form. Never substitute logos or claims that can't be verified.",
     },
-    reviewsHeading: "In our customers' words.",
     howWeWork: {
       eyebrow: 'How we work',
       heading: 'Small habits that add up to fewer callbacks.',
