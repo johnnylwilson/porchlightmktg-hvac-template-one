@@ -8,15 +8,12 @@ import CtaBand from '../components/CtaBand.astro';
 import GbpSection from '../components/GbpSection.astro';
 import { site, primaryOffice } from '../config/site';
 import { industry } from '../config/industry';
-import { getAreas } from '../lib/content';
-import { businessNode } from '../lib/schema';
 
 const a = industry.about;
-const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((x) => `${x.data.city}, ${x.data.region}`)];
 const title = `About ${site.name} | Local ${industry.category} Team in ${primaryOffice.city}, ${primaryOffice.region}`;
 const description = `How ${site.name} works: our approach, credentials, reviews and local roots in ${primaryOffice.city} and nearby communities.`;
 ---
-<BaseLayout title={title} description={description} current="about" schemas={[businessNode(Astro.site!, cities)]}>
+<BaseLayout title={title} description={description} current="about">
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container page-hero__grid cta-last cta-last--wide">
       <div class="cta-last__main">

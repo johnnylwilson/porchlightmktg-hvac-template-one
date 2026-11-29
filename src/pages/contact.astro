@@ -14,18 +14,15 @@ import GbpSection from '../components/GbpSection.astro';
 import Directions from '../components/Directions.astro';
 import { site, primaryOffice, isMultiOffice } from '../config/site';
 import { industry } from '../config/industry';
-import { getAreas } from '../lib/content';
-import { businessNode } from '../lib/schema';
 import { telHref } from '../lib/urls';
 
 const c = industry.contact;
 const o = primaryOffice;
 const cityLabel = `${o.city}, ${o.region}`;
-const cities = [cityLabel, ...(await getAreas()).map((x) => `${x.data.city}, ${x.data.region}`)];
 const title = isMultiOffice ? `Contact ${site.name}` : `Contact Our ${industry.category} Office in ${cityLabel} | ${site.name}`;
 const description = `Request ${industry.categoryLong} service or an estimate. Office address, hours, map and directions for ${site.name} in ${cityLabel}.`;
 ---
-<BaseLayout title={title} description={description} current="contact" schemas={isMultiOffice ? [] : [businessNode(Astro.site!, cities)]}>
+<BaseLayout title={title} description={description} current="contact">
   <section class="page-hero page-hero--contact" aria-labelledby="page-title">
     <div class="container page-hero__grid page-hero__grid--form cta-last">
       <div class="cta-last__main">

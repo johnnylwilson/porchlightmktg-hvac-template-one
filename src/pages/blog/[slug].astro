@@ -42,7 +42,8 @@ const schema = blogPostingNode(Astro.site!, {
   image: new URL(post.data.heroImage.src, Astro.site).href,
   author: post.data.author,
   category,
-  categoryUrl: new URL(serviceHref(service), Astro.site).href,
+  // Links the post to its service's Service node (only when that service has a page).
+  serviceId: service.data.page ? `${new URL(serviceHref(service), Astro.site).href}#service` : undefined,
 });
 
 const related: CardItem[] = (await getPostsForService(service.id, 4))

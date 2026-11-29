@@ -21,7 +21,7 @@ import GbpSection from '../../components/GbpSection.astro';
 import { site, primaryOffice } from '../../config/site';
 import { getServices, getAreas, getPostsForService } from '../../lib/content';
 import { postHref } from '../../lib/urls';
-import { serviceNode } from '../../lib/schema';
+import { servicePageGraph } from '../../lib/schema';
 import { serviceH1 } from '../../lib/headings';
 import { fill } from '../../lib/text';
 import type { CardItem } from '../../lib/types';
@@ -47,7 +47,8 @@ const title = fill(d.seoTitle ?? `${d.name} in {city}, {region} | {company}`);
 const description = fill(d.metaDescription ?? d.heroLead);
 const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((a) => `${a.data.city}, ${a.data.region}`)];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const schema = serviceNode(Astro.site!, { name: `${d.name} in ${h1.location}`, serviceType: d.name, url: canonical, areaServed: cities, description: d.heroLead });
+// Page-specific Service node (+ the shared business node). Description = the visible hero lead.
+const schema = servicePageGraph(Astro.site!, { name: `${d.name} in ${h1.location}`, serviceType: d.schemaServiceType ?? d.name, description: d.heroLead, url: canonical, areaServed: cities });
 
 const posts = await getPostsForService(service.id, 3);
 const cards: CardItem[] = posts.map((p) => ({ category: d.name, title: p.data.title, href: postHref(p), image: p.data.heroImage }));

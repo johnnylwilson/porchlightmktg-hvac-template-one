@@ -30,6 +30,8 @@ const services = defineCollection({
     seoTitle: z.string().optional(),
     metaDescription: z.string().optional(),
     heroLead: z.string().optional(),
+    /** schema.org Service.serviceType (defaults to `name`). */
+    schemaServiceType: z.string().optional(),
     heroImage: image.optional(),
     ctaLabel: z.string().optional(),
     /** Service-specific trust strip (4 items). Never reuse the homepage strip. */

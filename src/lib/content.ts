@@ -19,7 +19,6 @@ export async function getPostsForService(serviceId: string, limit = 3): Promise<
   return (await getPosts()).filter((p) => p.data.category.id === serviceId).slice(0, limit);
 }
 
-/** Reviews for ONE page. A review never appears on more than one page (docs/SEO-STRATEGY.md §16). */
 /**
  * Reviews for one page: those pinned to `placement` first, then unpinned reviews (no `placement`) to fill the
  * remaining slots. Reviews are the one allowed exception to the no-duplicate-content rule, because many clients

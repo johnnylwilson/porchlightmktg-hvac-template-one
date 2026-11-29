@@ -17,11 +17,14 @@ export interface Office {
   region: string;
   street: string;
   zip: string;
+  /** Two-letter country code (schema addressCountry). */
+  country: string;
+  /** Decimal degrees, as numbers. */
   lat: number;
   lng: number;
   /** Google Business Profile map embed URL (iframe src). Empty = placeholder panel. */
   mapEmbedUrl: string;
-  /** Public GBP URL (used in schema sameAs). */
+  /** Public GBP / Google Maps URL (absolute HTTPS). Used in schema sameAs and hasMap. Empty = omitted. */
   gbpUrl: string;
   /** Short intro used on the location page (2+ offices only). */
   intro: string;
@@ -47,6 +50,22 @@ export const site = {
   /** From GBP. */
   gbp: { rating: '4.9', reviewCount: '87' },
 
+  /**
+   * Structured-data extras (src/lib/schema.ts). Only enter VERIFIED values; anything left empty is omitted from
+   * the JSON-LD (never invented). Name, phone, address, coordinates and hours come from the fields above/below,
+   * and the logo from `logoImage`.
+   */
+  schema: {
+    /** A real photo of the business (storefront, team, branded van), /public path or absolute URL. */
+    image: '',
+    /** Verified public profiles (Facebook, LinkedIn, Yelp…). Each office's gbpUrl is added automatically. */
+    sameAs: [] as string[],
+    /** Real online booking/scheduler URL (ScheduleAction). Leave empty for a plain contact form. */
+    schedulerUrl: '',
+    /** Verified founder name. */
+    founder: '',
+  },
+
   hours: [
     { label: 'Monday – Friday', value: '7:30 AM – 6:00 PM', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:30', closes: '18:00' },
     { label: 'Saturday', value: '8:00 AM – 2:00 PM', days: ['Saturday'], opens: '08:00', closes: '14:00' },
@@ -61,6 +80,7 @@ export const site = {
       region: 'FL',
       street: '1200 Example Parkway, Suite 100',
       zip: '32801',
+      country: 'US',
       lat: 28.5384,
       lng: -81.3789,
       mapEmbedUrl: '',

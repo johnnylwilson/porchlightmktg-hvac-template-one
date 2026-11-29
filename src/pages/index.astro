@@ -17,18 +17,24 @@ import CtaBand from '../components/CtaBand.astro';
 import GbpSection from '../components/GbpSection.astro';
 import { site, primaryOffice } from '../config/site';
 import { industry } from '../config/industry';
-import { getAreas } from '../lib/content';
-import { businessNode } from '../lib/schema';
-import { contactHref } from '../lib/urls';
+import { getAreas, getServices } from '../lib/content';
+import { homeGraph } from '../lib/schema';
+import { contactHref, serviceHref } from '../lib/urls';
 import { homeH1 } from '../lib/headings';
 
 const home = industry.home;
 const h1 = homeH1();
 const cities = [`${primaryOffice.city}, ${primaryOffice.region}`, ...(await getAreas()).map((a) => `${a.data.city}, ${a.data.region}`)];
+const services = await getServices();
+const schema = homeGraph(Astro.site!, {
+  areaServed: cities,
+  servicesOffered: services.map((s) => s.data.name),
+  servicePages: services.filter((s) => s.data.page).map((s) => ({ name: s.data.name, url: new URL(serviceHref(s), Astro.site).href })),
+});
 const title = `${h1.text} | ${site.name}`;
 const description = `${industry.category} repair, installation, maintenance and indoor air quality from a local ${industry.categoryLong} company${h1.location ? ` in ${h1.location}` : ''}.`;
 ---
-<BaseLayout title={title} description={description} current="home" schemas={[businessNode(Astro.site!, cities)]}>
+<BaseLayout title={title} description={description} current="home" schemas={[schema]}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero__grid cta-last cta-last--wide">
       <div class="cta-last__main">

@@ -15,6 +15,7 @@ blockImage:
 focusKeyword: AC repair
 seoTitle: "AC Repair in {city}, {region} | Air Conditioner Repair | {company}"
 metaDescription: "AC repair in {city}, {region}: air conditioner diagnosis, written options, repair and performance testing."
+schemaServiceType: Air conditioner repair
 heroLead: >-
   When your air conditioner stops keeping up, our AC repair technicians find the root cause, explain your
   options in writing and fix it right — then test the system before they leave.

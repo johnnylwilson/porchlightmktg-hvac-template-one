@@ -42,4 +42,5 @@ const ogImage = new URL('/images/og-placeholder.jpg', Astro.site);
   </Fragment>
 )}
 <style is:inline set:html={brandingCss()}></style>
-{schemas.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s)} />)}
+{/* JSON.stringify, with < escaped so text can never close the script tag. */}
+{schemas.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}

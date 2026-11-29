@@ -15,8 +15,6 @@ import Directions from '../../components/Directions.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { site, isMultiOffice, type Office } from '../../config/site';
 import { industry } from '../../config/industry';
-import { getAreas } from '../../lib/content';
-import { businessNode } from '../../lib/schema';
 import { telHref } from '../../lib/urls';
 
 export const getStaticPaths = (() => {
@@ -30,14 +28,8 @@ interface Props {
 
 const { office } = Astro.props;
 const cityLabel = `${office.city}, ${office.region}`;
-const served = (await getAreas()).filter((a) => a.data.office === office.slug).map((a) => `${a.data.city}, ${a.data.region}`);
-const schema = businessNode(Astro.site!, [cityLabel, ...served], office, {
-  '@id': new URL(`/locations/${office.slug}/#location`, Astro.site).href,
-  name: `${site.name} — ${office.city}`,
-  url: new URL(`/locations/${office.slug}/`, Astro.site).href,
-});
 ---
-<BaseLayout title={`${industry.category} Office in ${cityLabel} | ${site.name}`} description={`${site.name} office in ${cityLabel}: address, phone, hours, map, areas served and directions.`} current="contact" schemas={[schema]}>
+<BaseLayout title={`${industry.category} Office in ${cityLabel} | ${site.name}`} description={`${site.name} office in ${cityLabel}: address, phone, hours, map, areas served and directions.`} current="contact">
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container page-hero__grid cta-last cta-last--wide">
       <div class="cta-last__main">

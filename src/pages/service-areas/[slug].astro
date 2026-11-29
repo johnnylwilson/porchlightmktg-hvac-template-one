@@ -1,6 +1,6 @@
 ---
 /**
- * Service-area page — a city with NO office. No address, hours, map pin or LocalBusiness schema here.
+ * Service-area page — a city with NO office. No address, hours, map pin, and no JSON-LD (SEO-STRATEGY §18).
  * There is NO service-areas index page. Order: Hero (+form) → Overview → Services → Local needs → Why →
  * Process → Reviews → Final CTA → GBP (nearest office) → Directions from this city to that office.
  */
@@ -18,9 +18,7 @@ import ReviewsSection from '../../components/ReviewsSection.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import GbpSection from '../../components/GbpSection.astro';
 import Directions from '../../components/Directions.astro';
-import { industry } from '../../config/industry';
 import { getAreas, getOffice } from '../../lib/content';
-import { serviceNode } from '../../lib/schema';
 import { fill } from '../../lib/text';
 
 export const getStaticPaths = (async () => {
@@ -42,10 +40,8 @@ const f = (t: string) => fill(t, { city: office.city, region: office.region });
 
 const title = f(d.seoTitle ?? `HVAC Service in ${d.city}, ${d.region} | {company}`);
 const description = f(d.metaDescription ?? d.heroLead);
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const schema = serviceNode(Astro.site!, { name: `HVAC service in ${d.city}, ${d.region}`, serviceType: industry.serviceSchemaType, url: canonical, areaServed: [`${d.city}, ${d.region}`] });
 ---
-<BaseLayout title={title} description={description} current="areas" schemas={[schema]}>
+<BaseLayout title={title} description={description} current="areas">
   <section class="page-hero" aria-labelledby="page-title">
     <div class="container page-hero__grid cta-last">
       <div class="cta-last__main">

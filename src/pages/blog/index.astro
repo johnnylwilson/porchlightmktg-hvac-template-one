@@ -3,14 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogListing from '../../components/BlogListing.astro';
 import { site } from '../../config/site';
 import { industry } from '../../config/industry';
+import { blogNode } from '../../lib/schema';
 
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'Blog',
-  name: `${site.name} — ${industry.blogTitle}`,
-  url: new URL('/blog/', Astro.site).href,
-  publisher: { '@id': new URL('/#business', Astro.site).href },
-};
+const schema = blogNode(Astro.site!, { name: `${site.name} — ${industry.blogTitle}`, url: new URL('/blog/', Astro.site).href });
 ---
 <BaseLayout title={`${industry.blogTitle} | ${site.name}`} description={`${industry.blogLead} From ${site.name}.`} current="blog" schemas={[schema]}>
   <BlogListing page={1} />
