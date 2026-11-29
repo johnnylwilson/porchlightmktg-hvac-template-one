@@ -1201,6 +1201,7 @@ p + p { margin-top: var(--space-4); }
 .gbp-cols--2 { grid-template-columns: repeat(2, 1fr); }
 .gbp-cols--3 { grid-template-columns: repeat(3, 1fr); }
 .gbp-col { display: flex; flex-direction: column; }
+.gbp-col .gbp__info { align-self: stretch; }
 .gbp-col .gbp__map { min-height: 260px; margin-top: var(--space-5); }
 .gbp-col__cta { margin-top: var(--space-5); }
 @media (max-width: 899px) {
