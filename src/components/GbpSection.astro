@@ -49,7 +49,7 @@ const servedFor = (o: Office) => areaPages.filter((a) => a.data.office === o.slu
           <div class:list={['gbp__info', { 'cta-last__main': single }]}>
             <h2 id={`gbp-title-${i}`}>{link ? <a href={officeHref(o)}>{titleFor(o)}</a> : titleFor(o)}</h2>
             <p class="gbp__label">Address</p>
-            <address>{o.street}<br />{o.city}, {o.region} {o.zip}</address>
+            <address>{o.street}<br />{`${o.city}, ${o.region} ${o.zip}`}</address>
             {site.showPlaceholders && <p class="small muted"><span class="ph-tag">Demo address</span></p>}
             {showAreas && servedFor(o).length > 0 && (
               <p class="gbp__areas"><strong>Other areas served:</strong>{' '}
