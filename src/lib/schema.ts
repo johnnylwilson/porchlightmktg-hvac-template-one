@@ -2,7 +2,8 @@
  * JSON-LD builders (docs/SEO-STRATEGY.md §18).
  *
  *   Homepage only ......... homeGraph()        Organization + one business node PER OFFICE (the full LocalBusiness graph)
- *   Each service page ..... servicePageGraph() business node (same @id, same values) + that page's Service node
+ *   Each service page ..... servicePageGraph() one business node PER OFFICE (same @id, @type and url as the homepage)
+ *                           + that page's Service node, whose provider lists every office
  *   Blog posts / index .... blogPostingNode() / blogNode() — reference the business by @id only
  *   Every other page ...... no Organization, LocalBusiness or Service schema
  *
@@ -10,8 +11,9 @@
  * address, coordinates, hours, images, profiles and scheduler. Optional values left empty in site.ts are omitted
  * entirely (prune() removes empty strings, empty arrays, empty objects, null and undefined) — nothing is invented.
  */
-import { site, primaryOffice, type Office } from '../config/site';
+import { site, primaryOffice, isMultiOffice, type Office } from '../config/site';
 import { industry } from '../config/industry';
+import { officeHref } from './urls';
 
 type Json = string | number | boolean | null | undefined | Json[] | { [k: string]: Json };
 type Node = { [k: string]: Json };
@@ -23,7 +25,7 @@ export function siteUrl(origin: URL | string): string {
   return new URL('/', origin).href;
 }
 export const orgId = (origin: URL | string) => `${siteUrl(origin)}#org`;
-/** The primary office's business node (site.offices[0]) — the provider every Service node references. */
+/** The primary office's business node (site.offices[0]). */
 export const businessId = (origin: URL | string) => `${siteUrl(origin)}#localbusiness`;
 /** Business node @id for any office: the primary office keeps #localbusiness, others get #localbusiness-<slug>. */
 export function officeBusinessId(origin: URL | string, office: Office): string {
@@ -138,7 +140,7 @@ export function homeGraph(origin: URL | string, input: HomeGraphInput) {
     '@type': industry.schemaType,
     '@id': officeBusinessId(origin, office),
     name: site.name,
-    url: siteUrl(origin),
+    url: officeUrl(origin, office),
     image: abs(site.schema.image, origin),
     telephone: telephone(),
     founder: site.schema.founder ? { '@type': 'Person', name: site.schema.founder } : undefined,
@@ -171,21 +173,40 @@ export interface ServicePageInput {
   areaServed: string[];
 }
 
-export function servicePageGraph(origin: URL | string, input: ServicePageInput, office: Office = primaryOffice) {
-  check(input.url.startsWith(siteUrl(origin)), `service URL "${input.url}" must be on ${siteUrl(origin)}`);
-  const business: Node = {
+/**
+ * An office's own URL: its location page when there are 2+ offices; the homepage for single-office clients
+ * (whose location page is the Contact page). Same value on the homepage and every service page.
+ */
+function officeUrl(origin: URL | string, office: Office): string {
+  return isMultiOffice ? new URL(officeHref(office), origin).href : siteUrl(origin);
+}
+
+/**
+ * One office node for a service page: same @id, @type (industry.schemaType) and url as on the homepage.
+ */
+function serviceOfficeNode(origin: URL | string, office: Office): Node {
+  return {
     '@type': industry.schemaType,
-    '@id': businessId(origin),
+    '@id': officeBusinessId(origin, office),
     name: site.name,
-    url: siteUrl(origin),
+    url: officeUrl(origin, office),
     telephone: telephone(),
     image: abs(site.schema.image, origin),
     potentialAction: scheduleAction(origin),
+    parentOrganization: { '@id': orgId(origin) },
     address: postalAddress(office),
     geo: geo(office),
     openingHoursSpecification: openingHours(),
     sameAs: sameAsUrls([office]),
+    hasMap: office.gbpUrl || undefined,
   };
+}
+
+/** Every office as its own node, plus the page's Service node whose provider references all of them. */
+export function servicePageGraph(origin: URL | string, input: ServicePageInput, offices: Office[] = site.offices) {
+  check(input.url.startsWith(siteUrl(origin)), `service URL "${input.url}" must be on ${siteUrl(origin)}`);
+  check(offices.length > 0, 'at least one office is required');
+  const officeNodes = offices.map((office) => serviceOfficeNode(origin, office));
   const service: Node = {
     '@type': 'Service',
     '@id': `${input.url}#service`,
@@ -193,10 +214,10 @@ export function servicePageGraph(origin: URL | string, input: ServicePageInput, 
     serviceType: input.serviceType,
     description: input.description,
     url: input.url,
-    provider: { '@id': businessId(origin) },
+    provider: officeNodes.map((n) => ({ '@id': n['@id'] as string })),
     areaServed: [...new Set(input.areaServed)].map((name) => ({ '@type': 'AdministrativeArea', name })),
   };
-  return wrap([business, service]);
+  return wrap([...officeNodes, service]);
 }
 
 /* ----- Blog (no business details repeated; references by @id) ----- */

@@ -48,7 +48,7 @@ const title = fill(d.seoTitle ?? `${d.name} in {city}, {region} | {company}`);
 const description = fill(d.metaDescription ?? d.heroLead);
 const cities = [...site.offices.map((o) => `${o.city}, ${o.region}`), ...(await getAreas()).filter((a) => a.data.page).map((a) => `${a.data.city}, ${a.data.region}`)];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-// Page-specific Service node (+ the shared business node). Description = the visible hero lead.
+// One node per office + the page-specific Service node (provider = every office). Description = the visible hero lead.
 const schema = servicePageGraph(Astro.site!, { name: `${d.name} in ${h1.location}`, serviceType: d.schemaServiceType ?? d.name, description: d.heroLead, url: canonical, areaServed: cities });
 
 const posts = await getPostsForService(service.id, 3);
